@@ -830,3 +830,6 @@
 /* 1129 v7: 원형(가는 원·주황 빛) 제거, 그리드만 */
 .certx__vis{background:linear-gradient(165deg,#FBF8F5 0%,#F5ECE4 100%)}
 .certx__vis::after{content:none}
+/* 1129: why5 본문 줄바꿈 — PC만 강제, 모바일은 자연 줄바꿈 */
+.why5__head .dp-body p{word-break:keep-all}
+@media (max-width:767px){.br-pc{display:none}}
