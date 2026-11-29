@@ -816,3 +816,14 @@
 .certx__vis::before,.certx__vis::after{content:none}
 /* 1129 v5: 인증서 6장 (빈칸 없음) */
 .certdocs__item{left:calc(var(--i) * 15.36%)}
+/* 1129 v6: 웨이브 이미지 되돌림 → 크림 바탕 + 그리드 라인 + 은은한 주황 빛 + 가는 원 */
+.certx__vis{background:radial-gradient(ellipse 46% 52% at 50% 54%,rgba(244,150,92,.30) 0,rgba(244,150,92,.10) 55%,rgba(244,150,92,0) 100%),linear-gradient(165deg,#FBF8F5 0%,#F5ECE4 100%)}
+.certx__vis--cos{background-position:0 0}
+.certx__vis::before{content:"";position:absolute;inset:0;z-index:-1;width:auto;aspect-ratio:auto;transform:none;border-radius:0;opacity:1;
+  background-image:linear-gradient(rgba(120,72,40,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(120,72,40,.075) 1px,transparent 1px);
+  background-size:36px 36px;background-position:center;
+  -webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 30%,transparent 100%)}
+.certx__vis::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(233,104,46,.32);box-shadow:0 0 0 22px rgba(255,255,255,.28),0 0 0 23px rgba(233,104,46,.12)}
+.certx__vis--cos::after{top:50%}
+@media (max-width:767px){.certx__vis::before{background-size:24px 24px}.certx__vis::after{box-shadow:0 0 0 14px rgba(255,255,255,.28),0 0 0 15px rgba(233,104,46,.12)}}
