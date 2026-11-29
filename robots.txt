@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minji-ha.github.io/carecl-v2/sitemap.xml

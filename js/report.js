@@ -434,7 +434,7 @@
           '<a class="cku-btn cku-btn-primary" href="products.html">쿠폰 받고 TECH FIT 시작하기</a></div></div>' +
         '<div class="rx-coupon"><figure class="rx-coupon__img"><img src="' + RIMG + 'common/coupon-consumables.jpg" alt="그리드 마스크 TECH FIT 패키지와 낱장 마스크" loading="lazy"></figure><div class="rx-coupon__txt"><p class="rx-coupon__k">이미 케어클을 쓰고 계신다면</p><p class="rx-coupon__t">소모품을 더 알뜰하게</p>' +
           '<p class="rx-coupon__price"><b>20% 할인</b><span>그리드 마스크팩 · 콜라겐 젤 등 소모품 재구매 쿠폰</span></p>' +
-          '<a class="cku-btn cku-btn-primary" href="cosmetics.html">소모품 쿠폰 받기</a></div></div>' +
+          '<a class="cku-btn cku-btn-primary" href="products.html#cosmetics">소모품 쿠폰 받기</a></div></div>' +
       '</div></section>' +
 
       '<p class="cku-result-note">' + DISCLAIMER + '</p>' +

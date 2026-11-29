@@ -1,34 +1,46 @@
-# careCL 홈페이지 GRID 시안 (2026-11-05)
+# careCL 홈페이지 v2 — 퍼블리싱본
 
-- 확인용 주소: https://minji-ha.github.io/carecl-grid/ (배포 후)
-- STEM 최종본(https://minji-ha.github.io/carecl-stem/)을 복사해 고객 수정요청(쥬베룩 톤)으로 다시 디자인한 시안입니다. STEM은 그대로 둡니다.
-- 바뀐 곳: `css/grid.css`(전 페이지 공통 — 세로선 · 넓은 여백 · 둥근 사진 카드 · Jost 서체 · 알약 메뉴), 메인 `build.py` page_index + `css/grid-home.css` + `js/grid-home.js`
-- 정적 HTML/CSS/JS. 서버 없이 그대로 열립니다.
+- 사이트: https://minji-ha.github.io/carecl-v2/
+- 전달 목록(페이지 · 진단 흐름 · SEO 정리): https://minji-ha.github.io/carecl-v2/project.html
+- 기준일: 2026-11-30 · 최종본만 포함
 
-## 구조
+## 페이지
+
+| 메뉴 | 국문 | 영문 |
+|---|---|---|
+| 메인 | `index.html` | `index-en.html` |
+| 회사 소개 | `about.html` | `about-en.html` |
+| 브랜드 스토리 | `greeting.html` | `greeting-en.html` |
+| 수상 · 인증 | `certification.html` | `certification-en.html` |
+| 연구개발 · 특허 | `rnd.html` | `rnd-en.html` |
+| 문의 | `contact.html` | `contact-en.html` |
+| 6가지 노화 타입 | `aging-types.html` | `aging-types-en.html` |
+| 22개 관리 부위 | `aging-map.html` | `aging-map-en.html` |
+| TECH FIT 기술 | `technology.html` | `technology-en.html` |
+| 디바이스 · 코스메틱 | `products.html` | `products-en.html` |
+| AI 피부 진단 (한글 전용) | `survey.html` → `survey-result.html` | — |
+
+- 언어 전환: 헤더 KR / EN 버튼, `page.html` ↔ `page-en.html`
+- 진단: 설문 답변은 `sessionStorage`의 `ckuAnswers`로 리포트에 전달. 리포트 미리보기 `survey-result.html?view=member|guest&type=early|tired|fine|sag|muscle|mixed`
+
+## 폴더
 
 | 경로 | 내용 |
 |---|---|
-| `build.py` | 모든 페이지 생성기. 공통 헤더·메뉴·푸터, 페이지 목록(`PAGES`) |
-| `content/*.html` | 서브 페이지 본문 원고(Company · Aging Lab · Technology · Products · Contact) |
-| `css/` | `stem.css` 공통, `sub.css`·`detail.css` 서브, `home261019.css` 수정 보정, `survey.css`·`report.css`·`checkup-result.css` 설문·결과 |
-| `js/` | `stem.js` 공통(스크롤 등장·숫자 카운트), `led.js` LED 헤드 효과, `radar.js` 설문 오각형, `report.js`·`report-data.js` 결과 화면 |
-| `assets/` | 이미지·3D 모델 |
-| `tools/` | 보조 스크립트(결과 문구 생성 `build_report_data.py`, 결과 CSS 병합 `build_checkup_css.py` 등) |
+| `css/` | 스타일 (공통 stem · grid, 페이지별 detail · grid-sub · grid-home2, 리포트 report-x) |
+| `js/` | 스크립트 (survey-chat.js 설문, report.js 리포트, grid-header.js 헤더) |
+| `libs/` · `fonts/` | 라이브러리(gsap · lenis · three) · 웹폰트 |
+| `assets/` | 이미지 · 영상 · 3D 모델 |
+| `sitemap.xml` · `robots.txt` | SEO |
 
-`*.html`(루트)은 `build.py`가 만드는 결과물입니다. 수정은 `content/`·`css/`·`js/`·`build.py`에서 하고 다시 빌드하세요.
+## SEO
 
-## 빌드
+- 모든 페이지: 고유 title · description · canonical · Open Graph · Twitter 카드 · `html lang`
+- 국문 · 영문 짝마다 hreflang (ko / en / x-default), 메인에 JSON-LD Organization · WebSite
+- noindex: `survey-result.html`(개인 결과), `project.html`(전달 목록)
+- **도메인 이전 시**: `https://minji-ha.github.io/carecl-v2/`를 실제 도메인으로 일괄 치환. robots.txt는 도메인 최상위에 둘 것.
 
-```bash
-python build.py
-```
+## 남은 것
 
-css/js 주소에 `?v=빌드시각`이 자동으로 붙어 캐시가 갱신됩니다.
-
-## AI 진단 설문 · 결과
-
-- 설문 시안 A(`survey.html`, 왼쪽 패널 + 오른쪽 질문)와 B(`survey2.html`, 전체 화면), 결과 화면은 `build.py`의 `page_survey_panel` / `page_survey_flow` / `page_report`가 만듭니다.
-- 결과 미리보기: 설문 주소 뒤에 `?view=guest|member&type=유형`.
-- `AI_TEST_PUBLIC = False`인 동안 설문·결과 파일은 `AI_SECRET` 접두어가 붙은 이름으로만 생성되고 공개 페이지의 링크는 모두 빠집니다. 정식 연동 시 `True`로 바꾸면 원래 이름(`survey.html`, `report.html`)으로 생성됩니다.
-- 결과지 문구는 `js/report-data.js`(원고 pptx에서 `tools/build_report_data.py`로 생성).
+- 연결 대기: Login, 푸터 SNS 4개
+- 자료 대기: KC · RoHS · CB 인증서, 화장품 인증서, Technology 유튜브 영상
