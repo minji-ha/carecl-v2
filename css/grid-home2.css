@@ -417,3 +417,20 @@
 .v2gl__list--13 em{font-size:10px}
 @media (max-width:1080px){.v2gl__list--13{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:767px){.v2gl__list--13{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}.v2gl__list--13 img{width:40px;height:30px}}
+
+/* 1130: 수출 지도 — 지도.png + HTML 핀, 레이더처럼 퍼지는 원 */
+.v2row__img--map{display:flex;align-items:center;justify-content:center;background:#FEF0E7}
+.v2map{position:relative;width:100%;aspect-ratio:1832/858}
+.v2map img{display:block;width:100%;height:100%;object-fit:contain;padding:0!important}
+.v2map__pin{position:absolute;z-index:1;width:0;height:0}
+.v2map__pin i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#E9682E;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(233,104,46,.45)}
+.v2map__pin i::before,.v2map__pin i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  border:1.5px solid rgba(233,104,46,.7);background:rgba(233,104,46,.12);animation:v2radar 3s var(--d,0s) infinite cubic-bezier(.2,.6,.35,1)}
+.v2map__pin i::after{animation-delay:calc(var(--d,0s) + 1.5s)}
+@keyframes v2radar{0%{transform:scale(1);opacity:.9}100%{transform:scale(5.2);opacity:0}}
+.v2map__pin b{position:absolute;left:9px;top:-19px;font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.06em;color:#E9682E;
+  text-shadow:0 0 3px #FEF0E7,0 0 3px #FEF0E7,0 0 2px #FEF0E7}
+@media (max-width:767px){.v2map__pin i{left:-4px;top:-4px;width:8px;height:8px}.v2map__pin b{font-size:9px;left:6px;top:-15px}}
+@media (prefers-reduced-motion:reduce){.v2map__pin i::before,.v2map__pin i::after{animation:none;opacity:0}}
+@keyframes v2radarS{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@media (max-width:767px){.v2map__pin i::before,.v2map__pin i::after{animation-name:v2radarS}}
