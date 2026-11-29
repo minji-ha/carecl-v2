@@ -389,7 +389,7 @@
 
       /* 고주파 기술 + 맞춤 사용법 + SHOT 모드 — 기기 움직임 애니메이션 */
       '<section class="cku-card" data-sec="tech">' + title('shot', '케어클 TECH FIT 맞춤 사용법') +
-        (D.rf && D.rf.length ? '<div class="rx-rf"><figure class="rx-rf__img"><img src="' + RIMG + 'common/rf-stamp.jpg" alt="그리드 마스크 위 한 칸에 TECH FIT을 대고 있는 모습" loading="lazy"><figcaption><b>5 sec</b>Stamping Shot</figcaption></figure>' +
+        (D.rf && D.rf.length ? '<div class="rx-rf"><figure class="rx-rf__img"><img src="' + RIMG + 'common/rf-stamp2.jpg" alt="볼 위 그리드 한 칸에 TECH FIT 헤드를 맞춰 대고 있는 모습" loading="lazy"><figcaption><b>5 sec</b>Stamping Shot</figcaption></figure>' +
           '<div class="rx-rf__txt"><p class="rx-kicker">고주파(RF) 기술과 케어클</p>' + paras(D.rf) + '</div></div>' : '') +
         (shots.length ? '<div class="rx-guide" data-guide>' +
           '<figure class="rx-guide__fig"><img data-guide-img src="' + RIMG + 'guide/' + modeKey(shots[0].mode) + '.jpg" alt="' + esc(shots[0].mode) + ' 사용 방법 그림" loading="lazy">' +
