@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>careCL Technology | careCL</title>
+<meta name="description" content="careCL careCL Technology">
+<link rel="icon" href="assets/img/carecl-logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/metropolis-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/urbanist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caviar-dreams.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
+<link rel="stylesheet" href="css/stem.css?v=261130011248">
+<link rel="stylesheet" href="css/home261019.css?v=261130011248">
+<link rel="stylesheet" href="css/sub.css?v=261130011248">
+<link rel="stylesheet" href="css/detail.css?v=261130011248">
+<link rel="stylesheet" href="css/grid.css?v=261130011248">
+<link rel="stylesheet" href="css/grid-sub.css?v=261130011248">
+<script type="importmap">{"imports":{"three":"./libs/three/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="header">
+  <a class="header__logo" href="index-en.html" aria-label="careCL home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538.82 132.97" role="img" aria-label="careCL">
+<path fill="currentColor" fill-rule="nonzero" d="M72.82 111.66 L80.49 114.40 C79.09 116.34 77.51 118.19 75.73 119.97 C67.06 128.64 56.59 132.97 44.32 132.97 C32.10 132.97 21.66 128.64 13.00 119.97 C4.33 111.31 0.00 100.84 0.00 88.57 C0.00 76.35 4.33 65.91 13.00 57.24 C21.66 48.58 32.10 44.24 44.32 44.24 C56.59 44.24 67.06 48.58 75.73 57.24 C77.51 59.02 79.09 60.85 80.49 62.73 L72.82 65.56 C72.01 64.59 71.15 63.62 70.24 62.65 C63.08 55.55 54.44 51.99 44.32 51.99 C34.26 51.99 25.65 55.56 18.49 62.69 C11.33 69.82 7.75 78.45 7.75 88.57 C7.75 98.68 11.33 107.32 18.49 114.48 C25.65 121.64 34.26 125.22 44.32 125.22 C54.44 125.22 63.08 121.64 70.24 114.48 C71.15 113.57 72.01 112.62 72.82 111.66"/>
+<path fill="currentColor" fill-rule="nonzero" d="M178.18 95.83 L178.18 81.46 C176.83 74.36 173.47 68.11 168.09 62.73 C160.93 55.57 152.29 51.99 142.17 51.99 C132.05 51.99 123.41 55.57 116.26 62.73 C109.10 69.89 105.52 78.53 105.52 88.64 C105.52 98.76 109.10 107.39 116.26 114.52 C123.41 121.65 132.05 125.22 142.17 125.22 C152.29 125.22 160.93 121.64 168.09 114.48 C173.47 109.10 176.83 102.88 178.18 95.83 M185.45 130.71 L178.18 130.71 L178.18 114.56 C176.78 116.45 175.25 118.25 173.58 119.97 C164.91 128.64 154.45 132.97 142.17 132.97 C129.95 132.97 119.51 128.64 110.85 119.97 C102.18 111.31 97.85 100.86 97.85 88.64 C97.85 76.37 102.18 65.91 110.85 57.24 C119.51 48.57 129.95 44.24 142.17 44.24 C154.45 44.24 164.91 48.57 173.58 57.24 C175.25 58.96 176.78 60.77 178.18 62.65 L178.18 51.43 L185.45 51.43 L185.45 130.71"/>
+<path fill="currentColor" fill-rule="nonzero" d="M209.67 51.43 L216.93 51.43 L216.93 65.88 C218.44 63.73 220.19 61.65 222.18 59.66 C228.58 53.26 235.15 49.89 241.88 49.57 L241.88 57.48 C237.30 57.70 232.57 60.26 227.67 65.15 C220.78 71.99 217.20 80.20 216.93 89.78 L216.93 130.71 L209.67 130.71 L209.67 51.43"/>
+<path fill="currentColor" fill-rule="nonzero" d="M319.14 59.26 C312.84 54.41 305.52 51.99 297.18 51.99 C287.12 51.99 278.50 55.56 271.35 62.69 C264.19 69.82 260.61 78.45 260.61 88.57 C260.61 96.91 263.03 104.23 267.87 110.52 L319.14 59.26 M272.80 115.85 C279.63 122.10 287.76 125.22 297.18 125.22 C307.30 125.22 315.94 121.64 323.10 114.48 C324.01 113.57 324.87 112.62 325.68 111.66 L333.35 114.40 C331.95 116.34 330.36 118.19 328.59 119.97 C319.92 128.64 309.45 132.97 297.18 132.97 C284.96 132.97 274.52 128.64 265.86 119.97 C257.19 111.31 252.86 100.84 252.86 88.57 C252.86 76.35 257.19 65.91 265.86 57.24 C274.52 48.58 284.96 44.24 297.18 44.24 C307.68 44.24 316.85 47.39 324.71 53.69 C326.00 54.77 327.30 55.95 328.59 57.24 C329.07 57.72 329.53 58.21 329.96 58.69 L324.47 64.18 L272.80 115.85"/>
+<path fill="currentColor" fill-rule="nonzero" d="M455.82 110.12 L461.31 115.05 C448.72 126.51 433.89 132.24 416.83 132.24 C398.53 132.24 382.93 125.80 370.05 112.91 C357.15 100.02 350.71 84.42 350.71 66.12 C350.71 47.88 357.15 32.29 370.05 19.38 C382.93 6.46 398.53 0.00 416.83 0.00 C433.89 0.00 448.72 5.73 461.31 17.20 L455.82 22.20 C444.74 12.35 431.74 7.43 416.83 7.43 C400.63 7.43 386.80 13.16 375.33 24.62 C363.87 36.09 358.14 49.92 358.14 66.12 C358.14 82.38 363.87 96.23 375.33 107.70 C386.80 119.16 400.63 124.89 416.83 124.89 C431.74 124.89 444.74 119.97 455.82 110.12"/>
+<path fill="currentColor" fill-rule="nonzero" d="M481.50 130.71 L481.50 1.53 L488.76 1.53 L488.76 123.44 L538.82 123.44 L538.82 130.71 L481.50 130.71"/>
+</svg></a>
+  <div class="header__pill">
+    <nav class="header__nav" aria-label="Main menu"><div class="hnav"><a class="hnav__top" href="about-en.html">Company</a><div class="hnav__sub"><div class="hnav__in"><a href="about-en.html"><b>About <span class="lf">careCL</span></b><small>Who we are</small></a><a href="greeting-en.html"><b>Our Story</b><small>Brand story</small></a><a href="rnd-en.html"><b>R&amp;D / Patent</b><small>Research &amp; patents</small></a><a href="certification-en.html"><b>Awards &amp; Certification</b><small>Quality credentials</small></a><a href="contact-en.html"><b>Contact</b><small>Get in touch</small></a></div></div></div><div class="hnav"><a class="hnav__top" href="aging-types-en.html">Aging Lab</a><div class="hnav__sub"><div class="hnav__in"><a href="aging-types-en.html"><b>6 Aging Types</b><small>How skin ages</small></a><a href="aging-map-en.html"><b>Aging Map 22</b><small>22 care zones</small></a></div></div></div><div class="hnav"><a class="hnav__top" href="technology-en.html" aria-current="page">Technology</a><div class="hnav__sub"><div class="hnav__in"><a href="technology-en.html"><b><span class="lf">careCL</span> Technology</b><small>TECH FIT technology</small></a><a href="products-en.html"><b>Product</b><small>Device · Cosmetics</small></a></div></div></div></nav>
+    <nav class="header__nav header__nav--right header__util" aria-label="Shop · Login · Language">
+      <a href="products-en.html">Shop</a><a href="#">Login</a>
+      <span class="header__lang"><svg class="header__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><a href="technology.html" lang="ko">KR</a><i aria-hidden="true">/</i><a href="technology-en.html" aria-current="true" lang="en">EN</a></span>
+    </nav>
+  </div>
+  <button class="header__menu" type="button" data-menu aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="mnav" aria-label="Mobile menu"><div class="mnav__grp"><a class="mnav__top" href="about-en.html">Company</a><a class="mnav__sub" href="about-en.html">About <span class="lf">careCL</span><small>Who we are</small></a><a class="mnav__sub" href="greeting-en.html">Our Story<small>Brand story</small></a><a class="mnav__sub" href="rnd-en.html">R&amp;D / Patent<small>Research &amp; patents</small></a><a class="mnav__sub" href="certification-en.html">Awards &amp; Certification<small>Quality credentials</small></a><a class="mnav__sub" href="contact-en.html">Contact<small>Get in touch</small></a></div><div class="mnav__grp"><a class="mnav__top" href="aging-types-en.html">Aging Lab</a><a class="mnav__sub" href="aging-types-en.html">6 Aging Types<small>How skin ages</small></a><a class="mnav__sub" href="aging-map-en.html">Aging Map 22<small>22 care zones</small></a></div><div class="mnav__grp"><a class="mnav__top" href="technology-en.html">Technology</a><a class="mnav__sub" href="technology-en.html"><span class="lf">careCL</span> Technology<small>TECH FIT technology</small></a><a class="mnav__sub" href="products-en.html">Product<small>Device · Cosmetics</small></a></div>
+  <div class="mnav__util"><a href="products-en.html">Shop</a><a href="#">Login</a><span class="header__lang"><svg class="header__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><a href="technology.html" lang="ko">KR</a><i aria-hidden="true">/</i><a href="technology-en.html" aria-current="true" lang="en">EN</a></span></div>
+</nav>
+<main class="sub">
+  <section class="subhead subhead--vis subhead--technology" data-led="red">
+    <div class="subhead__top">
+      <div class="subhead__vis subhead__vis--cut cut--tall" aria-hidden="true"><img src="assets/img/h-techfit-lit.webp?v=261130011248" alt="" decoding="async"></div>
+      <div class="wrap">
+        <p class="label">Technology</p>
+        <h1 class="subhead__title"><span class="lf">careCL</span> Technology</h1>
+      </div>
+    </div>
+    <nav class="subtabs" aria-label="Technology submenu"><div class="wrap subtabs__in"><a href="technology-en.html" aria-current="page"><span class="lf">careCL</span> Technology</a><a href="products-en.html">Product</a></div></nav>
+  </section>
+  <div class="sub-body">
+<section data-led="red" class="dp">
+  <div class="dp__in">
+    <div class="dp-head">
+      <div>
+        <p class="dp-label rv">Beauty Device Technology</p>
+        <h2 class="dp-title rv">It doesn't glide past. <br>It stays.</h2>
+      </div>
+      <div class="dp-body rv">
+        <p class="dp-lead">It starts the moment it touches the skin, stays on one spot for 5 seconds, then moves to the next cell.</p>
+      </div>
+    </div>
+  </div>
+  <!-- 스탬핑 영상(유튜브) 자리 — 영상 받으면 아래 img를 지우고
+       <iframe src="https://www.youtube-nocookie.com/embed/영상ID?rel=0" title="TECH FIT 스탬핑샷" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+       를 넣는다. 그 전까지는 사진이 16:9 자리를 채운다. -->
+  <div class="vidslot rv"><img src="assets/img/t-tech2.jpg" alt="careCL TECH FIT in hand with a technology graphic" loading="lazy"></div>
+</section>
+
+<section data-led="red" class="dp-tall">
+  <div class="dp-tall__copy">
+    <div><p class="dp-label rv">01 · Stamping SHOT</p>
+    <h2 class="dp-tall__t rv" style="margin-top:22px">Five seconds per cell, <br>none missed.</h2></div>
+    <div class="dp-tall__notes rv">
+      <p>It starts the moment it touches the skin, stays on one spot for 5 seconds, then moves to the next cell.</p>
+      <p>Cell by cell across the grid, none missed. This is the TECH FIT Stamping Shot.</p>
+    </div>
+  </div>
+  <figure class="dp-tall__img rv"><img src="assets/img/t-cell5c.jpg" alt="TECH FIT head placed on one grid cell on the cheek" style="object-position:55% 50%" loading="lazy"></figure>
+</section>
+
+<section data-led="red" class="dp dp--tint" id="why5">
+  <div class="dp__in">
+    <div class="why5__head">
+      <p class="dp-label rv">02 · Stamping, not Sliding</p>
+      <h2 class="dp-title rv">Instead of moving, we focus.</h2>
+      <div class="dp-body rv">
+        <p>Conventional sliding devices deliver RF energy while gliding across the skin. <br>
+        <span class="lf">careCL</span> uses a stamping method that delivers RF to one spot for a set time.</p>
+        <p>TECH FIT starts a SHOT when the head is pressed onto the skin, cycling 1, 2 and 3MHz RF for 5 seconds. <br>
+        This lets you care for each spot for a consistent length of time.</p>
+      </div>
+    </div>
+    <!-- 수정요청 1127: 비교 그래프 삭제 → 유튜브 영상 자리. 영상 받으면 아래 div 안을
+         <iframe src="https://www.youtube-nocookie.com/embed/영상ID?rel=0" title="TECH FIT 스탬핑샷" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+         로 바꾼다. -->
+    <div class="ytslot rv" data-yt-slot>
+      <span class="ytslot__ico" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#E0662B"/><path d="M27 34.3 44.7 24 27 13.7z" fill="#fff"/></svg></span>
+      <b>YouTube video</b>
+      <small>Video coming soon</small>
+    </div>
+  </div>
+</section>
+
+<section data-led="red" class="dp" id="modes">
+  <div class="dp__in">
+    <div class="dp-head">
+      <div>
+        <p class="dp-label rv">03 · TECH FIT Technology</p>
+        <h2 class="dp-title rv">Three modes, three principles</h2>
+      </div>
+      <div class="dp-body rv"><p class="dp-lead">SHOT · GLOW · EMS. The head lights up in a different color for each mode.</p></div>
+    </div>
+    <div class="modes rv">
+    <input class="modes__r" type="radio" name="tfmode" id="mode-face" checked>
+    <input class="modes__r" type="radio" name="tfmode" id="mode-eye">
+    <input class="modes__r" type="radio" name="tfmode" id="mode-body">
+    <input class="modes__r" type="radio" name="tfmode" id="mode-glow">
+    <input class="modes__r" type="radio" name="tfmode" id="mode-ems">
+    <div class="modes__tabs" role="tablist">
+      <label for="mode-face" class="mtab mtab--face"><i aria-hidden="true"></i><b>FACE SHOT</b><small>Firming</small></label>
+      <label for="mode-eye" class="mtab mtab--eye"><i aria-hidden="true"></i><b>EYE SHOT</b><small>Eye line</small></label>
+      <label for="mode-body" class="mtab mtab--body"><i aria-hidden="true"></i><b>BODY SHOT</b><small>Body</small></label>
+      <label for="mode-glow" class="mtab mtab--glow"><i aria-hidden="true"></i><b>GLOW</b><small>Luminosity</small></label>
+      <label for="mode-ems" class="mtab mtab--ems"><i aria-hidden="true"></i><b>EMS</b><small>Contour</small></label>
+    </div>
+    <div class="modes__panels">
+      <div class="mpanel mpanel--face">
+        <figure class="mpanel__vis mpanel__vis--photo"><img src="assets/img/m-mode-face.jpg" alt="" loading="lazy"><figcaption><i aria-hidden="true"></i>FACE SHOT</figcaption></figure>
+        <div class="mpanel__copy">
+          <p class="dp-label">SHOT · Multi-RF</p>
+          <h3 class="mpanel__t">A frequency for each area, <br>delivered the patented way</h3>
+          <div class="mpanel__body">
+            <p>TECH FIT's SHOT mode uses Multi-RF, combining three frequencies: 1MHz, 2MHz and 3MHz. The face, the eye area and the body differ in skin thickness and curvature, so instead of using one frequency everywhere, each mode is designed with its own frequency combination.</p>
+            <p>This Multi-RF energy is delivered through <span class="lf">careCL</span>'s patented 5-second Stamping Shot. It senses the moment it touches the skin, adjusts its output, then stays on one spot for 5 seconds, delivering energy again and again.</p>
+            <p class="mpanel__pat">Korean Patent No. 10-2938674</p>
+            <dl class="mpanel__spec"><div><dt>Frequency</dt><dd>3 · 2 · 1MHz</dd></div><div><dt>Areas</dt><dd>Forehead · Between the brows · Cheeks · Nasolabial folds · Jawline</dd></div></dl>
+            <p class="mpanel__note">Nine electrode points in a 3×3 layout spread energy across the whole head surface, not a single point.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mpanel mpanel--eye">
+        <figure class="mpanel__vis mpanel__vis--photo"><img src="assets/img/m-mode-eye.jpg" alt="" loading="lazy"><figcaption><i aria-hidden="true"></i>EYE SHOT</figcaption></figure>
+        <div class="mpanel__copy">
+          <p class="dp-label">SHOT · Multi-RF</p>
+          <h3 class="mpanel__t">A frequency for each area, <br>delivered the patented way</h3>
+          <div class="mpanel__body">
+            <p>TECH FIT's SHOT mode uses Multi-RF, combining three frequencies: 1MHz, 2MHz and 3MHz. The face, the eye area and the body differ in skin thickness and curvature, so instead of using one frequency everywhere, each mode is designed with its own frequency combination.</p>
+            <p>This Multi-RF energy is delivered through <span class="lf">careCL</span>'s patented 5-second Stamping Shot. It senses the moment it touches the skin, adjusts its output, then stays on one spot for 5 seconds, delivering energy again and again.</p>
+            <p class="mpanel__pat">Korean Patent No. 10-2938674</p>
+            <dl class="mpanel__spec"><div><dt>Frequency</dt><dd>3 · 2MHz</dd></div><div><dt>Areas</dt><dd>Eye line — below the brows · eye corners · under-eyes</dd></div></dl>
+            <p class="mpanel__note">Nine electrode points in a 3×3 layout spread energy across the whole head surface, not a single point.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mpanel mpanel--body">
+        <figure class="mpanel__vis mpanel__vis--photo"><img src="assets/img/m-mode-body.jpg" alt="" loading="lazy"><figcaption><i aria-hidden="true"></i>BODY SHOT</figcaption></figure>
+        <div class="mpanel__copy">
+          <p class="dp-label">SHOT · Multi-RF</p>
+          <h3 class="mpanel__t">A frequency for each area, <br>delivered the patented way</h3>
+          <div class="mpanel__body">
+            <p>TECH FIT's SHOT mode uses Multi-RF, combining three frequencies: 1MHz, 2MHz and 3MHz. The face, the eye area and the body differ in skin thickness and curvature, so instead of using one frequency everywhere, each mode is designed with its own frequency combination.</p>
+            <p>This Multi-RF energy is delivered through <span class="lf">careCL</span>'s patented 5-second Stamping Shot. It senses the moment it touches the skin, adjusts its output, then stays on one spot for 5 seconds, delivering energy again and again.</p>
+            <p class="mpanel__pat">Korean Patent No. 10-2938674</p>
+            <dl class="mpanel__spec"><div><dt>Frequency</dt><dd>2 · 1MHz</dd></div><div><dt>Areas</dt><dd>Neck · Décolleté · Upper arms · Backs of hands · Knees</dd></div></dl>
+            <p class="mpanel__note">Nine electrode points in a 3×3 layout spread energy across the whole head surface, not a single point.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mpanel mpanel--glow">
+        <figure class="mpanel__vis mpanel__vis--photo"><img src="assets/img/m-mode-glow.jpg" alt="" loading="lazy"><figcaption><i aria-hidden="true"></i>GLOW</figcaption></figure>
+        <div class="mpanel__copy">
+          <p class="dp-label">GLOW · EP + Galvanic</p>
+          <h3 class="mpanel__t">Finishing your skincare <br>with a short electric rhythm</h3>
+          <div class="mpanel__body">
+            <p>EP (electroporation) is not a continuous current but very short electric pulses repeated in a steady rhythm. After stamping, once the mask is removed, it helps the essence left on the skin absorb well.</p>
+            <p>Galvanic — a very weak direct current flowing in one direction — is added so the skincare you apply adheres evenly to the skin.</p>
+            <p class="mpanel__note">Glide it gently over skin prepped with gel or a hydrating serum.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mpanel mpanel--ems">
+        <figure class="mpanel__vis mpanel__vis--photo"><img src="assets/img/m-mode-ems.jpg" alt="" loading="lazy"><figcaption><i aria-hidden="true"></i>EMS</figcaption></figure>
+        <div class="mpanel__copy">
+          <p class="dp-label">EMS · Low Frequency</p>
+          <h3 class="mpanel__t">A small signal <br>sent to the muscles</h3>
+          <div class="mpanel__body">
+            <p>When we move, the brain sends electrical signals to our muscles. EMS sends a similar low-frequency electrical signal from outside to stimulate the muscles.</p>
+            <p class="mpanel__note">Finish the routine by moving slowly from the jawline toward the ears and along the neck.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section data-led="red" class="dp dp--tint" id="howto">
+  <div class="dp__in">
+    <!-- How to Use v2 — 제목 한 줄 · 1~3 단계 박스 3개 · 영상은 그 아래 가운데 -->
+    <div class="howto2">
+      <p class="dp-label rv">04 · How to Use</p>
+      <h2 class="dp-title rv">On the grid, one cell at a time</h2>
+      <ol class="howto2__steps">
+        <li class="howto2__s--shot rv"><span class="howto2__ic" aria-hidden="true"></span><span class="howto2__no">01</span><p>Apply the GRID MASK, <br>stamp each cell for 5 seconds</p></li>
+        <li class="howto2__s--glow rv" data-d="1"><span class="howto2__ic" aria-hidden="true"></span><span class="howto2__no">02</span><p>Remove the mask and finish gently <br>with the remaining essence</p></li>
+        <li class="howto2__s--ems rv" data-d="2"><span class="howto2__ic" aria-hidden="true"></span><span class="howto2__no">03</span><p>Refine along <br>the jawline and neck</p></li>
+      </ol>
+      <div class="howto2__plan rv"><strong>10–20 min a day · SHOT 3× a week · GLOW · EMS daily</strong><span>On days without a mask, or for the neck and body, use Collagen Booster Gel.</span></div>
+      <div class="vid howto2__vid rv"><iframe src="https://www.youtube-nocookie.com/embed/CYKixmEv_Q4?rel=0" title="TECH FIT user guide" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- 마무리 CTA (261102) — 흰 배경 얼굴 그리드 사진 왼쪽 · 글 오른쪽 왼쪽 정렬 -->
+<section class="tcta tcta--split">
+  <div class="tcta__copy">
+    <p class="tcta__label rv">Start with your type</p>
+    <h2 class="tcta__t rv">
+      <span>Where,<small>22 Zones</small></span>
+      <span>How long,<small>5 Sec</small></span>
+      <span>How consistently.<small>3× a week</small></span>
+    </h2>
+    <p class="tcta__sub rv">Your aging type tells you where to begin.</p>
+    <div class="tcta__btns rv"><a href="aging-types-en.html" class="tcta__btn tcta__btn--fill">Find your aging type <i aria-hidden="true">→</i></a><a href="products-en.html" class="tcta__btn">See TECH FIT <i aria-hidden="true">→</i></a></div>
+  </div>
+  <figure class="tcta__vis rv"><img src="assets/img/t-face-illust.jpg" alt="Care zones marked on a face — Upper · Mid · Lower: between the brows, under-eyes, cheekbones, chin, neck" loading="lazy"></figure>
+</section>
+
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a class="foot__logo" href="index-en.html" aria-label="careCL home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538.82 132.97" role="img" aria-label="careCL">
+<path fill="currentColor" fill-rule="nonzero" d="M72.82 111.66 L80.49 114.40 C79.09 116.34 77.51 118.19 75.73 119.97 C67.06 128.64 56.59 132.97 44.32 132.97 C32.10 132.97 21.66 128.64 13.00 119.97 C4.33 111.31 0.00 100.84 0.00 88.57 C0.00 76.35 4.33 65.91 13.00 57.24 C21.66 48.58 32.10 44.24 44.32 44.24 C56.59 44.24 67.06 48.58 75.73 57.24 C77.51 59.02 79.09 60.85 80.49 62.73 L72.82 65.56 C72.01 64.59 71.15 63.62 70.24 62.65 C63.08 55.55 54.44 51.99 44.32 51.99 C34.26 51.99 25.65 55.56 18.49 62.69 C11.33 69.82 7.75 78.45 7.75 88.57 C7.75 98.68 11.33 107.32 18.49 114.48 C25.65 121.64 34.26 125.22 44.32 125.22 C54.44 125.22 63.08 121.64 70.24 114.48 C71.15 113.57 72.01 112.62 72.82 111.66"/>
+<path fill="currentColor" fill-rule="nonzero" d="M178.18 95.83 L178.18 81.46 C176.83 74.36 173.47 68.11 168.09 62.73 C160.93 55.57 152.29 51.99 142.17 51.99 C132.05 51.99 123.41 55.57 116.26 62.73 C109.10 69.89 105.52 78.53 105.52 88.64 C105.52 98.76 109.10 107.39 116.26 114.52 C123.41 121.65 132.05 125.22 142.17 125.22 C152.29 125.22 160.93 121.64 168.09 114.48 C173.47 109.10 176.83 102.88 178.18 95.83 M185.45 130.71 L178.18 130.71 L178.18 114.56 C176.78 116.45 175.25 118.25 173.58 119.97 C164.91 128.64 154.45 132.97 142.17 132.97 C129.95 132.97 119.51 128.64 110.85 119.97 C102.18 111.31 97.85 100.86 97.85 88.64 C97.85 76.37 102.18 65.91 110.85 57.24 C119.51 48.57 129.95 44.24 142.17 44.24 C154.45 44.24 164.91 48.57 173.58 57.24 C175.25 58.96 176.78 60.77 178.18 62.65 L178.18 51.43 L185.45 51.43 L185.45 130.71"/>
+<path fill="currentColor" fill-rule="nonzero" d="M209.67 51.43 L216.93 51.43 L216.93 65.88 C218.44 63.73 220.19 61.65 222.18 59.66 C228.58 53.26 235.15 49.89 241.88 49.57 L241.88 57.48 C237.30 57.70 232.57 60.26 227.67 65.15 C220.78 71.99 217.20 80.20 216.93 89.78 L216.93 130.71 L209.67 130.71 L209.67 51.43"/>
+<path fill="currentColor" fill-rule="nonzero" d="M319.14 59.26 C312.84 54.41 305.52 51.99 297.18 51.99 C287.12 51.99 278.50 55.56 271.35 62.69 C264.19 69.82 260.61 78.45 260.61 88.57 C260.61 96.91 263.03 104.23 267.87 110.52 L319.14 59.26 M272.80 115.85 C279.63 122.10 287.76 125.22 297.18 125.22 C307.30 125.22 315.94 121.64 323.10 114.48 C324.01 113.57 324.87 112.62 325.68 111.66 L333.35 114.40 C331.95 116.34 330.36 118.19 328.59 119.97 C319.92 128.64 309.45 132.97 297.18 132.97 C284.96 132.97 274.52 128.64 265.86 119.97 C257.19 111.31 252.86 100.84 252.86 88.57 C252.86 76.35 257.19 65.91 265.86 57.24 C274.52 48.58 284.96 44.24 297.18 44.24 C307.68 44.24 316.85 47.39 324.71 53.69 C326.00 54.77 327.30 55.95 328.59 57.24 C329.07 57.72 329.53 58.21 329.96 58.69 L324.47 64.18 L272.80 115.85"/>
+<path fill="currentColor" fill-rule="nonzero" d="M455.82 110.12 L461.31 115.05 C448.72 126.51 433.89 132.24 416.83 132.24 C398.53 132.24 382.93 125.80 370.05 112.91 C357.15 100.02 350.71 84.42 350.71 66.12 C350.71 47.88 357.15 32.29 370.05 19.38 C382.93 6.46 398.53 0.00 416.83 0.00 C433.89 0.00 448.72 5.73 461.31 17.20 L455.82 22.20 C444.74 12.35 431.74 7.43 416.83 7.43 C400.63 7.43 386.80 13.16 375.33 24.62 C363.87 36.09 358.14 49.92 358.14 66.12 C358.14 82.38 363.87 96.23 375.33 107.70 C386.80 119.16 400.63 124.89 416.83 124.89 C431.74 124.89 444.74 119.97 455.82 110.12"/>
+<path fill="currentColor" fill-rule="nonzero" d="M481.50 130.71 L481.50 1.53 L488.76 1.53 L488.76 123.44 L538.82 123.44 L538.82 130.71 L481.50 130.71"/>
+</svg></a>
+      </div>
+      </div>
+    <div class="foot__row">
+      <nav class="foot__nav" aria-label="Footer menu">
+        <a href="about-en.html">Company</a><a href="aging-types-en.html">Aging Lab</a><a href="technology-en.html">Technology</a>
+      </nav>
+      <div class="foot__sns"><a href="#" aria-label="Instagram"><img src="assets/img/sns/instagram.svg" alt=""></a><a href="#" aria-label="Facebook"><img src="assets/img/sns/facebook.svg" alt=""></a><a href="#" aria-label="YouTube"><img class="is-wide" src="assets/img/sns/youtube.svg" alt=""></a><a href="#" aria-label="KakaoTalk"><img src="assets/img/sns/kakaotalk.svg" alt=""></a></div>
+    </div>
+  </div>
+  <div class="foot__bar">
+    <span><span class="lf">careCL</span> Co., Ltd. · CEO Hyungkyu Choi · Business Reg. No. 591-88-03097 · Mail-Order Business Reg. No. 2025-Goyang Ilsandong-0585</span>
+    <span>TEL +82 31-943-1028 · support@carecl.co.kr · carecl.official@gmail.com</span>
+    <span>© 2026 <span class="lf">careCL</span>. All rights reserved.</span>
+  </div>
+</footer>
+<button type="button" class="aifab" aria-label="AI Skin Test"><span class="aifab__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor" opacity=".9"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor" opacity=".7"/></svg></span><span class="aifab__txt">AI Skin Test</span></button>
+<script src="libs/lenis.min.js"></script>
+<script src="js/led.js?v=261130011248"></script>
+<script src="js/stem.js?v=261130011248"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<script src="js/grid-header.js?v=261130011248"></script>
+</body>
+</html>

@@ -873,3 +873,5 @@
 /* 1129: 유튜브 자리 = 아래 사용 가이드 영상과 같은 폭·모서리 */
 .ytslot{max-width:none;width:100%;border-radius:18px}
 .dp-full.dp-full--lineup img{aspect-ratio:1920/800!important}
+/* 1130: R&D 특허증 큰 이미지 — 모바일에서 4:3 틀 밖으로 넘쳐 아래 라벨을 가리던 것 */
+@media (max-width:1080px){.sub-body .dp-tall__img--doc{aspect-ratio:auto!important;height:auto!important}.sub-body .dp-tall__img--doc img{height:auto!important;margin-inline:auto}}
