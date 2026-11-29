@@ -810,3 +810,7 @@
 @media (max-width:767px){.certx__vis{aspect-ratio:1/.78}.certg__list.certx__list b{font-size:21px}.certg__list.certx__list li{padding:13px 0}}
 .certg{grid-template-rows:auto 1fr}
 @media (max-width:1080px){.certg{grid-template-columns:1fr;grid-template-rows:none}}
+/* 1129 v4: 제품 박스 배경 = 주황 웨이브 이미지 (원 무늬 대신) */
+.certx__vis{background:#FCC48E url(../assets/img/cert-bg-wave.jpg) center/cover no-repeat}
+.certx__vis--cos{background-position:right center}
+.certx__vis::before,.certx__vis::after{content:none}
