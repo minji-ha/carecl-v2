@@ -872,3 +872,4 @@
 @media (max-width:1080px){.dp-head--split .certsum{margin-top:clamp(32px,6vw,48px)}}
 /* 1129: 유튜브 자리 = 아래 사용 가이드 영상과 같은 폭·모서리 */
 .ytslot{max-width:none;width:100%;border-radius:18px}
+.dp-full.dp-full--lineup img{aspect-ratio:1920/800!important}
