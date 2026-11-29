@@ -897,3 +897,12 @@ body:has(main.sub) .foot{margin-top:0!important}
   .sub-body #results .tres2__col--r .tcard:nth-child(3){--x:400px}
 }
 @media (max-width:1080px){.sub-body #results .tres2__dev--face{height:auto}.sub-body #results .tres2__dev--face img{height:300px}}
+/* 1129 v2: 점 제거 → 라인 드로잉이 스캔되며 실제 피부 사진으로 바뀌는 연출 (같은 구도 두 장 겹침) */
+.tres2__dots{display:none}
+.tres2__face{-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 44%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 44%,#000 62%,transparent 100%)}
+.sub-body #results .tres2__face img{display:block}
+.sub-body #results .tres2__face .tres2__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;clip-path:inset(0 100% 0 0);animation:faceReveal 9s 1s infinite cubic-bezier(.65,0,.35,1)}
+.tres2__scan{position:absolute;top:0;bottom:0;left:0;width:2px;background:linear-gradient(transparent,#F08A4B 18%,#F08A4B 82%,transparent);box-shadow:0 0 18px 4px rgba(240,138,75,.45);opacity:0;animation:faceScan 9s 1s infinite cubic-bezier(.65,0,.35,1)}
+@keyframes faceReveal{0%,8%{clip-path:inset(0 100% 0 0);opacity:1}40%,72%{clip-path:inset(0 0 0 0);opacity:1}88%{clip-path:inset(0 0 0 0);opacity:0}100%{clip-path:inset(0 100% 0 0);opacity:0}}
+@keyframes faceScan{0%,8%{left:0;opacity:0}11%{opacity:1}37%{opacity:1}40%{left:100%;opacity:0}100%{left:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.sub-body #results .tres2__face .tres2__photo{animation:none;clip-path:none}.tres2__scan{display:none}}
