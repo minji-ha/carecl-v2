@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>careCL 홈페이지 v2 — 프로젝트 목록</title>
+<style>
+:root{--ink:#231E1A;--ink2:#6B625B;--hair:#E8E1DA;--bg:#FBF8F5;--card:#fff;--acc:#E9682E;--acc-t:#FDEDE3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 20px 80px}
+header .k{margin:0;color:var(--acc);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{margin:10px 0 8px;font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:-.01em}
+.lead{margin:0;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.meta li{background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:7px 14px;font-size:13.5px}
+.meta b{color:var(--acc);font-weight:600;margin-right:6px}
+section{margin-top:52px}
+h2{margin:0 0 6px;font-size:20px;font-weight:600}
+h2 small{margin-left:8px;font-size:13px;font-weight:400;color:var(--ink2)}
+.desc{margin:0 0 16px;color:var(--ink2);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:#F5F0EB;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+td.g{width:120px;color:var(--ink2);font-size:13px}
+td a{font-weight:500;text-decoration:none;border-bottom:1px solid rgba(233,104,46,.35)}
+td a:hover{color:var(--acc);border-color:var(--acc)}
+.path{display:block;margin-top:2px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink2)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:18px}
+.step em{font-style:normal;color:var(--acc);font-size:12px;font-weight:700;letter-spacing:.14em}
+.step h3{margin:6px 0 6px;font-size:16px}
+.step p{margin:0 0 10px;font-size:13.5px;color:var(--ink2)}
+.step a{font-weight:600;color:var(--acc);text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--acc-t);color:#B4471B;text-decoration:none;font-size:13px;font-weight:500}
+.chips a:hover{background:var(--acc);color:#fff}
+.notes{margin:0;padding:0;list-style:none;background:var(--card);border:1px solid var(--hair);border-radius:14px}
+.notes li{padding:14px 18px;border-bottom:1px solid var(--hair);font-size:14px}
+.notes li:last-child{border-bottom:0}
+.notes b{display:block;margin-bottom:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#F5F0EB;padding:1px 6px;border-radius:5px}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#F1ECE6;color:var(--ink2);font-size:11.5px;font-weight:500;vertical-align:1px}
+@media (max-width:720px){
+  .flow{grid-template-columns:1fr}
+  td.g{width:auto}
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--hair)}
+  td{border:0;padding:8px 16px}
+  td.g{padding-top:14px;font-weight:600;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="k">careCL · Developer handoff</p>
+    <h1>careCL 홈페이지 v2 — 프로젝트 목록</h1>
+    <p class="lead">국문 · 영문 페이지와 AI 피부 진단(설문 → 리포트)까지 모두 같은 사이트 안에서 서로 연결되어 있습니다. 아래 링크는 전부 실제 배포본입니다.</p>
+    <ul class="meta">
+      <li><b>사이트</b><a href="index.html">minji-ha.github.io/carecl-v2</a></li>
+      <li><b>소스(배포 파일)</b><a href="https://github.com/minji-ha/carecl-v2">github.com/minji-ha/carecl-v2</a></li>
+      <li><b>기준일</b>2026-11-30</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>사이트 페이지 <small>국문 ↔ 영문</small></h2>
+    <p class="desc">헤더 오른쪽 KR / EN 버튼으로 같은 페이지의 다른 언어판으로 이동합니다. 파일 이름 규칙은 <code>page.html</code> ↔ <code>page-en.html</code>입니다.</p>
+    <table>
+      <thead><tr><th>메뉴</th><th>국문</th><th>영문</th></tr></thead>
+      <tbody>
+        <tr><td class="g">메인</td><td><a href="index.html">메인</a><span class="path">index.html</span></td><td><a href="index-en.html">Main</a><span class="path">index-en.html</span></td></tr>
+        <tr><td class="g">Company</td><td><a href="about.html">회사 소개</a><span class="path">about.html</span></td><td><a href="about-en.html">About careCL</a><span class="path">about-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="greeting.html">브랜드 스토리</a><span class="path">greeting.html</span></td><td><a href="greeting-en.html">Our Story</a><span class="path">greeting-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="certification.html">수상 · 인증</a><span class="path">certification.html</span></td><td><a href="certification-en.html">Awards &amp; Certification</a><span class="path">certification-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="rnd.html">연구개발 · 특허</a><span class="path">rnd.html</span></td><td><a href="rnd-en.html">R&amp;D / Patent</a><span class="path">rnd-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="contact.html">문의</a><span class="path">contact.html</span></td><td><a href="contact-en.html">Contact</a><span class="path">contact-en.html</span></td></tr>
+        <tr><td class="g">Aging Lab</td><td><a href="aging-types.html">6가지 노화 타입</a><span class="path">aging-types.html</span></td><td><a href="aging-types-en.html">6 Aging Types</a><span class="path">aging-types-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="aging-map.html">22개 관리 부위 (Aging Map 22)</a><span class="path">aging-map.html</span></td><td><a href="aging-map-en.html">Aging Map 22</a><span class="path">aging-map-en.html</span></td></tr>
+        <tr><td class="g">Technology</td><td><a href="technology.html">TECH FIT 기술</a><span class="path">technology.html</span></td><td><a href="technology-en.html">careCL Technology</a><span class="path">technology-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="products.html">디바이스 · 코스메틱</a><span class="path">products.html</span></td><td><a href="products-en.html">Product</a><span class="path">products-en.html</span></td></tr>
+      </tbody>
+    </table>
+    <p class="desc" style="margin-top:12px">예전 주소는 새 페이지로 자동 이동합니다: <code>inquiry · partnership · press.html</code> → 문의(contact) 해당 칸, <code>cosmetics.html</code> → 제품(products#cosmetics), <code>carecl-technology.html</code> → technology. 영문도 같은 규칙(<code>-en</code>)입니다.</p>
+  </section>
+
+  <section>
+    <h2>AI 피부 진단 <small>설문 → 리포트 · 한글 전용</small></h2>
+    <p class="desc">영문 사이트에서 진단 버튼을 눌러도 한글 설문으로 연결됩니다. 영문 메인에 들어간 예시 진단서도 한글입니다.</p>
+    <div class="flow">
+      <div class="step"><em>01 · 진입</em><h3>메인 · 전 페이지 버튼</h3><p>메인 "진단이 끝나면 리포트로 받아봅니다" 섹션의 버튼, 모든 페이지 오른쪽 아래 "AI 피부 진단" 버튼</p><a href="index.html">메인에서 보기 →</a></div>
+      <div class="step"><em>02 · 설문</em><h3>AI 피부 상담</h3><p>대화형 설문. 마치면 답변을 <code>sessionStorage</code>(<code>ckuAnswers</code>)에 담아 리포트로 넘깁니다.</p><a href="lab-410bf9f9c6-survey-c.html">설문 열기 →</a></div>
+      <div class="step"><em>03 · 리포트</em><h3>AI 진단 리포트</h3><p>설문 답변으로 결과를 만듭니다. 설문 없이 열면 예시 결과(혼합형)로 보입니다.</p><a href="lab-410bf9f9c6-survey-c-result.html">리포트 열기 →</a></div>
+    </div>
+    <p class="desc" style="margin:16px 0 8px">리포트 바로 보기 (설문 없이, 유형별 · 회원/비회원 화면)</p>
+    <div class="chips">
+      <a href="lab-410bf9f9c6-survey-c-result.html?view=member&amp;type=early">초기노화형</a>
+      <a href="lab-410bf9f9c6-survey-c-result.html?view=member&amp;type=tired">피로형</a>
+      <a href="lab-410bf9f9c6-survey-c-result.html?view=member&amp;type=fine">잔주름형</a>
+      <a href="lab-410bf9f9c6-survey-c-result.html?view=member&amp;type=sag">변형·처짐형</a>
+      <a href="lab-410bf9f9c6-survey-c-result.html?view=member&amp;type=muscle">근육형</a>
+      <a href="lab-410bf9f9c6-survey-c-result.html?view=member&amp;type=mixed">혼합형</a>
+      <a href="lab-410bf9f9c6-survey-c-result.html?view=guest&amp;type=mixed">비회원 화면 (잠금)</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>참고용 시안 <small>사이트 메뉴에는 없음</small></h2>
+    <table>
+      <thead><tr><th>구분</th><th>페이지</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td class="g">이전 메인</td><td><a href="main-old.html">이전 메인 (국문)</a> · <a href="main-old-en.html">영문</a></td><td>v2 이전 GRID 메인</td></tr>
+        <tr><td class="g">이전 진단</td><td><a href="lab-410bf9f9c6-survey.html">노화 타입 진단 (선택형)</a></td><td>대화형 이전의 설문 화면</td></tr>
+        <tr><td class="g"></td><td><a href="lab-410bf9f9c6-survey-g.html">survey-g</a> · <a href="lab-410bf9f9c6-survey2.html">survey2</a></td><td>설문 화면 비교 시안</td></tr>
+        <tr><td class="g"></td><td><a href="lab-410bf9f9c6-survey-p1.html">p1</a> · <a href="lab-410bf9f9c6-survey-p2.html">p2</a> · <a href="lab-410bf9f9c6-survey-p3.html">p3</a> · <a href="lab-410bf9f9c6-survey-p4.html">p4</a> · <a href="lab-410bf9f9c6-survey-p5.html">p5</a> · <a href="lab-410bf9f9c6-survey-p6.html">p6</a></td><td>설문 왼쪽 그래픽 비교용</td></tr>
+        <tr><td class="g">이전 리포트</td><td><a href="lab-410bf9f9c6-report.html">진단 결과 리포트</a> · <a href="lab-410bf9f9c6-report-preview.html">결과지 시안</a></td><td>현재 리포트(survey-c-result) 이전 버전</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>개발 참고</h2>
+    <ul class="notes">
+      <li><b>구성</b>빌드된 정적 HTML · CSS · JS입니다. 스타일 <code>css/</code>(공통 stem · grid, 페이지별 detail · grid-sub · grid-home2, 리포트 report-x), 스크립트 <code>js/</code>(설문 survey-chat.js, 리포트 report.js, 헤더 grid-header.js), 이미지 <code>assets/img/</code>. CSS · JS 주소 뒤 <code>?v=</code>는 캐시 갱신용 빌드 번호입니다.</li>
+      <li><b>비공개 주소</b>설문 · 리포트 파일 앞의 <code>lab-410bf9f9c6-</code>는 정식 오픈 전 비공개용 접두어입니다. 정식 오픈 때 주소 정리가 필요합니다. 설문 · 리포트와 메인 v2(<code>index</code>)는 지금 검색 제외(noindex)입니다.</li>
+      <li><b>아직 연결 안 된 것</b>Login, 푸터 SNS 4개(인스타그램 · 페이스북 · 유튜브 · 카카오톡) — 주소가 정해지면 연결.</li>
+      <li><b>자료 대기</b>KC · RoHS · CB 인증서 이미지, 화장품 인증서, Technology "움직이는 대신, 집중했습니다" 유튜브 영상(자리만 있음, HTML 주석에 iframe 코드).</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
