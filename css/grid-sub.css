@@ -570,6 +570,9 @@ body:has(main.sub) .foot{margin-top:0!important}
   .ct-hero__body br{display:none}
 }
 .ct-hero__copy{max-width:38%}
+/* 영문판: 위 38%가 모바일의 max-width:none을 덮어 글이 한 단어씩 꺾인다 — 영문만 모바일에서 풀어 준다 (한글판은 그대로) */
+@media (max-width:860px){ :lang(en) .ct-hero__copy{max-width:none} }
+@media (min-width:861px){ :lang(en) .ct-hero__copy{max-width:44%} }
 
 /* Contact 문의 카드 v2 — 사진 배경 + 아래쪽 어두운 그라데이션 위 흰 글씨, 마우스를 올리면 사진이 살짝 확대되고 주황빛 */
 .ct-card{overflow:hidden;isolation:isolate;aspect-ratio:4/5;min-height:0;background:#1a1410;justify-content:flex-end}
@@ -869,3 +872,8 @@ body:has(main.sub) .foot{margin-top:0!important}
 .sub-body .dp-item__nick span{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--accent);line-height:1}
 .sub-body .dp-item--flip:hover .dp-item__nick svg,.sub-body .dp-item--flip:focus .dp-item__nick svg{transform:translateY(-2px);transition:transform .3s ease}
 @media (max-width:767px){.sub-body .dp-item .dp-item__nick svg{width:56px!important;height:56px!important}.sub-body .dp-item__nick{margin-bottom:8px}}
+
+/* 수정요청 1127: 주황 라벨 글씨 키움 */
+.sub-body .dp-label{font-size:15px}
+.sub .subhead .label{font-size:13px}
+@media (max-width:767px){.sub-body .dp-label{font-size:13px}.sub .subhead .label{font-size:12px}}

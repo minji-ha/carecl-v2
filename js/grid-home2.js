@@ -41,7 +41,8 @@
     v.muted = !v.muted;
     if (!v.muted) { v.play(); }
     b.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
-    b.setAttribute('aria-label', v.muted ? '소리 켜기' : '소리 끄기');
+    var en = document.documentElement.lang === 'en';
+    b.setAttribute('aria-label', v.muted ? (en ? 'Turn sound on' : '소리 켜기') : (en ? 'Turn sound off' : '소리 끄기'));
   });
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
   if (!('IntersectionObserver' in window)) return;

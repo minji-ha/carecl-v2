@@ -387,6 +387,7 @@
 .v2gl__h{display:flex;align-items:baseline;gap:6px;margin:0 0 14px;font-size:13px;font-weight:600;color:var(--ink)}
 .v2gl__h b{font-family:var(--f-title);font-weight:500;font-size:20px;line-height:1;color:var(--accent)}
 .v2gl__h b::after{content:"개국";margin-left:1px;font-family:var(--f-kr);font-size:12px;font-weight:500;color:var(--ink-2)}
+:lang(en) .v2gl__h b::after{content:none}   /* 영문판: 개국 → 옆 em(countries · contracts)이 대신 */
 .v2gl__h em{margin-left:auto;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);opacity:.7}
 .v2gl__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
 .v2gl__list li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
@@ -395,3 +396,24 @@
 .v2gl__list em{font-style:normal;font-size:11px;color:var(--ink-2)}
 @media (max-width:1080px){.v2gl{grid-template-columns:1fr}}
 @media (max-width:767px){.v2gl__list img{width:48px;height:36px}}
+
+/* ── 수정요청 1127 ── */
+/* 주황 라벨 글씨 키움 */
+.glabel,.v2row__k{font-size:14px;letter-spacing:.24em}
+@media (max-width:767px){.glabel,.v2row__k{font-size:12.5px}}
+/* 특허: 분류·명칭 없이 번호만, 2줄 2개씩 */
+.v2pat--grid{display:grid;grid-template-columns:1fr 1fr;border-top:0;gap:0 28px}
+.v2pat--grid li{display:flex;align-items:baseline;gap:12px;grid-template-columns:none;padding:18px 0;border-bottom:1px solid var(--hair)}
+.v2pat--grid li:nth-child(-n+2){border-top:1px solid var(--hair)}
+.v2pat--grid em{grid-row:auto;font-family:var(--f-title);font-size:13px;font-weight:500;letter-spacing:.06em}
+.v2pat--grid b{font-size:16px;letter-spacing:.01em}
+@media (max-width:767px){.v2pat--grid{gap:0 16px}.v2pat--grid li{padding:13px 0;gap:8px}.v2pat--grid b{font-size:14px}}
+/* 글로벌 수출 13개국 — 국기 한 판 */
+.v2gl{grid-template-columns:1fr}
+.v2gl__grp--all{background:#F7F5F3;padding:20px 18px 18px}
+.v2gl__list--13{grid-template-columns:repeat(7,minmax(0,1fr));gap:16px 8px}
+.v2gl__list--13 img{width:44px;height:33px;margin-bottom:6px}
+.v2gl__list--13 b{font-size:13px}
+.v2gl__list--13 em{font-size:10px}
+@media (max-width:1080px){.v2gl__list--13{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:767px){.v2gl__list--13{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}.v2gl__list--13 img{width:40px;height:30px}}

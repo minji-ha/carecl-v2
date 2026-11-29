@@ -304,7 +304,7 @@
 
     items.forEach(function (_, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'cov__dot'; b.setAttribute('aria-label', (i + 1) + '번 제품');
+      b.type = 'button'; b.className = 'cov__dot'; b.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Product ' + (i + 1) : (i + 1) + '번 제품');
       b.addEventListener('click', function () { go(i); hold(); });
       dotsBox.appendChild(b); dots.push(b);
     });

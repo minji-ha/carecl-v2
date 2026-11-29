@@ -325,3 +325,15 @@ button.aifab{border:0;font:inherit;cursor:default;-webkit-appearance:none;appear
 .lf{font-family:"careCL Logo",var(--f-ui),sans-serif;font-weight:400;letter-spacing:0}
 b .lf,strong .lf{font-weight:400}
 .lf em,.lf i{font-family:inherit!important}
+
+/* ── 수정요청 1127: 헤더 KR/EN이 눈에 띄게 — 지구 아이콘 + 테두리 알약 ── */
+.header__lang{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 10px;border:1px solid rgba(224,102,43,.45);border-radius:999px;background:rgba(224,102,43,.06);font-size:13px!important;letter-spacing:.06em}
+.header__nav .header__lang a{font-size:13px!important;font-weight:600!important}
+.header .header__lang a[aria-current="true"]{color:var(--accent)!important;opacity:1!important}
+.header .header__lang a:not([aria-current="true"]){opacity:.55}
+.header__lang i{opacity:.4;font-style:normal}
+.header__globe{width:15px;height:15px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6}
+body.on-hero .header:not(.is-solid) .header__lang{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
+body.on-hero .header:not(.is-solid) .header__lang a[aria-current="true"]{color:#fff!important}
+body.on-hero .header:not(.is-solid) .header__globe{stroke:#fff}
+.mnav__util .header__lang{height:36px}

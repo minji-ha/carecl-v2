@@ -694,3 +694,54 @@
 }
 /* 261102 — LED 헤드 주변은 색 번짐 없이 아주 연한 회색 */
 .mpanel__vis,.mpanel--ems .mpanel__vis{background:#F5F4F2}
+
+/* ── 수정요청 1127: 인증 페이지 — 디바이스 인증 / 화장품 인증 두 판, 이름만 · 오른쪽 제품 사진 ── */
+.certx{align-items:start}
+.certx + .certx{margin-top:clamp(80px,8vw,150px);padding-top:clamp(60px,6vw,110px);border-top:1px solid var(--hair)}
+.certx__k{margin:0 0 16px;font-family:var(--f-ui);font-size:14px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.certx__t{margin:0 0 clamp(24px,2.4vw,40px);font-family:var(--f-kr);font-weight:500;font-size:clamp(26px,2.4vw,40px);line-height:1.3;color:var(--ink)}
+.certx__list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,2.4vw,40px)}
+.certx__list li{padding:clamp(16px,1.5vw,24px) 0}
+.certx__list b{margin:0;font-size:clamp(22px,2.1vw,36px)}
+.certx__vis{position:relative;border-radius:24px;background:linear-gradient(150deg,#F6F1EC,#FBE9DD);padding:clamp(22px,2.4vw,40px);aspect-ratio:1/.86;overflow:hidden}
+.certx__stack{position:absolute;left:clamp(18px,2vw,36px);right:28%;top:clamp(26px,3vw,48px);aspect-ratio:auto;height:62%}
+.certx__stack img,.certx__ph{left:calc(var(--i) * 9.5%)!important;width:42%!important}
+.certx__stack--4 img,.certx__stack--4 .certx__ph{left:calc(var(--i) * 17%)!important}
+.certx__ph{position:absolute;top:8%;z-index:var(--i);aspect-ratio:1/1.414;border-radius:4px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 18px 40px -18px rgba(51,27,15,.45),0 0 0 1px rgba(51,27,15,.06);outline:1px dashed rgba(224,102,43,.45);outline-offset:-10px;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.certx__ph:hover{z-index:10;transform:translateY(-6%) scale(1.06)}
+.certx__ph b{font-family:var(--f-title);font-weight:500;font-size:clamp(15px,1.4vw,22px);color:var(--ink)}
+.certx__ph small{font-size:11px;color:var(--ink-2);letter-spacing:.02em}
+.certx__prod{position:absolute;margin:0;right:clamp(16px,2vw,34px);bottom:clamp(14px,1.6vw,26px);display:flex;align-items:flex-end;gap:4%;z-index:12;pointer-events:none}
+.certx__prod img{display:block;height:100%;width:auto;filter:drop-shadow(0 22px 26px rgba(51,27,15,.28))}
+.certx__prod--dev{height:84%}
+.certx__prod--cos{height:56%;left:30%;justify-content:flex-end}
+.certx__prod--cos img:nth-child(1){height:62%}
+.certx__prod--cos img:nth-child(2){height:100%}
+.certx__prod--cos img:nth-child(3){height:94%}
+@media (max-width:1080px){.certx__vis{max-width:620px;width:100%;margin-inline:auto}}
+@media (max-width:767px){.certx__list b{font-size:21px}.certx__vis{border-radius:18px}.certx__ph small{font-size:9.5px}.certx__k{font-size:12.5px}}
+/* 수정요청 1127: R&D 특허 — 번호만 4줄, 특허증 4장 */
+.patx__list--no li{padding:clamp(18px,1.7vw,28px) 0}
+.patx__list--no b{margin:0}
+.patx__stack--4 img{left:calc(var(--i) * 20%);width:38%;transform:rotate(calc((var(--i) - 1.5) * 4deg))}
+@media (max-width:767px){.patx__stack--4{aspect-ratio:1/.72}}
+/* 수정요청 1127: 기술 페이지 — 유튜브 영상 자리 · 모드 실사 사진 */
+.ytslot{margin:clamp(36px,3.6vw,64px) auto 0;max-width:1080px;aspect-ratio:16/9;border-radius:22px;background:#1E1A17;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 30px 60px -30px rgba(51,27,15,.45)}
+.ytslot iframe{width:100%;height:100%;border:0;border-radius:inherit}
+.ytslot__ico svg{display:block;width:72px;height:auto}
+.ytslot b{font-size:16px;font-weight:600;letter-spacing:.02em}
+.ytslot small{font-size:13px;opacity:.6}
+.mpanel__vis--photo{background:#F2F1EF}
+.mpanel__vis--photo img{filter:none;object-fit:cover;object-position:50% 40%}
+/* 자리 표시 카드: 겹쳐도 이름이 보이게 왼쪽 위에 */
+.certx__ph{align-items:flex-start;justify-content:flex-start;padding:16px 0 0 14px}
+.certx__ph b{font-size:clamp(13px,1.1vw,17px)}
+.certx__ph small{display:none}
+.certx__ph:last-child small,.certx__ph:hover small{display:block}
+.certx__stack--4{height:52%}
+.certx__stack--4 img,.certx__stack--4 .certx__ph{left:calc(var(--i) * 22%)!important;width:32%!important}
+.certx__prod--cos{height:46%}
+.certx__stack:not(.certx__stack--4) img,.certx__stack:not(.certx__stack--4) .certx__ph{left:calc(var(--i) * 10.6%)!important;width:36%!important}
+.mpanel__vis--photo img{object-fit:contain;object-position:50% 50%;background:#F2F1EF}
