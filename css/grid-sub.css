@@ -877,3 +877,23 @@ body:has(main.sub) .foot{margin-top:0!important}
 .sub-body .dp-label{font-size:15px}
 .sub .subhead .label{font-size:13px}
 @media (max-width:767px){.sub-body .dp-label{font-size:13px}.sub .subhead .label{font-size:12px}}
+
+/* 1129: R&D 숫자 결과 — 디바이스 대신 얼굴 라인 일러스트 + 관리 포인트, 카드 넓게 */
+.sub-body #results .tres2__dev--face::after{display:none}
+.tres2__face{position:relative;display:inline-block}
+.sub-body #results .tres2__dev--face img{height:clamp(320px,30vw,440px);filter:none;opacity:.92}
+.tres2__dots i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(224,102,43,.18)}
+.tres2__dots i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(224,102,43,.55);animation:facePing 2.8s var(--d,0s) infinite ease-out}
+@keyframes facePing{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tres2__dots i::after{animation:none}}
+@media (min-width:1081px){
+  .sub-body #results .tres2{max-width:none;height:640px;--s:160px;--cy:236px}
+  .sub-body #results .tres2__dev--face{top:calc(var(--cy) - 210px)}
+  .sub-body #results .tres2__col--l .tcard:nth-child(1){--x:-400px}
+  .sub-body #results .tres2__col--l .tcard:nth-child(2){--x:-450px}
+  .sub-body #results .tres2__col--l .tcard:nth-child(3){--x:-400px}
+  .sub-body #results .tres2__col--r .tcard:nth-child(1){--x:400px}
+  .sub-body #results .tres2__col--r .tcard:nth-child(2){--x:450px}
+  .sub-body #results .tres2__col--r .tcard:nth-child(3){--x:400px}
+}
+@media (max-width:1080px){.sub-body #results .tres2__dev--face{height:auto}.sub-body #results .tres2__dev--face img{height:300px}}
