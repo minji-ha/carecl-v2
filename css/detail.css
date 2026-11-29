@@ -814,3 +814,5 @@
 .certx__vis{background:#FCC48E url(../assets/img/cert-bg-wave.jpg) center/cover no-repeat}
 .certx__vis--cos{background-position:right center}
 .certx__vis::before,.certx__vis::after{content:none}
+/* 1129 v5: 인증서 6장 (빈칸 없음) */
+.certdocs__item{left:calc(var(--i) * 15.36%)}
