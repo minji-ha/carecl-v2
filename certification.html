@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
-<link rel="stylesheet" href="css/stem.css?v=261129191849">
-<link rel="stylesheet" href="css/home261019.css?v=261129191849">
-<link rel="stylesheet" href="css/sub.css?v=261129191849">
-<link rel="stylesheet" href="css/detail.css?v=261129191849">
-<link rel="stylesheet" href="css/grid.css?v=261129191849">
-<link rel="stylesheet" href="css/grid-sub.css?v=261129191849">
+<link rel="stylesheet" href="css/stem.css?v=261129202633">
+<link rel="stylesheet" href="css/home261019.css?v=261129202633">
+<link rel="stylesheet" href="css/sub.css?v=261129202633">
+<link rel="stylesheet" href="css/detail.css?v=261129202633">
+<link rel="stylesheet" href="css/grid.css?v=261129202633">
+<link rel="stylesheet" href="css/grid-sub.css?v=261129202633">
 <script type="importmap">{"imports":{"three":"./libs/three/three.module.min.js"}}</script>
 </head>
 <body>
@@ -65,10 +65,11 @@
         <p class="dp-lead">특허청 · 인증기관에서 발급한<br>인증서 원본입니다.</p>
       </div>
     </div>
-    <!-- 수정요청 1127: 디바이스 인증 — KC → FCC → CE → 나머지 순서, 분류·설명 글은 빼고 이름만. 오른쪽에 디바이스 사진 -->
+    <!-- 1129: 디바이스 인증 — 위: 인증 목록 + 디바이스 이미지 / 아래: 인증서 원본 작은 카드 (KC·RoHS·CB는 파일 받으면 certdocs__ph 자리에 img로 교체) -->
     <div class="patx certx">
       <div class="certx__col">
         <p class="certx__k rv">Device</p>
+        <h3 class="certx__t rv">디바이스 인증</h3>
         <ol class="patx__list certx__list">
           <li class="rv"><b>KC</b></li>
           <li class="rv" data-d="1"><b>FCC</b></li>
@@ -79,21 +80,22 @@
           <li class="rv"><b>ISO 14001</b></li>
         </ol>
       </div>
-      <div class="certx__vis rv">
-        <div class="patx__stack patx__stack--cert certx__stack">
-          <span class="certx__ph" style="--i:0"><b>KC</b><small>인증서 이미지 자리</small></span>
-          <img src="assets/img/doc/cert-fcc.jpg" alt="FCC Supplier's Declaration of Conformity" loading="lazy" style="--i:1">
-          <img src="assets/img/doc/cert-ce.jpg" alt="CE Declaration of Conformity" loading="lazy" style="--i:2">
-          <span class="certx__ph" style="--i:3"><b>RoHS</b><small>인증서 이미지 자리</small></span>
-          <span class="certx__ph" style="--i:4"><b>CB</b><small>인증서 이미지 자리</small></span>
-          <img src="assets/img/doc/cert-iso9001-en.jpg" alt="ISO 9001 인증서" loading="lazy" style="--i:5">
-          <img src="assets/img/doc/cert-iso14001-en.jpg" alt="ISO 14001 인증서" loading="lazy" style="--i:6">
-        </div>
-        <figure class="certx__prod certx__prod--dev"><img src="assets/img/cut-device.png" alt="careCL TECH FIT 디바이스" loading="lazy"></figure>
+      <figure class="certx__vis certx__vis--dev rv"><img src="assets/img/cut-device.png" alt="careCL TECH FIT 디바이스" loading="lazy"></figure>
+    </div>
+    <div class="certdocs">
+      <p class="certx__k rv">Certificates</p>
+      <div class="certdocs__row">
+        <figure class="certdocs__item rv"><div class="certdocs__doc"><span class="certdocs__ph">인증서 이미지 자리</span></div><figcaption>KC</figcaption></figure>
+        <figure class="certdocs__item rv" data-d="1"><div class="certdocs__doc"><img src="assets/img/doc/cert-fcc.jpg" alt="FCC Supplier's Declaration of Conformity" loading="lazy"></div><figcaption>FCC</figcaption></figure>
+        <figure class="certdocs__item rv" data-d="2"><div class="certdocs__doc"><img src="assets/img/doc/cert-ce.jpg" alt="CE Declaration of Conformity" loading="lazy"></div><figcaption>CE</figcaption></figure>
+        <figure class="certdocs__item rv" data-d="3"><div class="certdocs__doc"><span class="certdocs__ph">인증서 이미지 자리</span></div><figcaption>RoHS</figcaption></figure>
+        <figure class="certdocs__item rv"><div class="certdocs__doc"><span class="certdocs__ph">인증서 이미지 자리</span></div><figcaption>CB</figcaption></figure>
+        <figure class="certdocs__item rv" data-d="1"><div class="certdocs__doc"><img src="assets/img/doc/cert-iso9001-en.jpg" alt="ISO 9001 인증서" loading="lazy"></div><figcaption>ISO 9001</figcaption></figure>
+        <figure class="certdocs__item rv" data-d="2"><div class="certdocs__doc"><img src="assets/img/doc/cert-iso14001-en.jpg" alt="ISO 14001 인증서" loading="lazy"></div><figcaption>ISO 14001</figcaption></figure>
       </div>
     </div>
 
-    <!-- 수정요청 1127: 화장품 인증 자리 — MOCRA · CPNP · 후생성 · NMPA (인증서 받으면 자리 교체) -->
+    <!-- 1129: 화장품 인증 — 인증서 없이 화장품 이미지만 -->
     <div class="patx certx certx--cos">
       <div class="certx__col">
         <p class="certx__k rv">Cosmetics</p>
@@ -105,19 +107,11 @@
           <li class="rv"><b>NMPA</b></li>
         </ol>
       </div>
-      <div class="certx__vis rv">
-        <div class="patx__stack patx__stack--cert certx__stack certx__stack--4">
-          <span class="certx__ph" style="--i:0"><b>MOCRA</b><small>인증서 이미지 자리</small></span>
-          <span class="certx__ph" style="--i:1"><b>CPNP</b><small>인증서 이미지 자리</small></span>
-          <span class="certx__ph" style="--i:2"><b>후생성</b><small>인증서 이미지 자리</small></span>
-          <span class="certx__ph" style="--i:3"><b>NMPA</b><small>인증서 이미지 자리</small></span>
-        </div>
-        <figure class="certx__prod certx__prod--cos">
-          <img src="assets/img/cut-mask.png" alt="careCL 그리드 마스크" loading="lazy">
-          <img src="assets/img/cut-gel.png" alt="careCL 콜라겐 부스터 젤" loading="lazy">
-          <img src="assets/img/cut-serum.png" alt="careCL 토닝 세럼" loading="lazy">
-        </figure>
-      </div>
+      <figure class="certx__vis certx__vis--cos rv">
+        <img src="assets/img/cut-mask.png" alt="careCL 그리드 마스크" loading="lazy">
+        <img src="assets/img/cut-gel.png" alt="careCL 콜라겐 부스터 젤" loading="lazy">
+        <img src="assets/img/cut-serum.png" alt="careCL 토닝 세럼" loading="lazy">
+      </figure>
     </div>
   </div>
 </section>
@@ -153,9 +147,9 @@
 </footer>
 <button type="button" class="aifab" aria-label="AI 피부 진단"><span class="aifab__ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor" opacity=".9"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor" opacity=".7"/></svg></span><span class="aifab__txt">AI 피부 진단</span></button>
 <script src="libs/lenis.min.js"></script>
-<script src="js/led.js?v=261129191849"></script>
-<script src="js/stem.js?v=261129191849"></script>
+<script src="js/led.js?v=261129202633"></script>
+<script src="js/stem.js?v=261129202633"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
-<script src="js/grid-header.js?v=261129191849"></script>
+<script src="js/grid-header.js?v=261129202633"></script>
 </body>
 </html>
