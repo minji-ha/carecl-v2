@@ -661,3 +661,6 @@ a.v2press__in:hover .v2press__go{transform:rotate(45deg)}
   .v2types.is-drop .v2types__pin{position:relative;height:auto}
   .v2type{--p:1!important;--t:1!important;transform:none!important;opacity:1!important}
 }
+
+/* 메인 v2: 마지막 기사 영역과 푸터 사이 여백 없음 (12-04 요청) */
+main.ghome.ghome--v2 + footer.foot{margin-top:0}

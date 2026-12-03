@@ -906,3 +906,95 @@ body:has(main.sub) .foot{margin-top:0!important}
 @keyframes faceReveal{0%,8%{clip-path:inset(0 100% 0 0);opacity:1}40%,72%{clip-path:inset(0 0 0 0);opacity:1}88%{clip-path:inset(0 0 0 0);opacity:0}100%{clip-path:inset(0 100% 0 0);opacity:0}}
 @keyframes faceScan{0%,8%{left:0;opacity:0}11%{opacity:1}37%{opacity:1}40%{left:100%;opacity:0}100%{left:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.sub-body #results .tres2__face .tres2__photo{animation:none;clip-path:none}.tres2__scan{display:none}}
+
+/* ── 1204 Patent / R&D: 지식재산권 12건 요약 + 증서 줄 + 연구개발 */
+.ipsum{margin:clamp(40px,4vw,72px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
+.ipsum>div{padding:clamp(16px,1.5vw,24px) clamp(12px,1.4vw,24px) 0;border-left:1px solid var(--hair,rgba(30,26,23,.12))}
+.ipsum>div:first-child{border-left:0;padding-left:0}
+.ipsum dt{font-family:var(--f-ui);font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.ipsum dd{margin:8px 0 0;font-size:16px;color:var(--ink)}
+.ipsum dd b{font-family:var(--f-title);font-weight:400;font-size:clamp(44px,4.2vw,72px);line-height:1;letter-spacing:-.02em;margin-right:4px}
+.ipgroup{margin:clamp(48px,4.6vw,80px) 0 0;font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.patrow--ip{margin-top:clamp(18px,1.6vw,26px)}
+.iprow{list-style:none;margin:clamp(18px,1.6vw,26px) 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.2vw,20px)}
+.iprow figure{margin:0}
+.iprow__doc{aspect-ratio:760/1075;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -22px rgba(51,27,15,.45),0 0 0 1px rgba(51,27,15,.08)}
+.iprow__doc img{display:block;width:100%;height:100%;object-fit:cover}
+.iprow__doc.is-empty{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#FBF8F5 0 10px,#F5EFE9 10px 20px);text-align:center}
+.iprow__doc.is-empty span{font-size:11.5px;line-height:1.5;color:#A89D93}
+.iprow figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--ink);display:flex;align-items:baseline;gap:8px}
+.iprow figcaption em{font-style:normal;font-family:var(--f-ui);font-weight:600;font-size:11px;letter-spacing:.12em;color:var(--accent)}
+.iprow figcaption b{font-size:clamp(12.5px,.95vw,15px);font-weight:600;color:var(--ink);line-height:1.3}
+.rndlab__in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,96px);align-items:center}
+.rndlab__img{margin:0;border-radius:var(--r,16px);overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px -40px rgba(51,27,15,.5)}
+.rndlab__img img{display:block;width:100%;height:100%;object-fit:cover}
+.rndlab__copy .dp-title{margin-top:.35em}
+.rndlab__copy .dp-lead{margin-top:1.2em}
+.rndbadge{list-style:none;margin:clamp(28px,2.6vw,44px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rndbadge li{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(30,26,23,.06)}
+.rndbadge i{grid-row:1 / span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(224,102,43,.1);font-style:normal;font-family:var(--f-title);font-size:18px;color:var(--accent)}
+.rndbadge b{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.rndbadge span{font-size:12px;color:var(--ink-2);line-height:1.4}
+@media (max-width:1080px){.iprow{grid-template-columns:repeat(4,minmax(0,1fr))}.ipsum{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.ipsum>div:nth-child(4){border-left:0;padding-left:0}.rndlab__in{grid-template-columns:1fr}}
+@media (max-width:767px){.ipsum{grid-template-columns:repeat(2,minmax(0,1fr))}.ipsum>div{border-left:0;padding-left:0}.ipsum dd b{font-size:40px}.iprow{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.rndbadge{grid-template-columns:1fr}}
+
+/* ── 1204 보도자료 게시판 */
+.mdlist{margin-top:clamp(40px,4vw,72px);border-top:2px solid var(--ink)}
+.mdlist__head,.mdlist__row{display:grid;grid-template-columns:64px 160px 1fr 120px 40px;align-items:center;gap:16px}
+.mdlist__head{padding:14px 0;border-bottom:1px solid var(--hair,rgba(30,26,23,.12));font-family:var(--f-ui);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.mdlist__head span:last-child{grid-column:4 / span 2}
+.mdlist__rows{list-style:none;margin:0;padding:0}
+.mdlist__row{padding:clamp(20px,1.8vw,28px) 0;border-bottom:1px solid var(--hair,rgba(30,26,23,.12));transition:background .25s}
+a.mdlist__row{color:inherit}
+a.mdlist__row:hover{background:#FBF6F1}
+.mdlist__no{font-family:var(--f-ui);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.08em}
+.mdlist__src{font-size:14px;font-weight:600;color:var(--ink-2)}
+.mdlist__t{font-size:clamp(16px,1.2vw,19px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.mdlist__d{font-family:var(--f-ui);font-size:13px;color:#9A8F86}
+.mdlist__go{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(30,26,23,.14)}
+.mdlist__go svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mdlist__row.is-empty .mdlist__t,.mdlist__row.is-empty .mdlist__src{color:#B5ABA2}
+.mdlist__row.is-empty .mdlist__go{opacity:.4}
+.mdlist__more{margin-top:28px;font-size:14px;color:var(--ink-2)}
+.mdlist__more a{color:var(--accent);font-weight:600;margin-left:8px}
+@media (max-width:767px){
+  .mdlist__head{display:none}
+  .mdlist__row{grid-template-columns:auto 1fr auto;grid-template-areas:"no src go" "t t t" "d d d";gap:6px 10px}
+  .mdlist__no{grid-area:no}.mdlist__src{grid-area:src;font-size:13px}.mdlist__go{grid-area:go;width:32px;height:32px}.mdlist__t{grid-area:t;font-size:16px}.mdlist__d{grid-area:d;font-size:12px}
+}
+
+/* ── 1204 Aging Map 22: 구역을 누르면 부위별 노화 특징 */
+.amz .dp__in{padding-top:0}
+.amz__tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.amz__tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border:1.5px solid rgba(30,26,23,.12);border-radius:16px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;position:relative;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.amz__tab b{font-family:var(--f-title);font-size:clamp(20px,1.7vw,28px);font-weight:500;line-height:1.1}
+.amz__tab span{font-size:13.5px;color:var(--ink-2)}
+.amz__tab i{position:absolute;top:16px;right:18px;font-style:normal;font-family:var(--f-ui);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.amz__tab:hover{border-color:var(--accent);transform:translateY(-2px)}
+.amz__tab.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.amz__tab.is-on span,.amz__tab.is-on i{color:rgba(255,255,255,.85)}
+.amz__panel{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,72px);align-items:center;margin-top:clamp(24px,2.4vw,40px)}
+.amz__panel[hidden]{display:none}
+.amz__panel.is-on .amz__vis,.amz__panel.is-on .amz__copy{animation:amzIn .6s cubic-bezier(.16,1,.3,1) both}
+.amz__panel.is-on .amz__copy{animation-delay:.08s}
+@keyframes amzIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.amz__vis{margin:0;border-radius:var(--r,16px);overflow:hidden;background:#F3EEEA}
+.amz__vis--face{position:relative;aspect-ratio:4/3}
+.amz__stage{position:absolute;left:-38%;top:-10%;width:170%;aspect-ratio:1672/941}
+.amz__stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.amz__dots{position:absolute;inset:0}
+.amz__dots i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(224,102,43,.25);animation:amzDot .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 70ms + .15s)}
+.amz__dots em{position:absolute;left:14px;top:-5px;font-style:normal;font-family:var(--f-ui);font-size:11px;font-weight:700;color:#fff;background:rgba(30,26,23,.6);padding:1px 5px;border-radius:4px;white-space:nowrap}
+@keyframes amzDot{from{transform:scale(0)}to{transform:scale(1)}}
+.amz__vis--body{background:#fff;box-shadow:0 0 0 1px rgba(30,26,23,.06)}
+.amz__vis--body img{display:block;width:100%;height:auto;padding:clamp(16px,2vw,32px)}
+.amz__t{margin:0;font-family:var(--f-title);font-size:clamp(26px,2.4vw,40px);font-weight:500;line-height:1.2;color:var(--ink)}
+.amz__t .amz__n{display:inline-block;margin-left:6px;font-family:var(--f-kr,inherit);font-size:.5em;font-weight:600;color:var(--accent);vertical-align:.35em}
+.amz__lead{margin:1em 0 0;font-size:clamp(15px,1.1vw,17px);line-height:1.75;color:var(--ink-2)}
+.amz__lead b{color:var(--ink);font-weight:700}
+.amz__list{list-style:none;margin:clamp(20px,2vw,32px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.amz__list li{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(30,26,23,.08);font-size:14px;color:var(--ink)}
+.amz__list code{font-family:var(--f-ui);font-size:11px;font-weight:700;color:var(--accent)}
+@media (max-width:900px){.amz__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.amz__panel{grid-template-columns:1fr}.amz__tab{padding:14px 16px}.amz__tab span{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.amz__panel.is-on .amz__vis,.amz__panel.is-on .amz__copy,.amz__dots i{animation:none}}
+.why5__vid{margin-top:clamp(32px,3vw,56px)}

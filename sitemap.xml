@@ -102,6 +102,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/contact.html"/>
   </url>
   <url>
+    <loc>https://minji-ha.github.io/carecl-v2/media.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/media.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/media-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/media.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/media-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/media.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/media-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/media.html"/>
+  </url>
+  <url>
     <loc>https://minji-ha.github.io/carecl-v2/aging-types.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>

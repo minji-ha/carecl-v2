@@ -238,6 +238,7 @@
       roles[order[0]] = '대표';
     }
 
+    var male = answers[17] === '남성' || /[?&]sex=m(&|$)/.test(location.search);   // 1204: 남성이면 리포트 부위 사진을 남성으로
     var locked = !!(PREVIEW && PREVIEW.view === 'guest');
     if (main) main.classList.toggle('is-locked', locked);
     form.innerHTML = window.ckuReport.html(key, {
@@ -247,7 +248,8 @@
       parts: (answers[14] || []).join(' · '),
       restart: true,
       locked: locked,
-      loginHref: (location.pathname.split('/').pop() || 'survey.html') + '?view=member&type=' + key + ((location.search.match(/[?&](g=\d)/) || [])[1] ? '&' + location.search.match(/[?&](g=\d)/)[1] : '')   // 시안에서는 로그인 대신 같은 페이지의 '로그인 후' 화면으로 이동
+      male: male,
+      loginHref: (location.pathname.split('/').pop() || 'survey.html') + '?view=member&type=' + key + (male ? '&sex=m' : '') + ((location.search.match(/[?&](g=\d)/) || [])[1] ? '&' + location.search.match(/[?&](g=\d)/)[1] : '')   // 시안에서는 로그인 대신 같은 페이지의 '로그인 후' 화면으로 이동
     });
     window.ckuReport.fillBars(form);
     // 결과 커버의 유형 이름 옆 오각형 — 로그인 전에도 신호 분포를 보여 준다(11-27 요청). 미리보기는 예시 응답.

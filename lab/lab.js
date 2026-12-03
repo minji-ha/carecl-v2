@@ -37,7 +37,7 @@
 
   function ui() {
     var panel = document.querySelector('.panel');
-    panel.appendChild(el('<div class="head"><em>AI SKIN AGENT</em><b>Aging Map 22</b><p>얼굴을 22개 좌표로 나누어<br>당신의 노화 타입을 진단합니다</p></div>'));
+    panel.appendChild(el('<div class="head"><em>AI AGING AGENT</em><b>Aging Map 22</b><p>얼굴을 22개 좌표로 나누어<br>당신의 노화 타입을 진단합니다</p></div>'));
     panel.appendChild(el('<div class="hud"><div class="q" data-q><b>READY</b>설문을 시작하면 분석이 시작돼요</div><div class="pct"><span data-pct>0</span>%<small>ANALYZING</small></div></div>'));
     panel.appendChild(el('<div class="result" data-result><small>DIAGNOSIS</small><b>혼합형</b><span>대표 잔주름형 · 보조 변형·처짐형</span></div>'));
     if (EMBED) return;

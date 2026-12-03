@@ -12,7 +12,7 @@
   var bar = document.querySelector('.svc__bar');
   if (!S || (!thread && !document.querySelector('.sv--result'))) return;
 
-  /* AI 아이콘 — 사이트 'AI 피부 진단' 버튼과 같은 반짝임 */
+  /* AI 아이콘 — 사이트 'AI 노화 진단' 버튼과 같은 반짝임 */
   var ICO = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor" opacity=".9"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor" opacity=".7"/></svg>';
   var Q = S.Q, N = Q.length, answers = {}, cur = -1, busy = false, turns = [];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -140,7 +140,7 @@
   async function start() {
     var turn = el('div', 'svc-turn svc-turn--intro'); thread.appendChild(turn);
     await sleep(400);
-    await ai(turn, '안녕하세요. <i>careCL</i> AI 피부 에이전트예요.');
+    await ai(turn, '안녕하세요. <i>careCL</i> AI 노화 에이전트예요.');
     await ai(turn, '18개의 질문으로 <em>당신의 노화 타입</em>과,<br>얼굴 22개 부위 중 <em>먼저 관리할 곳</em>을 찾아 드릴게요.');
     await ai(turn, '이 상담은 피부과 전문의 인나 콜구넨코(Inna Kolgunenko) 박사의 5가지 노화 형태(Morphotypes)와 한국인 피부 노화 연구를 바탕으로, 노화를 6가지 타입과 22개 부위로 나누어 봅니다. 비회원도 참여할 수 있어요.', null, true);
     var c = el('div', 'svc-pick svc-pick--start',
@@ -178,7 +178,7 @@
     var paper = document.createElement('section');
     paper.className = 'svc-paper';
     paper.innerHTML =
-      '<header class="svc-doc"><p class="svc-doc__brand"><b class="lf">careCL</b><span>AI Skin Diagnosis Report</span></p><p class="svc-doc__no">No. ' + no + '</p></header>' +
+      '<header class="svc-doc"><p class="svc-doc__brand"><b class="lf">careCL</b><span>AI Aging Diagnosis Report</span></p><p class="svc-doc__no">No. ' + no + '</p></header>' +
       '<h2 class="svc-paper__title"><b>피부 노화 분석 결과</b><span>Aging Map 22 Analysis</span></h2>' +
       '<dl class="svc-paper__info"><div><dt>발급번호</dt><dd>' + no + '</dd></div><div><dt>발급일</dt><dd>' + ymd + '</dd></div>' +
       '<div><dt>분석 방식</dt><dd>설문 18문항</dd></div><div><dt>분석 기준</dt><dd>Aging Map 22</dd></div></dl>' +
@@ -248,4 +248,17 @@
   if (bar) bar.addEventListener('click', function (e) { if (e.target.closest('[data-back]')) back(); });
 
   start();
+})();
+
+/* 1204 노션: 설문·리포트는 한글 전용 — 헤더 EN을 누르면 안내만 띄운다 */
+(function () {
+  var t;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.header__lang a[lang="en"]');
+    if (!a) return;
+    e.preventDefault();
+    var el = document.querySelector('.svc-toast');
+    if (!el) { el = document.createElement('div'); el.className = 'svc-toast'; el.setAttribute('role', 'status'); el.textContent = '영문 버전은 지원 준비중입니다.'; document.body.appendChild(el); }
+    el.classList.add('on'); clearTimeout(t); t = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  });
 })();

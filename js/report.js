@@ -360,7 +360,7 @@
       (areas.length ? '<section class="cku-card" data-sec="area">' + title('area', '집중 케어가 필요한 부위') +
         (D.areaIntro ? '<p class="rx-lead">' + esc(D.areaIntro) + '</p>' : '') +
         '<div class="rx-areas" style="--n:' + areas.length + '">' + areas.map(function (a) {
-          return '<article class="rx-area"><div class="rx-area__zoom"><img src="' + RIMG + 'area/' + esc(a.code) + '.jpg" alt="' + esc(a.name) + ' 위치" loading="lazy"><i class="rx-area__dot" aria-hidden="true"></i></div>' +
+          return '<article class="rx-area"><div class="rx-area__zoom"><img src="' + RIMG + 'area/' + esc(a.code) + (opts.male ? '-m' : '') + '.jpg" alt="' + esc(a.name) + ' 위치" loading="lazy"><i class="rx-area__dot" aria-hidden="true"></i></div>' +
             '<div class="rx-area__txt"><code class="rx-code">' + esc(a.code) + '</code><h4 class="rx-area__name">' + esc(a.name) + '</h4>' +
             (a.pattern ? '<span class="rx-area__pat">' + esc(a.pattern) + '</span>' : '') + '</div></article>';
         }).join('') + '</div>' +
@@ -421,7 +421,7 @@
 
       /* AI 맞춤 상담 */
       '<section class="cku-card cku-card-dark">' + title('ai', 'AI 맞춤 상담') +
-        '<div class="rx-ai"><p class="rx-ai__who"><span class="rx-ai__av">AI</span><b>careCL AI 피부 에이전트</b><small>설문 결과를 읽고 고객님께 쓴 상담 글</small></p>' +
+        '<div class="rx-ai"><p class="rx-ai__who"><span class="rx-ai__av">AI</span><b>careCL AI 노화 에이전트</b><small>설문 결과를 읽고 고객님께 쓴 상담 글</small></p>' +
         (k === 'mixed'
           ? '<div class="cku-ai-answer">' + AI_SAMPLE.map(function (t) { return '<p>' + aiHighlight(esc(t)) + '</p>'; }).join('') + '</div>'
           : '<div class="cku-ai-answer"><p>결과를 바탕으로 AI가 고객님께 쓴 맞춤 상담 글이 이 자리에 들어갑니다. (답변은 결과마다 한 번 만들어 저장돼요.)</p></div>') +
@@ -463,7 +463,7 @@
         '<div class="cku-lock-preview" aria-hidden="true" inert>' + preview + '</div>' +
         '<div class="cku-lock-box" role="region" aria-label="로그인 안내">' +
           '<span class="cku-lock-ico">' + icon('lock') + '</span>' +
-          '<p class="cku-lock-title">로그인하면 더 자세한<br>AI 피부 진단을 받을 수 있어요</p>' +
+          '<p class="cku-lock-title">로그인하면 더 자세한<br>AI 노화 진단을 받을 수 있어요</p>' +
           '<p class="cku-lock-desc">고객님만을 위한 집중 케어 부위, 맞춤 홈케어 루틴, <br>TECH FIT 사용법과 AI 맞춤 상담을 확인해보세요.</p>' +
           '<ul class="cku-lock-list"><li>집중 케어 부위</li><li>홈케어 루틴 · 성분</li><li>TECH FIT 맞춤 사용법</li><li>AI 맞춤 상담</li><li>전용 혜택</li></ul>' +
           '<a class="cku-btn cku-btn-primary cku-lock-btn" href="' + esc(opts.loginHref || '#') + '">로그인하고 전체 결과 보기</a>' +

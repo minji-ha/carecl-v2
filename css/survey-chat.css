@@ -284,7 +284,7 @@ body.survey--chat .foot{margin-top:0}
 @font-face{font-family:"careCL Logo";src:url(../fonts/caviar-dreams.woff2) format("woff2");font-weight:400;font-display:block}
 .sv--chat .lf{font-family:"careCL Logo",var(--f-ui);font-weight:400;letter-spacing:0}
 .svc-doc__brand .lf{font-weight:400}
-/* AI 아이콘 — 'AI 피부 진단' 버튼의 반짝임 (돌아가는 구슬 대신) */
+/* AI 아이콘 — 'AI 노화 진단' 버튼의 반짝임 (돌아가는 구슬 대신) */
 .svc__orb,.svc-ai__ico{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--grad);color:#fff;animation:none;box-shadow:0 8px 18px -8px rgba(224,102,43,.7)}
 .svc__orb{width:40px;height:40px}.svc__orb svg{width:20px;height:20px}
 .svc-ai__ico{width:20px;height:20px;box-shadow:none}.svc-ai__ico svg{width:11px;height:11px}
@@ -689,3 +689,21 @@ body.survey--chat.is-leaving{opacity:0}
 .sv--chat .checkup .cku-rank.primary{box-shadow:none!important}
 .sv--chat .checkup .cku-rank.primary .cku-rank-no{background:#C46A3A!important;color:#fff!important}
 .sv--chat .checkup .cku-rank.primary .cku-rank-code{background:#ECE7E0!important;color:#5F5852!important;border-color:#5F5852!important}
+
+/* 1204 설문 상단: 6가지 노화 타입 짧은 안내 */
+.svc-intro{padding:clamp(20px,2.4vw,36px) var(--gut) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2.4vw,40px);align-items:center}
+.svc-intro__k{margin:0;font-family:var(--f-title,inherit);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent,#E0662B)}
+.svc-intro__t{margin:.45em 0 0;font-size:clamp(20px,1.7vw,28px);font-weight:600;line-height:1.4;letter-spacing:-.02em;color:var(--ink,#1E1A17)}
+.svc-intro__t em{font-style:normal;color:var(--accent,#E0662B)}
+.svc-intro__s{margin:.6em 0 0;font-size:14px;line-height:1.6;color:var(--ink-2,#5c534c)}
+.svc-intro__s a{color:var(--accent,#E0662B);font-weight:600;white-space:nowrap}
+.svc-intro__types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,82px);gap:8px}
+.svc-intro__types li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 4px 10px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(30,26,23,.07),0 10px 24px -18px rgba(60,40,20,.35);text-align:center}
+.svc-intro__types img{width:34px;height:34px}
+.svc-intro__types b{font-size:12.5px;font-weight:700;color:var(--ink,#1E1A17);line-height:1.2;white-space:nowrap}
+.svc-intro__types small{font-size:10.5px;color:var(--ink-2,#7a6f66)}
+@media (max-width:1080px){.svc-intro{grid-template-columns:1fr}.svc-intro__types{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:600px){.svc-intro__types{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-intro__t{font-size:19px}.svc-intro__s{font-size:13px}}
+/* 1204: 설문은 한글 전용 — EN을 누르면 안내 */
+.svc-toast{position:fixed;left:50%;top:92px;z-index:200;transform:translate(-50%,-10px);padding:12px 20px;border-radius:999px;background:#1E1A17;color:#fff;font-size:14px;font-weight:600;box-shadow:0 16px 40px -16px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.svc-toast.on{opacity:1;transform:translate(-50%,0)}
