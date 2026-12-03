@@ -63,7 +63,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#F5
     <ul class="meta">
       <li><b>사이트</b><a href="index.html">minji-ha.github.io/carecl-v2</a></li>
       <li><b>소스</b><a href="https://github.com/minji-ha/carecl-v2">github.com/minji-ha/carecl-v2</a></li>
-      <li><b>기준일</b>2026-11-30</li>
+      <li><b>기준일</b>2026-12-04</li>
     </ul>
   </header>
 
@@ -77,12 +77,19 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#F5
         <tr><td class="g">Company</td><td><a href="about.html">회사 소개</a><span class="path">about.html</span></td><td><a href="about-en.html">About careCL</a><span class="path">about-en.html</span></td></tr>
         <tr><td class="g"></td><td><a href="greeting.html">브랜드 스토리</a><span class="path">greeting.html</span></td><td><a href="greeting-en.html">Our Story</a><span class="path">greeting-en.html</span></td></tr>
         <tr><td class="g"></td><td><a href="certification.html">수상 · 인증</a><span class="path">certification.html</span></td><td><a href="certification-en.html">Awards &amp; Certification</a><span class="path">certification-en.html</span></td></tr>
-        <tr><td class="g"></td><td><a href="rnd.html">연구개발 · 특허</a><span class="path">rnd.html</span></td><td><a href="rnd-en.html">R&amp;D / Patent</a><span class="path">rnd-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="rnd.html">특허 · 연구개발</a><span class="path">rnd.html</span></td><td><a href="rnd-en.html">Patent / R&amp;D</a><span class="path">rnd-en.html</span></td></tr>
         <tr><td class="g"></td><td><a href="contact.html">문의</a><span class="path">contact.html</span></td><td><a href="contact-en.html">Contact</a><span class="path">contact-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="media.html">보도자료</a><span class="path">media.html</span></td><td><a href="media-en.html">Media</a><span class="path">media-en.html</span></td></tr>
         <tr><td class="g">Aging Lab</td><td><a href="aging-types.html">6가지 노화 타입</a><span class="path">aging-types.html</span></td><td><a href="aging-types-en.html">6 Aging Types</a><span class="path">aging-types-en.html</span></td></tr>
         <tr><td class="g"></td><td><a href="aging-map.html">22개 관리 부위 (Aging Map 22)</a><span class="path">aging-map.html</span></td><td><a href="aging-map-en.html">Aging Map 22</a><span class="path">aging-map-en.html</span></td></tr>
         <tr><td class="g">Technology</td><td><a href="technology.html">TECH FIT 기술</a><span class="path">technology.html</span></td><td><a href="technology-en.html">TECH FIT Technology</a><span class="path">technology-en.html</span></td></tr>
         <tr><td class="g"></td><td><a href="products.html">디바이스 · 코스메틱</a><span class="path">products.html</span></td><td><a href="products-en.html">Products</a><span class="path">products-en.html</span></td></tr>
+        <tr><td class="g">Newsroom</td><td><a href="notice.html">공지사항 (목록형 게시판)</a><span class="path">notice.html</span></td><td><a href="notice-en.html">Notice</a><span class="path">notice-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="notice-view.html">└ 상세</a><span class="path">notice-view.html</span></td><td><a href="notice-view-en.html">Notice view</a><span class="path">notice-view-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="gallery.html">갤러리 (갤러리 게시판)</a><span class="path">gallery.html</span></td><td><a href="gallery-en.html">Gallery</a><span class="path">gallery-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="gallery-view.html">└ 상세</a><span class="path">gallery-view.html</span></td><td><a href="gallery-view-en.html">Gallery view</a><span class="path">gallery-view-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="video.html">영상 (유튜브 게시판)</a><span class="path">video.html</span></td><td><a href="video-en.html">Video</a><span class="path">video-en.html</span></td></tr>
+        <tr><td class="g"></td><td><a href="video-view.html">└ 상세</a><span class="path">video-view.html</span></td><td><a href="video-view-en.html">Video view</a><span class="path">video-view-en.html</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -108,13 +115,25 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#F5
   </section>
 
   <section>
+    <h2>게시판 3종 <small>사용자 화면 · 관리자는 개발 쪽</small></h2>
+    <p class="desc">Newsroom 메뉴의 목록형 · 갤러리 · 유튜브 게시판입니다. 글 · 사진 · 영상은 모두 화면 확인용 예시이고, HTML 주석 <code>&lt;!-- loop --&gt;</code> ~ <code>&lt;!-- /loop --&gt;</code> 사이 한 덩어리가 게시물 하나입니다. 스타일 <code>css/grid-board.css</code>, 갤러리 사진 뷰어 <code>js/board.js</code>.</p>
+    <ul class="notes">
+      <li><b>공통 (목록)</b>분류 탭 <code>?cat=</code> · 검색 <code>?field=title|content|all&amp;q=</code> · 페이지 <code>?page=</code> (이름은 바꿔도 됨). 분류 탭 현재 항목에 <code>is-on</code> + <code>aria-current</code>, 페이지 번호 현재 항목에 <code>aria-current="page"</code>, 첫 · 끝 페이지에서는 화살표에 <code>is-off</code>. 총 건수 <code>.bd-count b</code>. 게시물이 없으면 목록을 비우고 <code>p.bd-empty</code>의 <code>hidden</code>을 뺍니다.</li>
+      <li><b>① 목록형</b><code>li.bd-row</code> = 번호 · 분류 · 제목 · 작성일 · 조회수. 상단 고정 글은 <code>is-pin</code>(번호 칸에 "공지" 배지), 새 글 <code>i.bd-new</code> · 첨부 있음 <code>i.bd-file</code>은 해당할 때만. 상세: 본문 <code>.bd-content</code> 안은 에디터 HTML 그대로(p · h3 · ul · ol · img · a · table 스타일 적용), 첨부파일 <code>.bd-files</code>(없으면 통째로 삭제), 이전글 · 다음글(없으면 <code>div.bd-nav__item.is-off</code>).</li>
+      <li><b>② 갤러리</b><code>li.bd-card</code> = 대표 사진(4:3으로 잘림) · 사진 수 · 분류 · 제목 · 날짜. 상세: 큰 사진은 비율 그대로(잘리지 않음), 썸네일 <code>button[data-src]</code>에 원본 주소 — 좌우 버튼 · 썸네일 · 키보드 ← → · 모바일 스와이프는 board.js가 처리.</li>
+      <li><b>③ 유튜브</b>관리자에서 영상 ID만 받으면 됩니다. 썸네일 <code>https://i.ytimg.com/vi/영상ID/hqdefault.jpg</code>, 재생 <code>https://www.youtube-nocookie.com/embed/영상ID?rel=0</code>. 목록 첫 페이지 맨 위 <code>.bd-feat</code> = 최신 영상 1개, 그 아래 <code>li.bd-vcard</code> 반복. 상세 아래 "다른 영상" 3개.</li>
+      <li><b>영문</b>각 페이지 <code>-en.html</code>에 같은 구조 · 영문 문구가 들어 있습니다.</li>
+    </ul>
+  </section>
+
+  <section>
     <h2>SEO 적용 내용</h2>
     <ul class="notes">
       <li><b>페이지별 태그</b>모든 페이지에 고유 <code>title</code> · <code>meta description</code> · <code>canonical</code> · Open Graph · Twitter 카드, <code>html lang</code>(ko / en).</li>
       <li><b>다국어</b>국문 · 영문 짝 페이지마다 <code>hreflang</code> ko / en / x-default.</li>
       <li><b>구조화 데이터</b>메인(국문 · 영문)에 JSON-LD <code>Organization</code>(회사명 · 연락처 · 주소) · <code>WebSite</code>.</li>
       <li><b>h1</b>페이지마다 h1 하나. 메인 · 설문은 화면에 보이지 않는 h1(<code>.sr-only</code>).</li>
-      <li><b>sitemap · robots</b><a href="sitemap.xml">sitemap.xml</a>(국문 · 영문 20개 + 설문, hreflang 포함) · <a href="robots.txt">robots.txt</a>. 진단 리포트(개인 결과)와 이 목록 페이지는 <code>noindex</code>.</li>
+      <li><b>sitemap · robots</b><a href="sitemap.xml">sitemap.xml</a>(국문 · 영문 페이지 + 설문, hreflang 포함) · <a href="robots.txt">robots.txt</a>. 진단 리포트(개인 결과)와 이 목록 페이지는 <code>noindex</code>.</li>
       <li><b>도메인 바꿀 때</b>canonical · OG · sitemap 주소가 지금은 <code>https://minji-ha.github.io/carecl-v2/</code> 기준입니다. 실제 도메인으로 옮길 때 이 주소를 모두 실제 도메인으로 바꿔 주세요(일괄 치환). robots.txt는 도메인 최상위 경로에 있어야 동작합니다.</li>
     </ul>
   </section>

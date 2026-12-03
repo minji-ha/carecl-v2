@@ -181,4 +181,100 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/products-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/products.html"/>
   </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/notice.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/notice.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/notice-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/notice.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/notice-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/notice.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/notice-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/notice.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/notice-view.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/notice-view.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/notice-view-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/notice-view.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/notice-view-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/notice-view.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/notice-view-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/notice-view.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/gallery.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/gallery-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/gallery-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/gallery-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/gallery-view.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/gallery-view.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/gallery-view-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/gallery-view.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/gallery-view-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/gallery-view.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/gallery-view-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/gallery-view.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/video.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/video-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/video.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/video-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/video-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/video.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/video-view.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/video-view.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/video-view-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/video-view.html"/>
+  </url>
+  <url>
+    <loc>https://minji-ha.github.io/carecl-v2/video-view-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://minji-ha.github.io/carecl-v2/video-view.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://minji-ha.github.io/carecl-v2/video-view-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minji-ha.github.io/carecl-v2/video-view.html"/>
+  </url>
 </urlset>
