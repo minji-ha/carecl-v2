@@ -998,3 +998,5 @@ a.mdlist__row:hover{background:#FBF6F1}
 @media (max-width:900px){.amz__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.amz__panel{grid-template-columns:1fr}.amz__tab{padding:14px 16px}.amz__tab span{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.amz__panel.is-on .amz__vis,.amz__panel.is-on .amz__copy,.amz__dots i{animation:none}}
 .why5__vid{margin-top:clamp(32px,3vw,56px)}
+/* 1204 모바일: 얼굴 쪽을 더 크게 잘라 점·번호가 겹치지 않게 */
+@media (max-width:900px){.amz__vis--face{aspect-ratio:1/1}.amz__stage{left:-85%;top:-16%;width:260%}.amz__dots i{width:10px;height:10px;margin:-5px 0 0 -5px;box-shadow:0 0 0 4px rgba(224,102,43,.25)}.amz__dots em{left:10px;top:-6px;font-size:10px;padding:0 4px}}
