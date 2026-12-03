@@ -99,3 +99,46 @@
     es.forEach(function (e) { if (e.isIntersecting) { if (v.autoplay) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else { v.pause(); } });
   }, { threshold: .25 }).observe(v);
 })();
+
+/* 6 Aging Types — 예전 5 STEPS 효과: PC는 섹션이 화면에 붙어 있는 동안 카드가 서로 다른 시점·높이에서 내려와 한 줄로,
+   1080 이하는 화면에 들어올 때 하나씩 내려앉는다 */
+(function () {
+  var sec = document.querySelector('[data-v2drop]');
+  if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards = [].slice.call(sec.querySelectorAll('[data-v2drop-card]'));
+  var note = sec.querySelector('.v2types__note');
+  var pc = matchMedia('(min-width: 1081px)');
+  var LAND = [0, .1, .2, .05, .15, .08];
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  sec.classList.add('is-drop');
+  function frame() {
+    if (!pc.matches) return;
+    var r = sec.getBoundingClientRect();
+    var q = clamp(-r.top / Math.max(1, r.height - innerHeight));
+    cards.forEach(function (c, i) {
+      c.style.setProperty('--p', ease(clamp((q - LAND[i]) / .5)).toFixed(4));
+      c.style.setProperty('--t', clamp((q - .7 - i * .03) / .12).toFixed(3));
+    });
+    if (note) note.style.setProperty('--nt', clamp((q - .88) / .1).toFixed(3));
+  }
+  var tick = false;
+  function req() { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; frame(); }); } }
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  frame();
+  // 1080 이하
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && !pc.matches) { e.target.style.setProperty('--p', 1); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' }) : null;
+  function arm() {
+    if (pc.matches) { req(); return; }
+    if (note) note.style.setProperty('--nt', 1);
+    cards.forEach(function (c) {
+      c.style.setProperty('--t', 1);
+      if (io) { c.style.setProperty('--p', 0); io.observe(c); } else c.style.setProperty('--p', 1);
+    });
+  }
+  arm();
+  if (pc.addEventListener) pc.addEventListener('change', arm);
+})();

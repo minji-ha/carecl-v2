@@ -465,7 +465,6 @@
 .v2type__no{margin-top:12px;font-family:var(--f-ui);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--accent)}
 .v2type__name{margin-top:4px;font-size:clamp(15px,1.15vw,18px);font-weight:600;letter-spacing:-.02em}
 .v2type__en{margin-top:4px;font-family:var(--f-ui);font-size:10.5px;line-height:1.35;color:var(--ink-2)}
-.v2type{transition-delay:calc(var(--i) * 70ms)}
 .v2types__note{margin:clamp(26px,2.6vw,40px) 0 0;text-align:center;font-size:clamp(12.5px,.95vw,14px);color:var(--ink-2)}
 @media (max-width:1080px){.v2types__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:767px){.v2types__intro{font-size:19px}.v2types__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v2type__face{aspect-ratio:5/4}.v2types__note{text-align:left;font-size:12px;line-height:1.6}}
@@ -629,3 +628,36 @@ a.v2press__in:hover .v2press__go{transform:rotate(45deg)}
 }
 @media (max-width:767px){.v2bar__item i{display:none}.v2bar__item,.v2bar__item + .v2bar__item{padding:9px 14px}}
 @media (max-width:767px){html[lang="en"] .rdclip__soon{top:10px;right:10px;padding:7px 12px;font-size:10.5px}}
+
+/* 1203+ 6 Aging Types — 예전 5 STEPS처럼: 화면을 고정해 두고 카드가 세로선을 타고 서로 다른 높이에서 하나씩 내려와 한 줄로 (js: grid-home2.js data-v2drop) */
+.v2types{padding:var(--sec) 0 0}
+.v2types__lead{text-align:center}
+.v2types__stage{position:relative}
+.v2types__head{text-align:center}
+.v2types__logo{margin-top:clamp(36px,4vw,64px)}
+.v2type{--p:1;--t:1}
+.v2types__lines{display:none}
+.v2types__note{opacity:var(--nt,1)}
+@media (min-width:1081px){
+  .v2types{padding-bottom:0}
+  .v2types.is-drop{height:300vh}
+  .v2types.is-drop .v2types__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+  .v2types.is-drop .v2types__stage{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--head, 80px) * .5)}
+  .v2types.is-drop .v2types__logo{margin-top:0}
+  .v2types.is-drop .v2types__lines{display:block;position:absolute;top:0;bottom:0;left:var(--gut);right:var(--gut);pointer-events:none;--g:clamp(10px,1.1vw,18px)}
+  .v2types__lines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line,rgba(30,26,23,.08));left:calc((100% + var(--g)) * var(--k) / 6 - var(--g) / 2)}
+  .v2types__lines i:nth-child(1){--k:1}.v2types__lines i:nth-child(2){--k:2}.v2types__lines i:nth-child(3){--k:3}.v2types__lines i:nth-child(4){--k:4}.v2types__lines i:nth-child(5){--k:5}
+  .v2types.is-drop .v2types__grid{position:relative}
+  .v2types.is-drop .v2type{transform:translate3d(0,calc(-1 * (var(--from) + 100vh) * (1 - var(--p))),0);will-change:transform}
+  .v2types.is-drop .v2type a{opacity:calc(.35 + .65 * var(--p))}
+  .v2types.is-drop .v2type__no,.v2types.is-drop .v2type__name,.v2types.is-drop .v2type__en{opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 10px))}
+}
+/* 1080 이하(태블릿·모바일): 고정 없이, 화면에 들어오면 위에서 하나씩 내려앉는다 */
+@media (max-width:1080px){
+  .v2types.is-drop .v2type{transform:translate3d(0,calc(-60px * (1 - var(--p))),0);opacity:var(--p);transition:transform .9s cubic-bezier(.16,1,.3,1) calc(var(--i) % 2 * 120ms),opacity .6s ease calc(var(--i) % 2 * 120ms)}
+}
+@media (prefers-reduced-motion:reduce){
+  .v2types.is-drop{height:auto}
+  .v2types.is-drop .v2types__pin{position:relative;height:auto}
+  .v2type{--p:1!important;--t:1!important;transform:none!important;opacity:1!important}
+}
