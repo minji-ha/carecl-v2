@@ -209,3 +209,6 @@ a.bd-nav__item:hover b{color:var(--accent)}
   .bd-files{padding:16px}
   .bd-files a{padding:12px}
 }
+
+/* 12-04 너비: 메인 .gwrap과 같게(최대 1680px, 좌우 여백 포함) */
+.sub-body .bd > .dp__in{max-width:1680px;margin-inline:auto;box-sizing:border-box;padding-inline:var(--gut,var(--sgut))}
