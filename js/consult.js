@@ -1,6 +1,6 @@
 /* careCL AI 맞춤 상담 — 디자인 확인용 동작 (2026-12-14)
    실제 질문 · 답변 · 로그인 · 남은 횟수는 개발 화면(React) 로직을 그대로 쓰면 된다. 이 파일은 시안용.
-   상태 바로 열기: consult-chat.html?state=start|none|chat|thinking|agent|blocked|limit|error */
+   상태 바로 열기: consult-chat.html?state=start|chat|thinking|agent|blocked|limit|error */
 (function () {
   var root = document.querySelector('.cs-page--chat');
   if (!root) return;
@@ -8,7 +8,6 @@
   function $$(s, r) { return [].slice.call((r || root).querySelectorAll(s)); }
   var start = $('.cs-start'), starters = $('.cs-suggest--start'), turns = $('.cs-turns'), thread = $('.cs-thread');
   var form = $('.cs-input'), ta = $('textarea', form), send = $('button', form), err = $('.cs-error'), quota = $('.cs-quota'), neu = $('.cs-new');
-  var panelImg = $('.cs-panel__img'), panelName = $('[data-panel-name]'), chip = $('.cs-device-chip'), emptyImg = panelImg.getAttribute('src');
   var left = 10, busy = false, timers = [];
   var qs = $$('.cs-suggest-chip', starters).map(function (b) { return b.textContent; });
 
@@ -28,15 +27,10 @@
     sync();
   }
   function device(code) {
-    var hit = null;
     $$('.cs-device-btn').forEach(function (b) {
       var on = b.dataset.device === code;
       b.classList.toggle('cs-device-on', on); b.setAttribute('aria-pressed', on);
-      if (on) hit = b;
     });
-    panelImg.src = hit ? hit.dataset.photo : emptyImg;
-    panelName.textContent = hit ? hit.dataset.short : panelName.dataset.empty;
-    chip.hidden = !hit;
   }
   function view() {   // 대화가 시작되면 첫 화면(기기 선택 · 추천 질문)을 접는다
     var has = !!turns.children.length;
@@ -70,7 +64,7 @@
   }
 
   function state(name) {
-    clear(); device(name === 'start' ? '' : name === 'none' ? 'none' : 'techfit');
+    clear(); device(name === 'start' ? '' : 'techfit');
     var tp = $('template[data-state="' + name + '"]');
     if (tp) turns.appendChild(tp.content.cloneNode(true));
     busy = name === 'thinking';
@@ -83,12 +77,8 @@
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button, a');
     if (!b) return;
-    if (b.matches('.cs-device-btn')) { device(b.dataset.device); if (turns.children.length) { view(); thread.scrollTop = thread.scrollHeight; } }
+    if (b.matches('.cs-device-btn')) device(b.dataset.device);
     else if (b.matches('.cs-suggest-chip')) submit(b.textContent);
-    else if (b === chip) {   // 기기 다시 고르기 — 대화는 잠시 가리고 기기 선택만
-      start.hidden = false; if (turns.children.length) turns.hidden = true;
-      thread.scrollTop = 0; $('.cs-device-on').focus({ preventScroll: true });
-    }
     else if (b === neu) { clear(); view(); sync(); ta.focus(); }
     else if (b.matches('[data-go]')) { state(b.dataset.go); history.replaceState(null, '', '?state=' + b.dataset.go); window.scrollTo(0, 0); }
     else if (b.matches('a[href="#"]')) e.preventDefault();

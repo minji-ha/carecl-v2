@@ -12,13 +12,13 @@
 <meta property="og:title" content="AI Personal Consult chat | careCL">
 <meta property="og:description" content="Chat with careCL AI about product use and skin care.">
 <meta property="og:url" content="https://minji-ha.github.io/carecl-v2/consult-chat-en.html">
-<meta property="og:image" content="https://minji-ha.github.io/carecl-v2/assets/img/d-grid-glass.jpg">
+<meta property="og:image" content="https://minji-ha.github.io/carecl-v2/assets/img/c-consult-face.jpg">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Personal Consult chat | careCL">
 <meta name="twitter:description" content="Chat with careCL AI about product use and skin care.">
-<meta name="twitter:image" content="https://minji-ha.github.io/carecl-v2/assets/img/d-grid-glass.jpg">
+<meta name="twitter:image" content="https://minji-ha.github.io/carecl-v2/assets/img/c-consult-face.jpg">
 <meta name="theme-color" content="#E9682E">
 <link rel="apple-touch-icon" href="assets/img/carecl-logo.svg">
 <link rel="icon" href="assets/img/carecl-logo.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
-<link rel="stylesheet" href="css/stem.css?v=261214234424">
-<link rel="stylesheet" href="css/home261019.css?v=261214234424">
-<link rel="stylesheet" href="css/grid.css?v=261214234424">
-<link rel="stylesheet" href="css/grid-consult.css?v=261214234424">
+<link rel="stylesheet" href="css/stem.css?v=261214235244">
+<link rel="stylesheet" href="css/home261019.css?v=261214235244">
+<link rel="stylesheet" href="css/grid.css?v=261214235244">
+<link rel="stylesheet" href="css/grid-consult.css?v=261214235244">
 <script type="importmap">{"imports":{"three":"./libs/three/three.module.min.js"}}</script>
 </head>
 <body class="consult">
@@ -58,14 +58,10 @@
 </nav>
 <main class="cs-page cs-page--chat" data-think="Reading your question|Looking for related information|Writing the answer" data-quota="{n} left today" data-ph="Type your question." data-ph-out="You have used all of today's questions. Please come back tomorrow." data-err="We could not get an answer. Please try again in a moment." data-sug="You may also want to ask">
   <div class="cs-app">
-    <!-- 왼쪽: 선택한 기기 (모바일은 한 줄). 기기를 고르면 사진 · 이름 교체 -->
-    <aside class="cs-panel" aria-label="My device">
-      <img class="cs-panel__img" src="assets/img/d-grid-glass.jpg" alt="">
-      <div class="cs-panel__in">
-        <p class="cs-panel__k">My device</p>
-        <p class="cs-panel__t" data-panel-name data-empty="Choose your device">Choose your device</p>
-        <button type="button" class="cs-device-chip" hidden>Change</button>
-      </div>
+    <!-- 왼쪽: careCL 이름 + 고정 사진 (PC만) -->
+    <aside class="cs-panel">
+      <img class="cs-panel__img" src="assets/img/c-consult-face.jpg" alt="">
+      <p class="cs-panel__logo"><span class="lf">careCL</span></p>
     </aside>
     <section class="cs-card">
       <div class="cs-head">
@@ -81,8 +77,8 @@
           <div class="cs-greeting"><b>Hello, Care Kim.</b><span>Ask me anything about using your products or caring for your skin.</span></div>
           <div class="cs-device-ask">
             <div class="cs-device-q">Which device do you use?</div>
-            <div class="cs-device-note">I will tailor the answers to your device. You can change it later.</div>
-            <div class="cs-device-list"><button type="button" class="cs-device-btn" data-device="techfit" data-short="TECH FIT" data-photo="assets/img/p-techfit.jpg" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-device-clean.png" alt=""></span><span class="cs-device-name">TECH FIT</span></button><button type="button" class="cs-device-btn" data-device="clb" data-short="CLB" data-photo="assets/img/p-clb.jpg" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-clb.png" alt=""></span><span class="cs-device-name">CLB</span></button><button type="button" class="cs-device-btn" data-device="none" data-short="No device yet" data-photo="assets/img/c-consult-face.jpg" aria-pressed="false"><span class="cs-device-img cs-device-img--none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="cs-device-name">None yet / Not sure</span></button></div>
+            <div class="cs-device-note">I will tailor the answers to your device.</div>
+            <div class="cs-device-list"><button type="button" class="cs-device-btn" data-device="techfit" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-device-clean.png" alt=""></span><span class="cs-device-name">TECH FIT</span></button><button type="button" class="cs-device-btn" data-device="clb" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-clb.png" alt=""></span><span class="cs-device-name">CLB</span></button><button type="button" class="cs-device-btn" data-device="none" aria-pressed="false"><span class="cs-device-img cs-device-img--none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="cs-device-name">None yet / Not sure</span></button></div>
           </div>
           <div class="cs-suggest cs-suggest--start">
             <div class="cs-suggest-label">Start with one of these</div>
@@ -102,7 +98,7 @@
     <p class="cs-disclaimer">Answers are written automatically by AI for reference. They cover the use of cosmetics and home-care devices and are not medical diagnosis or treatment advice. Please consult a professional about your skin condition.</p>
   </div>
   <!-- 디자인 확인용 — 개발 연동할 때 여기부터 template까지 삭제 -->
-  <nav class="cs-states" aria-label="Design preview · Screen state"><b>Design preview · Screen state</b><button type="button" data-go="start">First screen</button><button type="button" data-go="none">No device</button><button type="button" data-go="chat">Chat</button><button type="button" data-go="thinking">Waiting</button><button type="button" data-go="agent">Contact team</button><button type="button" data-go="blocked">Restricted · Offline</button><button type="button" data-go="limit">Limit reached</button><button type="button" data-go="error">Error</button></nav>
+  <nav class="cs-states" aria-label="Design preview · Screen state"><b>Design preview · Screen state</b><button type="button" data-go="start">First screen</button><button type="button" data-go="chat">Chat</button><button type="button" data-go="thinking">Waiting</button><button type="button" data-go="agent">Contact team</button><button type="button" data-go="blocked">Restricted · Offline</button><button type="button" data-go="limit">Limit reached</button><button type="button" data-go="error">Error</button></nav>
 <template data-state="chat"><div class="cs-turn"><div class="cs-bubble cs-me">How many times a week should I use TECH FIT?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p>Use <strong>SHOT three times a week</strong>, and GLOW and EMS every day. 10–20 minutes a day is enough.</p><div class="rich-table-wrap"><table><thead><tr><th>Mode</th><th>How often</th><th>How to use</th></tr></thead><tbody><tr><td>SHOT</td><td>3× a week</td><td>Stamp each cell for 5 seconds</td></tr><tr><td>GLOW</td><td>Daily</td><td>Glide gently over gel or hydrating serum</td></tr><tr><td>EMS</td><td>Daily</td><td>Slowly from the jawline to the ears and along the neck</td></tr></tbody></table></div></div></div></div></div><div class="cs-turn"><div class="cs-bubble cs-me">What if I don't have a Grid Mask?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p>On days without a mask, apply <strong>Collagen Booster Gel</strong> first.</p><ul><li>Spread the gel evenly over the area.</li><li>Press the head onto the skin and stay for 5 seconds per spot.</li><li>Use the gel for the neck and body as well.</li></ul></div></div></div><div class="cs-suggest"><div class="cs-suggest-label">You may also want to ask</div><div class="cs-suggest-list"><button type="button" class="cs-suggest-chip">Which mode is for the eye area?</button></div></div></div></template>
 <template data-state="thinking"><div class="cs-turn"><div class="cs-bubble cs-me">How many times a week should I use TECH FIT?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p>Use <strong>SHOT three times a week</strong>, and GLOW and EMS every day. 10–20 minutes a day is enough.</p><div class="rich-table-wrap"><table><thead><tr><th>Mode</th><th>How often</th><th>How to use</th></tr></thead><tbody><tr><td>SHOT</td><td>3× a week</td><td>Stamp each cell for 5 seconds</td></tr><tr><td>GLOW</td><td>Daily</td><td>Glide gently over gel or hydrating serum</td></tr><tr><td>EMS</td><td>Daily</td><td>Slowly from the jawline to the ears and along the neck</td></tr></tbody></table></div></div></div></div></div><div class="cs-turn"><div class="cs-bubble cs-me">What if I don't have a Grid Mask?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot cs-thinking" role="status"><span class="cs-thinking-dots"><span></span><span></span><span></span></span><span class="cs-thinking-text">Reading your question</span></div></div></div></template>
 <template data-state="agent"><div class="cs-turn"><div class="cs-bubble cs-me">I want to exchange a product I bought.</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p>Exchanges need a check of your order, so our team will help you directly. Please contact us with the button below.</p></div><div class="cs-agent"><a class="cs-agent-btn kakao" href="#">Ask on KakaoTalk</a></div></div></div></div></template>
@@ -143,10 +139,10 @@
   </div>
 </footer>
 <script src="libs/lenis.min.js"></script>
-<script src="js/led.js?v=261214234424"></script>
-<script src="js/stem.js?v=261214234424"></script>
+<script src="js/led.js?v=261214235244"></script>
+<script src="js/stem.js?v=261214235244"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
-<script src="js/grid-header.js?v=261214234424"></script>
-<script src="js/consult.js?v=261214234424"></script>
+<script src="js/grid-header.js?v=261214235244"></script>
+<script src="js/consult.js?v=261214235244"></script>
 </body>
 </html>

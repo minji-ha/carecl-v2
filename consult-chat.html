@@ -12,13 +12,13 @@
 <meta property="og:title" content="AI 맞춤 상담 대화 | careCL 케어클">
 <meta property="og:description" content="careCL AI와 나누는 제품 사용 · 피부 관리 상담 화면입니다.">
 <meta property="og:url" content="https://minji-ha.github.io/carecl-v2/consult-chat.html">
-<meta property="og:image" content="https://minji-ha.github.io/carecl-v2/assets/img/d-grid-glass.jpg">
+<meta property="og:image" content="https://minji-ha.github.io/carecl-v2/assets/img/c-consult-face.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 맞춤 상담 대화 | careCL 케어클">
 <meta name="twitter:description" content="careCL AI와 나누는 제품 사용 · 피부 관리 상담 화면입니다.">
-<meta name="twitter:image" content="https://minji-ha.github.io/carecl-v2/assets/img/d-grid-glass.jpg">
+<meta name="twitter:image" content="https://minji-ha.github.io/carecl-v2/assets/img/c-consult-face.jpg">
 <meta name="theme-color" content="#E9682E">
 <link rel="apple-touch-icon" href="assets/img/carecl-logo.svg">
 <link rel="icon" href="assets/img/carecl-logo.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
-<link rel="stylesheet" href="css/stem.css?v=261214234424">
-<link rel="stylesheet" href="css/home261019.css?v=261214234424">
-<link rel="stylesheet" href="css/grid.css?v=261214234424">
-<link rel="stylesheet" href="css/grid-consult.css?v=261214234424">
+<link rel="stylesheet" href="css/stem.css?v=261214235244">
+<link rel="stylesheet" href="css/home261019.css?v=261214235244">
+<link rel="stylesheet" href="css/grid.css?v=261214235244">
+<link rel="stylesheet" href="css/grid-consult.css?v=261214235244">
 <script type="importmap">{"imports":{"three":"./libs/three/three.module.min.js"}}</script>
 </head>
 <body class="consult">
@@ -58,14 +58,10 @@
 </nav>
 <main class="cs-page cs-page--chat" data-think="질문을 살펴보고 있어요|관련 자료를 찾고 있어요|답변을 작성하고 있어요" data-quota="오늘 {n}개 남음" data-ph="궁금한 점을 입력해 주세요." data-ph-out="오늘 질문을 모두 사용하셨습니다. 내일 다시 이용해 주세요." data-err="답변을 받지 못했습니다. 잠시 후 다시 시도해 주세요." data-sug="이런 것도 궁금하실 수 있어요">
   <div class="cs-app">
-    <!-- 왼쪽: 선택한 기기 (모바일은 한 줄). 기기를 고르면 사진 · 이름 교체 -->
-    <aside class="cs-panel" aria-label="내 기기">
-      <img class="cs-panel__img" src="assets/img/d-grid-glass.jpg" alt="">
-      <div class="cs-panel__in">
-        <p class="cs-panel__k">내 기기</p>
-        <p class="cs-panel__t" data-panel-name data-empty="기기를 선택해 주세요">기기를 선택해 주세요</p>
-        <button type="button" class="cs-device-chip" hidden>변경</button>
-      </div>
+    <!-- 왼쪽: careCL 이름 + 고정 사진 (PC만) -->
+    <aside class="cs-panel">
+      <img class="cs-panel__img" src="assets/img/c-consult-face.jpg" alt="">
+      <p class="cs-panel__logo"><span class="lf">careCL</span></p>
     </aside>
     <section class="cs-card">
       <div class="cs-head">
@@ -81,8 +77,8 @@
           <div class="cs-greeting"><b>안녕하세요, 김케어 고객님.</b><span>제품 사용법이나 피부 관리에 대해 궁금한 점을 물어봐 주세요.</span></div>
           <div class="cs-device-ask">
             <div class="cs-device-q">어떤 기기를 쓰고 계신가요?</div>
-            <div class="cs-device-note">알려주시면 그 기기 기준으로 안내드려요. 나중에 바꾸셔도 됩니다.</div>
-            <div class="cs-device-list"><button type="button" class="cs-device-btn" data-device="techfit" data-short="테크핏" data-photo="assets/img/p-techfit.jpg" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-device-clean.png" alt=""></span><span class="cs-device-name">테크핏</span></button><button type="button" class="cs-device-btn" data-device="clb" data-short="CLB" data-photo="assets/img/p-clb.jpg" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-clb.png" alt=""></span><span class="cs-device-name">CLB</span></button><button type="button" class="cs-device-btn" data-device="none" data-short="기기 미정" data-photo="assets/img/c-consult-face.jpg" aria-pressed="false"><span class="cs-device-img cs-device-img--none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="cs-device-name">아직 없어요 / 모르겠어요</span></button></div>
+            <div class="cs-device-note">알려주시면 그 기기 기준으로 안내드려요.</div>
+            <div class="cs-device-list"><button type="button" class="cs-device-btn" data-device="techfit" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-device-clean.png" alt=""></span><span class="cs-device-name">테크핏</span></button><button type="button" class="cs-device-btn" data-device="clb" aria-pressed="false"><span class="cs-device-img"><img src="assets/img/cut-clb.png" alt=""></span><span class="cs-device-name">CLB</span></button><button type="button" class="cs-device-btn" data-device="none" aria-pressed="false"><span class="cs-device-img cs-device-img--none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="cs-device-name">아직 없어요 / 모르겠어요</span></button></div>
           </div>
           <div class="cs-suggest cs-suggest--start">
             <div class="cs-suggest-label">이런 질문으로 시작해 보세요</div>
@@ -102,7 +98,7 @@
     <p class="cs-disclaimer">AI가 자동으로 작성한 참고 답변입니다. 화장품·홈케어 디바이스 사용 안내이며 의학적 진단이나 치료 조언이 아닙니다. 피부 상태에 대한 판단은 반드시 전문가와 상담해 주세요.</p>
   </div>
   <!-- 디자인 확인용 — 개발 연동할 때 여기부터 template까지 삭제 -->
-  <nav class="cs-states" aria-label="디자인 확인용 · 화면 상태"><b>디자인 확인용 · 화면 상태</b><button type="button" data-go="start">첫 화면</button><button type="button" data-go="none">기기 미정</button><button type="button" data-go="chat">대화</button><button type="button" data-go="thinking">답변 대기</button><button type="button" data-go="agent">상담원 연결</button><button type="button" data-go="blocked">답변 제한 · 운영 시간 외</button><button type="button" data-go="limit">질문 소진</button><button type="button" data-go="error">오류</button></nav>
+  <nav class="cs-states" aria-label="디자인 확인용 · 화면 상태"><b>디자인 확인용 · 화면 상태</b><button type="button" data-go="start">첫 화면</button><button type="button" data-go="chat">대화</button><button type="button" data-go="thinking">답변 대기</button><button type="button" data-go="agent">상담원 연결</button><button type="button" data-go="blocked">답변 제한 · 운영 시간 외</button><button type="button" data-go="limit">질문 소진</button><button type="button" data-go="error">오류</button></nav>
 <template data-state="chat"><div class="cs-turn"><div class="cs-bubble cs-me">테크핏은 일주일에 몇 번 쓰면 되나요?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p><strong>SHOT은 주 3회</strong>, GLOW와 EMS는 매일 사용하시면 됩니다. 하루 10분에서 20분이면 충분해요.</p><div class="rich-table-wrap"><table><thead><tr><th>모드</th><th>횟수</th><th>사용 방법</th></tr></thead><tbody><tr><td>SHOT</td><td>주 3회</td><td>한 칸에 5초씩 스탬핑</td></tr><tr><td>GLOW</td><td>매일</td><td>젤이나 수분 세럼을 바르고 부드럽게</td></tr><tr><td>EMS</td><td>매일</td><td>턱선에서 귀 방향, 목을 따라 천천히</td></tr></tbody></table></div></div></div></div></div><div class="cs-turn"><div class="cs-bubble cs-me">그리드 마스크가 없는 날은 어떻게 하나요?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p>마스크가 없는 날에는 <strong>콜라겐 부스터 젤</strong>을 바르고 사용해 주세요.</p><ul><li>관리할 부위에 젤을 고르게 바릅니다.</li><li>헤드를 밀착하고 한 자리에 5초씩 머무릅니다.</li><li>목이나 바디를 관리할 때도 젤을 쓰시면 됩니다.</li></ul></div></div></div><div class="cs-suggest"><div class="cs-suggest-label">이런 것도 궁금하실 수 있어요</div><div class="cs-suggest-list"><button type="button" class="cs-suggest-chip">눈가에는 어떤 모드를 쓰나요?</button></div></div></div></template>
 <template data-state="thinking"><div class="cs-turn"><div class="cs-bubble cs-me">테크핏은 일주일에 몇 번 쓰면 되나요?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p><strong>SHOT은 주 3회</strong>, GLOW와 EMS는 매일 사용하시면 됩니다. 하루 10분에서 20분이면 충분해요.</p><div class="rich-table-wrap"><table><thead><tr><th>모드</th><th>횟수</th><th>사용 방법</th></tr></thead><tbody><tr><td>SHOT</td><td>주 3회</td><td>한 칸에 5초씩 스탬핑</td></tr><tr><td>GLOW</td><td>매일</td><td>젤이나 수분 세럼을 바르고 부드럽게</td></tr><tr><td>EMS</td><td>매일</td><td>턱선에서 귀 방향, 목을 따라 천천히</td></tr></tbody></table></div></div></div></div></div><div class="cs-turn"><div class="cs-bubble cs-me">그리드 마스크가 없는 날은 어떻게 하나요?</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot cs-thinking" role="status"><span class="cs-thinking-dots"><span></span><span></span><span></span></span><span class="cs-thinking-text">질문을 살펴보고 있어요</span></div></div></div></template>
 <template data-state="agent"><div class="cs-turn"><div class="cs-bubble cs-me">구매한 제품을 교환하고 싶어요.</div><div class="cs-botrow"><i class="cs-orb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14 8.4 20.2 10.4 14 12.4 12 18.6 10 12.4 3.8 10.4 10 8.4Z" fill="currentColor"/><circle cx="19.4" cy="4.2" r="1.7" fill="currentColor"/><circle cx="4.8" cy="18.4" r="1.2" fill="currentColor"/></svg></i><div class="cs-bubble cs-bot"><div class="rich-answer"><p>교환은 주문 내용을 확인해야 해서 상담원이 직접 안내해 드려요. 아래 버튼으로 문의해 주세요.</p></div><div class="cs-agent"><a class="cs-agent-btn kakao" href="#">카카오톡으로 문의하기</a></div></div></div></div></template>
@@ -143,10 +139,10 @@
   </div>
 </footer>
 <script src="libs/lenis.min.js"></script>
-<script src="js/led.js?v=261214234424"></script>
-<script src="js/stem.js?v=261214234424"></script>
+<script src="js/led.js?v=261214235244"></script>
+<script src="js/stem.js?v=261214235244"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
-<script src="js/grid-header.js?v=261214234424"></script>
-<script src="js/consult.js?v=261214234424"></script>
+<script src="js/grid-header.js?v=261214235244"></script>
+<script src="js/consult.js?v=261214235244"></script>
 </body>
 </html>

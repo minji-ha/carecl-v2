@@ -124,7 +124,6 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#F5
     <p class="desc" style="margin:16px 0 8px">상태별 바로 보기</p>
     <div class="chips">
       <a href="consult-chat.html?state=start">첫 화면 (기기 선택)</a>
-      <a href="consult-chat.html?state=none">기기 미정</a>
       <a href="consult-chat.html?state=chat">대화</a>
       <a href="consult-chat.html?state=thinking">답변 대기</a>
       <a href="consult-chat.html?state=agent">상담원 연결</a>
@@ -134,7 +133,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#F5
     </div>
     <ul class="notes" style="margin-top:20px">
       <li><b>적용 방법</b>React 화면의 클래스(<code>cs-bubble</code> · <code>cs-me</code> · <code>cs-bot</code> · <code>cs-device-btn</code> · <code>cs-suggest-chip</code> · <code>cs-quota</code> 등)를 그대로 썼습니다. <code>css/grid-consult.css</code>를 번들 CSS 뒤에 불러오고 아래 구조를 맞추면 됩니다.</li>
-      <li><b>바뀐 구조</b>로그인 전: <code>.cs-hero</code> = 왼쪽 <code>.cs-gate</code> + 오른쪽 <code>.cs-visual</code>. 로그인 후: <code>.cs-app</code> = <code>.cs-panel</code>(선택한 기기 사진 · 이름 · 변경) + <code>.cs-card</code>(<code>.cs-head</code> · <code>.cs-thread</code> · <code>.cs-foot</code>) + <code>.cs-disclaimer</code>. AI 말풍선은 <code>.cs-botrow</code>로 감싸 아이콘을 붙입니다. 기기 변경 버튼은 상단에서 <code>.cs-panel</code>로 옮겼습니다.</li>
+      <li><b>바뀐 구조</b>로그인 전: <code>.cs-hero</code> = 왼쪽 <code>.cs-gate</code> + 오른쪽 <code>.cs-visual</code>. 로그인 후: <code>.cs-app</code> = <code>.cs-panel</code>(careCL 이름 + 고정 사진, 모바일은 숨김) + <code>.cs-card</code>(<code>.cs-head</code> · <code>.cs-thread</code> · <code>.cs-foot</code>) + <code>.cs-disclaimer</code>. AI 말풍선은 <code>.cs-botrow</code>로 감싸 아이콘을 붙입니다. 상단의 기기 변경 버튼(<code>.cs-device-chip</code>)은 뺐습니다. 기기는 첫 화면 카드에서 고르고, 바꿀 때는 "새 대화"를 누르면 다시 고를 수 있습니다.</li>
       <li><b>새로 넣은 것</b>첫 화면의 추천 질문 3개. 누르면 기존 보내기 함수에 문구를 그대로 넘기면 됩니다.</li>
       <li><b>스크롤</b><code>.cs-thread</code>만 안에서 스크롤됩니다. 부드러운 스크롤(Lenis)과 겹치지 않게 <code>data-lenis-prevent</code>를 유지해 주세요.</li>
       <li><b>삭제할 것</b>하단 "디자인 확인용 · 화면 상태" 줄(<code>.cs-states</code>), <code>template</code>, <code>js/consult.js</code>는 시안 확인용입니다.</li>
