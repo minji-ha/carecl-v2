@@ -1,0 +1,197 @@
+/* =========================================================
+   careCL AI 맞춤 상담 — consult.html(로그인 전) · consult-chat.html(로그인 후)  2026-12-14
+   개발 화면의 클래스(cs-*)를 그대로 쓴다. 개발 번들 CSS보다 우선하도록 모두 .cs-page 아래에 둔다.
+   ========================================================= */
+.cs-page.cs-page{display:block;max-width:none;min-height:0;margin:0;padding:var(--head) 0 0;background:#F4F2F0;color:var(--ink);
+  --cs-line:#E7E1DB;--cs-tint:#FDF1EA;--cs-mute:#6F655E;--cs-ease:cubic-bezier(.16,1,.3,1)}
+.cs-page *{box-sizing:border-box}
+.cs-page p,.cs-page h1{margin:0}
+.cs-page button{font-family:inherit}
+.cs-page :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cs-page [hidden]{display:none!important}
+.cs-page strong,.cs-page strong *{font-family:"SUIT","Pretendard",sans-serif;font-weight:700!important;-webkit-text-stroke:0}
+body:has(.cs-page) .foot{margin-top:0}
+
+.cs-page .cs-orb{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff}
+.cs-page .cs-orb svg{width:56%;height:56%}
+
+/* ── 말풍선 · 답변 글 ── */
+.cs-page .cs-bubble{max-width:100%;margin:0;border:0;font-size:16px;line-height:1.7;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.cs-page .cs-me{width:fit-content;max-width:min(520px,86%);margin-left:auto;padding:13px 20px;border-radius:22px 22px 6px 22px;background:var(--ink);color:#fff}
+.cs-page .cs-bot{min-width:0;padding:18px 22px;border-radius:6px 22px 22px 22px;background:#F7F5F3;color:var(--ink)}
+.cs-page .cs-botrow{display:flex;align-items:flex-start;gap:12px;max-width:min(680px,100%)}
+.cs-page .cs-botrow .cs-orb{width:32px;height:32px;margin-top:4px}
+.cs-page .rich-answer > * + *{margin-top:12px}
+.cs-page .rich-answer h4{margin:18px 0 0;font-size:17px;font-weight:700!important}
+.cs-page .rich-answer ul,.cs-page .rich-answer ol{margin-bottom:0;padding:0;list-style:none}
+.cs-page .rich-answer li{position:relative;padding-left:20px}
+.cs-page .rich-answer li + li{margin-top:6px}
+.cs-page .rich-answer ul li::before{content:"";position:absolute;left:4px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cs-page .rich-answer ol{counter-reset:n}
+.cs-page .rich-answer ol li{counter-increment:n;padding-left:26px}
+.cs-page .rich-answer ol li::before{content:counter(n) ".";position:absolute;left:2px;color:#B54A17}
+.cs-page .rich-table-wrap{overflow-x:auto;border:1px solid var(--cs-line);border-radius:14px;background:#fff}
+.cs-page .rich-answer table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+.cs-page .rich-answer th,.cs-page .rich-answer td{padding:11px 16px;text-align:left;vertical-align:top}
+.cs-page .rich-answer th{color:var(--cs-mute);font-size:13.5px;white-space:nowrap}
+.cs-page .rich-answer td{border-top:1px solid var(--cs-line)}
+.cs-page .rich-answer td:nth-child(-n+2){white-space:nowrap}
+.cs-page .cs-caret{display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:var(--accent);animation:csBlink .8s steps(1) infinite}
+@keyframes csBlink{50%{opacity:0}}
+
+/* ══ 로그인 전 ══ */
+.cs-page .cs-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(36px,5vw,96px);
+  max-width:1680px;min-height:min(860px,calc(100svh - var(--head)));margin:0 auto;padding:clamp(28px,3vw,52px) var(--gut)}
+.cs-page .cs-gate{padding:0;text-align:left}
+.cs-page .cs-gate .cs-label{font-size:15px;letter-spacing:.14em;line-height:1.4;color:#C4521C;margin:0}
+.cs-page .cs-gate h1{margin:16px 0 0;font-family:var(--f-title);font-size:clamp(38px,4.4vw,72px);line-height:1.16;letter-spacing:-.035em;color:var(--ink);word-break:keep-all;text-wrap:balance}
+.cs-page .cs-gate .cs-lead{margin:24px 0 0;font-size:clamp(16px,1.25vw,20px);line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.cs-page .cs-gate-btn{display:inline-flex;align-items:center;gap:14px;min-height:60px;margin-top:40px;padding:0 30px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:17px;text-decoration:none;cursor:pointer;transition:background .25s}
+.cs-page .cs-gate-btn:hover{background:#C9541C;color:#fff}
+.cs-page .cs-gate-btn svg{width:20px;height:20px;transition:transform .35s var(--cs-ease)}
+.cs-page .cs-gate-btn:hover svg{transform:translateX(5px)}
+.cs-page .cs-gate .cs-gate-note{max-width:500px;margin:36px 0 0;font-size:13.5px;line-height:1.7;color:var(--cs-mute);word-break:keep-all}
+.cs-page .cs-visual{position:relative;display:flex;align-items:flex-end;align-self:stretch;min-height:560px;padding:clamp(20px,2.4vw,40px);border-radius:32px;overflow:hidden}
+.cs-page .cs-visual > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-page .cs-demo{position:relative;width:min(500px,100%);margin-left:auto;padding:22px;border-radius:24px;background:#fff;box-shadow:0 24px 48px -28px rgba(80,55,35,.45)}
+.cs-page .cs-demo__cap{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:14px;color:var(--cs-mute)}
+.cs-page .cs-demo .cs-orb{width:30px;height:30px}
+.cs-page .cs-demo .cs-bubble{font-size:15px}
+.cs-page .cs-demo .cs-bot{margin-top:12px}
+@media (prefers-reduced-motion:no-preference){
+  .cs-page .cs-demo .cs-me{animation:csUp .7s .35s var(--cs-ease) both}
+  .cs-page .cs-demo .cs-bot{animation:csUp .7s .85s var(--cs-ease) both}
+}
+@keyframes csUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ══ 로그인 후 ══ */
+.cs-page .cs-app{display:grid;grid-template-columns:clamp(280px,25vw,400px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px 24px;
+  max-width:1680px;height:calc(100svh - var(--head));min-height:620px;max-height:1000px;margin:0 auto;padding:24px var(--gut) 18px}
+.cs-page .cs-panel{position:relative;display:flex;align-items:flex-end;min-height:0;border-radius:28px;overflow:hidden;background:#DEDFE8}
+.cs-page .cs-panel__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-page .cs-panel__in{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%;margin:16px;padding:16px 18px;border-radius:18px;background:#fff}
+.cs-page .cs-panel__k{font-size:13px;line-height:1.5;color:var(--cs-mute)}
+.cs-page .cs-panel__t{grid-column:1;font-family:var(--f-title);font-size:19px;line-height:1.35;color:var(--ink)}
+.cs-page .cs-device-chip{grid-column:2;grid-row:1/3;min-height:40px;padding:0 16px;border:1px solid var(--cs-line);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.cs-page .cs-device-chip:hover:not(:disabled){border-color:var(--accent);background:#fff;color:#B54A17}
+
+.cs-page .cs-card{display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:28px;background:#fff;overflow:hidden}
+.cs-page .cs-head{flex:none;display:flex;justify-content:flex-start;align-items:center;gap:14px;margin:0;padding:16px 26px;border-bottom:1px solid var(--cs-line)}
+.cs-page .cs-head h1{font-family:var(--f-title);font-size:20px;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.cs-page .cs-head__t p{font-size:13.5px;line-height:1.5;color:var(--cs-mute)}
+.cs-page .cs-head-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.cs-page .cs-new{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px 0 12px;border:1px solid var(--cs-line);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.cs-page .cs-new svg{width:17px;height:17px}
+.cs-page .cs-new:hover:not(:disabled){border-color:var(--accent);background:#fff;color:#B54A17}
+.cs-page .cs-quota{padding:9px 14px;border-radius:999px;background:var(--cs-tint);color:#A24112;font-size:14px;line-height:1.4;white-space:nowrap}
+.cs-page .cs-quota.cs-quota-out{background:#F1EEEB;color:var(--cs-mute)}
+
+.cs-page .cs-thread{flex:1;display:block;min-height:0;max-height:none;padding:clamp(24px,2.4vw,40px) clamp(20px,3vw,56px);border:0;border-radius:0;background:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D9D1CA transparent}
+.cs-page .cs-thread > *{max-width:860px;margin-inline:auto}
+.cs-page .cs-greeting{color:var(--ink)}
+.cs-page .cs-greeting > b{display:block;font-family:var(--f-title);font-size:clamp(24px,2.1vw,34px);line-height:1.35;letter-spacing:-.03em}
+.cs-page .cs-greeting > span{display:block;margin-top:8px;font-size:16px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+
+.cs-page .cs-device-ask{margin:28px 0 0;padding:0;border:0;background:none}
+.cs-page .cs-device-q{font-size:17px;color:var(--ink)}
+.cs-page .cs-device-note{margin-top:4px;font-size:14.5px;line-height:1.6;color:var(--cs-mute);word-break:keep-all}
+.cs-page .cs-device-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.cs-page .cs-device-btn{display:flex;align-items:center;gap:16px;min-height:112px;padding:0 18px;border:1.5px solid var(--cs-line);border-radius:20px;background:#fff;color:var(--ink);font-size:16px;line-height:1.4;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.cs-page .cs-device-img{flex:none;display:grid;place-items:center;width:44px;height:92px}
+.cs-page .cs-device-img img{width:auto;max-width:100%;height:92px;object-fit:contain}
+.cs-page .cs-device-img--none{height:44px;border:1.5px dashed #C9BFB6;border-radius:50%;color:var(--cs-mute)}
+.cs-page .cs-device-img--none svg{width:18px;height:18px}
+.cs-page .cs-device-name{word-break:keep-all}
+.cs-page .cs-device-btn:hover{border-color:var(--accent);background:#fff;color:var(--ink)}
+.cs-page .cs-device-btn.cs-device-on{border-color:var(--accent);background:var(--cs-tint);color:var(--ink)}
+
+.cs-page .cs-suggest{margin:0 0 0 44px}
+.cs-page .cs-suggest--start{margin:32px 0 0}
+.cs-page .cs-suggest-label{margin-bottom:10px;font-size:14.5px;color:var(--cs-mute)}
+.cs-page .cs-suggest-list{display:flex;flex-wrap:wrap;gap:8px}
+.cs-page .cs-suggest-chip{min-height:44px;padding:10px 18px;border:1px solid var(--cs-line);border-radius:22px;background:#fff;color:var(--ink);font-size:15px;line-height:1.45;text-align:left;cursor:pointer;transition:border-color .2s,color .2s}
+.cs-page .cs-suggest-chip:hover:not(:disabled){border-color:var(--accent);background:#fff;color:#B54A17}
+
+.cs-page .cs-turn{display:flex;flex-direction:column;gap:16px}
+.cs-page .cs-turn + .cs-turn{margin-top:32px}
+.cs-page .cs-turn.is-new .cs-me,.cs-page .cs-turn.is-new .cs-botrow{animation:csUp .5s var(--cs-ease) both}
+.cs-page .cs-thinking{display:flex;align-items:center;gap:12px;padding:14px 20px}
+.cs-page .cs-thinking-dots{display:flex;gap:5px}
+.cs-page .cs-thinking-dots span{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:csDot 1.2s ease-in-out infinite}
+.cs-page .cs-thinking-dots span:nth-child(2){animation-delay:.15s}
+.cs-page .cs-thinking-dots span:nth-child(3){animation-delay:.3s}
+@keyframes csDot{0%,70%,100%{opacity:.3}35%{opacity:1}}
+.cs-page .cs-thinking-text{font-size:15px;color:var(--ink-2);animation:none}
+.cs-page .cs-blocked{background:#FBF4E6}
+.cs-page .cs-agent{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cs-page .cs-agent-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid #CFC5BC;border-radius:999px;background:#fff;color:var(--ink);font-size:15px;text-decoration:none;cursor:pointer}
+.cs-page .cs-agent-btn:hover{border-color:var(--ink);background:#fff}
+.cs-page .cs-agent-btn.kakao{border-color:#FEE500;background:#FEE500;color:#191600}
+.cs-page .cs-agent-btn.kakao:hover{border-color:#F2D900;background:#F2D900}
+.cs-page .cs-agent-note{flex-basis:100%;margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
+
+.cs-page .cs-foot{flex:none;width:100%;max-width:calc(860px + 2 * clamp(20px,3vw,56px));margin:0 auto;padding:4px clamp(20px,3vw,56px) 22px}
+.cs-page .cs-error{margin:0 0 10px;padding:11px 16px;border-radius:12px;background:#FBECEA;color:#9B332A;font-size:14.5px;line-height:1.5}
+.cs-page .cs-input{display:flex;align-items:flex-end;gap:10px;margin:0;padding:7px 7px 7px 22px;border:1.5px solid #D8CFC7;border-radius:30px;background:#fff;transition:border-color .2s}
+.cs-page .cs-input:focus-within{border-color:var(--accent)}
+.cs-page .cs-input textarea{flex:1;min-width:0;height:46px;max-height:140px;padding:10px 0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:26px;resize:none;outline:0}
+.cs-page .cs-input textarea::placeholder{color:#776C64;opacity:1}
+.cs-page .cs-input textarea:disabled{background:none;color:var(--cs-mute)}
+.cs-page .cs-input button{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;transition:background .2s}
+.cs-page .cs-input button svg{width:22px;height:22px}
+.cs-page .cs-input button:hover:not(:disabled){background:#C9541C}
+.cs-page .cs-input button:disabled{background:#E5DED8;color:#8C8179;cursor:default}
+.cs-page .cs-input:has(textarea:disabled){border-color:var(--cs-line);background:#F7F5F3}
+.cs-page .cs-disclaimer{grid-column:2;margin:0;padding:0 8px;border:0;font-size:13px;line-height:1.6;color:var(--cs-mute);text-align:center;word-break:keep-all;text-wrap:balance}
+
+/* 디자인 확인용 상태 바꾸기 (개발 연동 때 삭제) */
+.cs-page .cs-states{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:18px var(--gut);background:#E9E5E1;font-size:14px}
+.cs-page .cs-states > b{margin-right:8px;color:var(--cs-mute)}
+.cs-page .cs-states button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.cs-page .cs-states button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+@media (max-width:1080px){
+  .cs-page .cs-app{grid-template-columns:240px minmax(0,1fr);gap:12px 16px}
+  .cs-page .cs-device-btn{flex-direction:column;justify-content:center;gap:8px;min-height:150px;padding:14px 8px;text-align:center}
+}
+@media (max-width:820px){
+  .cs-page .cs-hero{grid-template-columns:minmax(0,1fr);gap:40px;min-height:0;padding-block:44px 56px}
+  .cs-page .cs-gate-btn{display:flex;justify-content:center;margin-top:32px}
+  .cs-page .cs-gate .cs-gate-note{margin-top:24px}
+  .cs-page .cs-visual{min-height:0;padding:150px 14px 14px;border-radius:26px}
+  .cs-page .cs-demo{padding:18px;border-radius:20px}
+
+  .cs-page.cs-page--chat{background:#fff}
+  .cs-page .cs-app{display:flex;flex-direction:column;gap:0;height:calc(100svh - var(--head));min-height:520px;max-height:none;padding:0}
+  .cs-page .cs-card{display:contents}
+  .cs-page .cs-head{order:1;gap:10px;padding:12px 20px}
+  .cs-page .cs-head .cs-orb{width:38px;height:38px}
+  .cs-page .cs-head h1{font-size:18px}
+  .cs-page .cs-head-right{gap:6px}
+  .cs-page .cs-new{width:40px;padding:0;justify-content:center}
+  .cs-page .cs-new span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cs-page .cs-quota{padding:9px 12px;font-size:13.5px}
+  .cs-page .cs-panel{order:2;flex:none;display:block;border-radius:0;overflow:visible;background:var(--cs-tint)}
+  .cs-page .cs-panel:has(.cs-device-chip[hidden]){display:none}
+  .cs-page .cs-panel__img{inset:8px auto auto 20px;width:40px;height:40px;border-radius:12px}
+  .cs-page .cs-panel__in{grid-template-columns:auto 1fr auto;gap:8px;min-height:56px;margin:0;padding:8px 20px 8px 72px;border-radius:0;background:none}
+  .cs-page .cs-panel__k{font-size:14px}
+  .cs-page .cs-panel__t{grid-column:2;font-size:16px}
+  .cs-page .cs-device-chip{grid-column:3;grid-row:1}
+  .cs-page .cs-thread{order:3;padding:24px 20px}
+  .cs-page .cs-foot{order:4;padding:8px 16px 10px}
+  .cs-page .cs-disclaimer{order:5;flex:none;padding:0 20px 12px;font-size:12px;line-height:1.5;text-wrap:wrap}
+  .cs-page .cs-botrow{display:block}
+  .cs-page .cs-botrow .cs-orb{width:28px;height:28px;margin:0 0 8px}
+  .cs-page .cs-bot{width:fit-content;padding:16px 18px}
+  .cs-page .cs-suggest{margin-left:0}
+  .cs-page .cs-device-list{gap:8px}
+  .cs-page .cs-device-btn{min-height:142px;font-size:14.5px}
+  .cs-page .cs-device-img,.cs-page .cs-device-img img{height:76px}
+  .cs-page .cs-device-img--none{height:44px;margin-block:16px}
+  .cs-page .rich-answer th,.cs-page .rich-answer td{padding:10px 12px}
+  .cs-page .cs-states{justify-content:flex-start}
+  .cs-page .cs-states > b{width:100%}
+}
+@media (max-width:360px){.cs-page .cs-head__t p{display:none}}
+@media (prefers-reduced-motion:reduce){.cs-page *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
