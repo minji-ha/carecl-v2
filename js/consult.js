@@ -1,6 +1,6 @@
 /* careCL AI 맞춤 상담 — 디자인 확인용 동작 (2026-12-14)
    실제 질문 · 답변 · 로그인 · 남은 횟수는 개발 화면(React) 로직을 그대로 쓰면 된다. 이 파일은 시안용.
-   상태 바로 열기: consult-chat.html?state=start|chat|thinking|agent|blocked|limit|error */
+   상태 바로 열기: consult-chat.html?state=start|none|chat|thinking|agent|blocked|limit|error */
 (function () {
   var root = document.querySelector('.cs-page--chat');
   if (!root) return;
@@ -70,7 +70,7 @@
   }
 
   function state(name) {
-    clear(); device(name === 'start' ? '' : 'techfit');
+    clear(); device(name === 'start' ? '' : name === 'none' ? 'none' : 'techfit');
     var tp = $('template[data-state="' + name + '"]');
     if (tp) turns.appendChild(tp.content.cloneNode(true));
     busy = name === 'thinking';
