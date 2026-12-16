@@ -742,10 +742,3 @@ html[lang="en"] .v2type__name{font-size:clamp(15px,1.15vw,19px);letter-spacing:-
 .v2type .v2type__desc{margin-bottom:clamp(12px,1.1vw,18px)}
 .v2type .v2type__face{position:relative;width:calc(100% + 2*clamp(8px,.8vw,14px));max-width:none;margin:auto calc(-1*clamp(8px,.8vw,14px)) 0;padding-top:0}
 .v2type .v2type__face img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;display:block}
-.v2type__mark{position:absolute;inset:0;width:100%;height:100%;display:block}
-.v2type__mark .tm{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px rgba(224,90,30,.95)) drop-shadow(0 0 3px rgba(224,90,30,.7))}
-.v2type__mark .is-dash{stroke-dasharray:5 5}
-.v2type__mark .tr{fill:none;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;opacity:.95;filter:drop-shadow(0 0 1px rgba(224,90,30,.8))}
-.v2type__mark .tp{fill:#fff;stroke:#fff;stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .8px rgba(224,90,30,.9)) drop-shadow(0 0 2.5px rgba(224,90,30,.6))}
-.v2type__mark .tv{mix-blend-mode:multiply}
-.v2type__mark .tsh{fill:#8A6478;opacity:.27}

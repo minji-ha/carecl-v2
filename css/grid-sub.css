@@ -1016,3 +1016,10 @@ html[lang="en"] .sub-body .dp-item__nick span{font-size:clamp(16px,1.15vw,19px)}
 .sub-body .dp-item--flip h4{font-size:clamp(14px,1vw,16px)!important;color:var(--ink-2)}
 .sub-body .dp-item--flip h4 small{color:#A79B92}
 @media (max-width:520px){.sub-body .dp-item--flip .dp-item__face{width:34%}}
+
+/* 1216: 6 Aging Types 카드 얼굴 — 메인과 같은 부위 확대 사진, 카드 아래에 꽉 차게 */
+.sub-body .dp-item--flip .dp-item__front:has(.dp-item__face--mark){justify-content:flex-start;padding-bottom:0}
+.sub-body .dp-item--flip .dp-item__face--mark{align-self:stretch;width:auto;aspect-ratio:5/4;margin:auto calc(-1*clamp(12px,1vw,18px)) 0;border-radius:0}
+.sub-body .dp-item__face--mark img{position:static;width:100%;height:100%;transform:none;object-fit:cover}
+@media (max-width:520px){.sub-body .dp-item--flip .dp-item__face--mark{width:auto;aspect-ratio:3/2}}
+@media (hover:none){.sub-body .dp-item__front:has(.dp-item__face--mark) + .dp-item__more{padding-top:18px}}
