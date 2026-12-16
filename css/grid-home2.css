@@ -720,3 +720,20 @@ html[lang="en"] .v2type__name{font-size:clamp(15px,1.15vw,19px);letter-spacing:-
 .v2type__ill{width:min(100%,clamp(100px,8.6vw,150px))}
 @media (max-width:767px){.v2type__ill{width:108px}}
 .v2cta .v2cta__ic img{width:88%!important;height:88%!important;object-fit:contain}
+/* 1216: 모바일 예시 리포트 더 짧게 — 유형·주요 신호·집중 부위만 */
+@media (max-width:767px){
+  .v2report .rd{padding:18px 16px}
+  .v2report .rd__head{padding:0 0 12px}
+  .v2report .rd .rd__brand b{font-size:26px}
+  .v2report .rd__brand > span{display:none}
+  .v2report .rd__sample{position:absolute;top:24px;right:16px;margin:0;letter-spacing:.08em}
+  .v2report .rd__sec{margin-top:14px}
+  .v2report .rd__h,.v2report .rd__foot,.v2report .rd__tbl--kv tr:last-child,.v2report .rd__chips li:nth-child(n+4){display:none}
+  .v2report .rd__tbl--kv tr{padding:10px 14px}
+  .v2report .rd__row--type td{padding:0!important}
+  .v2report .rd__ill{width:78px}
+  .v2report .rd__typetx{gap:4px}
+  .v2report .rd__chips li{padding:3px 9px;font-size:12.5px}
+  .v2report .rdclip{margin-top:26px}
+}
+@media (max-width:767px){html[lang="en"] .v2report .rd__sample{display:none}}
