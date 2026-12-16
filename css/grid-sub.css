@@ -1006,3 +1006,13 @@ a.mdlist__row:hover{background:#FBF6F1}
 .rndbadge li:has(a){cursor:pointer;transition:box-shadow .25s}
 .rndbadge li:has(a):hover{box-shadow:0 0 0 1px rgba(224,102,43,.45)}
 .rndbadge li:has(a) span{color:var(--accent)}
+
+/* 1215: 6 Aging Types 페이지 카드 — 그림이 메인, 실사 얼굴은 작게 */
+.sub-body .dp-item__nick{gap:clamp(10px,1vw,16px);margin:0 0 4px}
+.sub-body .dp-item .dp-item__nick .dp-item__ill{display:block;width:clamp(112px,9vw,150px)!important;height:auto!important;border-radius:0!important}
+.sub-body .dp-item__nick span{font-size:clamp(19px,1.5vw,24px);letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+html[lang="en"] .sub-body .dp-item__nick span{font-size:clamp(16px,1.15vw,19px)}
+.sub-body .dp-item--flip .dp-item__face{width:44%;margin:8px 0 10px}
+.sub-body .dp-item--flip h4{font-size:clamp(14px,1vw,16px)!important;color:var(--ink-2)}
+.sub-body .dp-item--flip h4 small{color:#A79B92}
+@media (max-width:520px){.sub-body .dp-item--flip .dp-item__face{width:34%}}

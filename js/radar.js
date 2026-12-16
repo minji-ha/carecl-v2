@@ -8,11 +8,11 @@
   'use strict';
 
   var AXES = [
-    { key: 'fine', name: '잔주름형', max: 8 },
-    { key: 'sag', name: '변형·처짐형', max: 7 },
-    { key: 'muscle', name: '근육형', max: 9 },
-    { key: 'tired', name: '피로형', max: 9 },
-    { key: 'early', name: '초기노화형', max: 7 }
+    { key: 'fine', name: '말린 사과형', max: 8 },
+    { key: 'sag', name: '아이스크림형', max: 7 },
+    { key: 'muscle', name: '골짜기형', max: 9 },
+    { key: 'tired', name: '너구리형', max: 9 },
+    { key: 'early', name: '먹구름형', max: 7 }
   ];
   var NS = 'http://www.w3.org/2000/svg', R = 132, N = AXES.length;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

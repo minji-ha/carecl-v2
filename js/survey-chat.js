@@ -79,6 +79,17 @@
     box.appendChild(m); follow(m); return m;
   }
 
+  /* 1215: Q15 — 얼굴에서 부위를 바로 누르기. 자리는 face-pick.jpg(750×941) 위 px. 아래 글자 보기와 같이 움직인다 */
+  var FACE = { '이마': [330, 200], '미간': [298, 316], '눈가': [468, 322], '눈밑': [408, 376], '앞광대': [478, 418], '볼살': [500, 505], '팔자': [402, 476],
+    '입꼬리 처짐': [432, 536], '입술 주변 잔주름': [338, 492], '턱선': [520, 594], '이중턱': [424, 676], '목': [500, 752] };
+  function facePick(q) {
+    return '<div class="svc-fp" role="group" aria-label="얼굴에서 부위 고르기"><img src="assets/img/face-pick.jpg" alt="" width="750" height="941" draggable="false">' +
+      q.opts.map(function (o, k) {
+        var p = FACE[o.t]; if (!p) return '';
+        return '<button type="button" class="svc-fp__dot' + (p[0] > 440 ? ' is-r' : '') + '" data-k="' + k + '" aria-pressed="false" aria-label="' + esc(o.t) + '" style="left:' + (p[0] / 7.5).toFixed(2) + '%;top:' + (p[1] / 9.41).toFixed(2) + '%"><i></i><span>' + esc(o.t) + '</span></button>';
+      }).join('') + '<p class="svc-fp__tip">얼굴을 눌러 골라 보세요</p></div>';
+  }
+
   /* ── 보기 ── */
   function choices(i) {
     var q = Q[i];
@@ -93,6 +104,10 @@
         '<span class="svc-opt__t">' + esc(o.t) + '</span></button>';
     }).join('') +
       (q.multi ? '<div class="svc-pick__done"><span class="svc-pick__n">0 / ' + q.multi + '</span><button type="button" class="svc-go" data-done disabled>선택 완료 →</button></div>' : '');
+    if (q.multi) {
+      c.innerHTML = facePick(q) + '<div class="svc-fp__list">' + c.innerHTML + '</div>';
+      c.classList.add('svc-pick--face');
+    }
     if (q.help) c.insertAdjacentHTML('afterbegin', '<p class="svc-pick__help">' + esc(q.help) + '</p>');
     return c;
   }
@@ -184,9 +199,6 @@
       '<div><dt>분석 방식</dt><dd>설문 18문항</dd></div><div><dt>분석 기준</dt><dd>Aging Map 22</dd></div></dl>' +
       '<p class="svc-paper__h">진단 결과<small>Result</small></p>';
     // 진단 결과(cku-cover) + 바로 뒤 제목 없는 소개 카드(소견)까지만 — 잠금 상자 · 공유 · 다시 하기는 밖에 둔다
-    // 6가지 유형 띠 — 진단서 머리 바로 아래(진단 결과보다 먼저)
-    var types = res.querySelector(':scope > .rx-types');
-    if (types) paper.insertBefore(types, paper.querySelector('.svc-paper__h'));
     var cover = res.querySelector(':scope > .cku-cover');
     if (cover) {
       var intro = cover.nextElementSibling;
@@ -224,13 +236,14 @@
       setTimeout(function () { s.remove(); mine(tn, '시작할게요'); ask(0); }, reduce ? 0 : 300);
       return;
     }
-    var opt = e.target.closest('.svc-opt');
+    var opt = e.target.closest('.svc-opt, .svc-fp__dot');
     if (opt && !busy) {
       var turn = opt.closest('.svc-turn'), i = +turn.dataset.i, q = Q[i], val = q.opts[+opt.dataset.k].t;
       if (q.multi) {
         var arr = answers['_' + i] || (answers['_' + i] = []), at = arr.indexOf(val);
         if (at > -1) arr.splice(at, 1); else if (arr.length < q.multi) arr.push(val);
-        turn.querySelectorAll('.svc-opt').forEach(function (b) { b.classList.toggle('is-on', arr.indexOf(q.opts[+b.dataset.k].t) > -1); });
+        turn.querySelectorAll('.svc-opt, .svc-fp__dot').forEach(function (b) { var on = arr.indexOf(q.opts[+b.dataset.k].t) > -1; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        if (turn.querySelector('.svc-fp')) turn.querySelector('.svc-fp').classList.toggle('is-full', arr.length >= q.multi);
         turn.querySelector('.svc-pick__n').textContent = arr.length + ' / ' + q.multi;
         turn.querySelector('[data-done]').disabled = !arr.length;
         return;
@@ -258,7 +271,7 @@
     if (!a) return;
     e.preventDefault();
     var el = document.querySelector('.svc-toast');
-    if (!el) { el = document.createElement('div'); el.className = 'svc-toast'; el.setAttribute('role', 'status'); el.textContent = '영문 버전은 지원 준비중입니다.'; document.body.appendChild(el); }
+    if (!el) { el = document.createElement('div'); el.className = 'svc-toast'; el.setAttribute('role', 'status'); el.lang = 'en'; el.textContent = 'The English survey is coming soon.'; document.body.appendChild(el); }
     el.classList.add('on'); clearTimeout(t); t = setTimeout(function () { el.classList.remove('on'); }, 2600);
   });
 })();

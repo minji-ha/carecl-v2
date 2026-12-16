@@ -268,3 +268,93 @@
 .checkup .rx-rate__num{font-family:var(--f-title);font-size:17px;font-weight:400;color:var(--rx-ink);letter-spacing:.02em}
 .checkup .rx-rate__tag{margin-left:auto;padding:3px 9px;border-radius:999px;background:var(--rx-peach);color:var(--rx-accent2);font-size:11px;font-weight:700}
 .checkup .rx-review__tag{margin:0 0 10px!important;font-size:12.5px!important;line-height:1.5;color:#A0958C!important}
+
+/* =========================================================
+   1215 수정요청 — 큰 유형 그림 · 왜 ○○형 · 한마디 · 6유형 카드 · TECH FIT 접기
+   ========================================================= */
+.checkup .rx-cover{display:block!important}
+.checkup .rx-cover__main{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);align-items:center}
+.checkup .rx-cover__ill{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.checkup .rx-cover__tx{min-width:0}
+.sv--chat .svc-paper .rx-cover .cku-result-title{font-size:clamp(46px,5.4vw,80px);line-height:1.1;letter-spacing:-.04em}
+.checkup .rx-cover__trust{margin:clamp(14px,1.4vw,20px) 0 0;padding:14px 18px;border-radius:12px;background:var(--rx-warm);font-size:14px;line-height:1.65;color:var(--rx-ink2);word-break:keep-all}
+.checkup .rx-cover__sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:center;margin-top:clamp(20px,2.6vw,36px);padding-top:clamp(16px,2vw,28px);border-top:1px solid var(--rx-line)}
+.checkup .rx-cover__sub.is-solo{grid-template-columns:1fr}
+.sv--chat .svc-paper .rx-cover__sub .cku-stats{grid-template-columns:1fr;margin:0;border:0!important;gap:10px;background:none}
+.sv--chat .svc-paper .rx-cover__sub .cku-stat{background:var(--rx-peach)!important;border:0!important;border-radius:14px!important;padding:16px 20px}
+.checkup .rx-cover .cku-cover-radar{grid-row:auto;grid-column:auto;margin:0 auto;width:100%;max-width:360px}
+
+.checkup .rx-why{margin:clamp(16px,1.8vw,24px) 0;padding:clamp(18px,2.2vw,28px);border-radius:16px;background:var(--rx-peach)}
+.checkup .rx-why__h{margin:0 0 10px;font-size:clamp(18px,1.5vw,22px);line-height:1.4;color:var(--rx-accent)}
+.checkup .rx-why__t{margin:0;font-size:16px;line-height:1.85;color:var(--rx-ink);word-break:keep-all}
+.checkup .rx-em{font-style:normal;color:var(--rx-accent)}
+
+.checkup .rx-area__pat{padding:5px 12px;border:0;background:var(--rx-peach2);font-size:13px;line-height:1.4;color:#A04A1C;word-break:keep-all}
+.checkup .rx-tip{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--rx-line);font-size:14px;line-height:1.7;color:#B4531F;word-break:keep-all}
+.checkup .rx-life li{align-items:flex-start}
+.checkup .rx-life__tx{min-width:0}
+.checkup .rx-life__tx b{display:block;font-size:14.5px;line-height:1.45;color:var(--rx-ink)}
+.checkup .rx-life__tx small{display:block;margin-top:4px;font-size:13px;line-height:1.55;color:var(--rx-ink2);word-break:keep-all}
+
+.checkup .rx-types__list > li{display:flex;min-width:0}
+.checkup button.rx-type{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;padding:20px 6px 16px}
+.checkup .rx-type__ill{display:block;width:min(84px,78%);height:auto;margin-bottom:10px}
+.checkup .rx-type b{font-size:clamp(14px,1.15vw,17px);letter-spacing:-.03em;color:var(--rx-ink);white-space:nowrap}
+.checkup .rx-type small{font-size:12px}
+.checkup .rx-type.is-me{background:#FFF9F5}
+.checkup .rx-type:hover,.checkup .rx-type[aria-expanded="true"]{background:var(--rx-peach)}
+.checkup .rx-type__panel{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:center;margin-top:14px;padding:20px 24px;border-radius:16px;background:var(--rx-peach)}
+.checkup .rx-type__panel[hidden]{display:none}
+.checkup .rx-type__pill{width:84px;height:auto}
+.checkup .rx-type__panel p{margin:0;font-size:15px;line-height:1.75;color:var(--rx-ink);word-break:keep-all}
+.checkup .rx-type__panel .rx-type__pname{margin-bottom:4px;font-size:18px;color:var(--rx-accent)}
+.checkup .rx-type__pname small{margin-left:8px;font-size:13px;color:var(--rx-ink2)}
+.checkup .rx-type__panel a{display:inline-block;margin-top:8px;font-size:14px;color:var(--rx-accent)}
+.checkup .rx-types__note{margin:16px 0 0;font-size:12.5px;line-height:1.7;color:#A0958C}
+
+.checkup .rx-part{margin:clamp(40px,5vw,76px) 0 clamp(8px,1vw,16px);text-align:center}
+.checkup .rx-part p{margin:0;font-size:13px;letter-spacing:.14em;color:var(--rx-accent)}
+.checkup .rx-part h2{margin:10px 0 0;font-size:clamp(24px,2.6vw,38px);line-height:1.35;letter-spacing:-.03em;color:var(--rx-ink);word-break:keep-all}
+
+.checkup .rx-fold{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-top:22px;padding:20px 24px;border:0;border-radius:16px;background:var(--rx-accent);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .25s}
+.checkup .rx-fold:hover{background:#C9521C}
+.checkup .rx-fold__tx small,.checkup .rx-fold__tx > span{display:block;font-size:13px;line-height:1.5;color:#fff}
+.checkup .rx-fold__tx b{display:block;margin:3px 0 4px;font-size:clamp(18px,1.6vw,22px);line-height:1.35;letter-spacing:-.02em}
+.checkup .rx-fold__tx i{font-style:normal}
+.checkup .rx-fold__ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--rx-accent);transition:transform .3s}
+.checkup .rx-fold__ico svg{width:20px;height:20px}
+.checkup .rx-fold[aria-expanded="true"] .rx-fold__ico{transform:rotate(180deg)}
+.checkup .rx-fold__body{margin-top:26px}
+.checkup .rx-fold__body[hidden]{display:none}
+
+.sv--chat .checkup .cku-card.is-plain{counter-increment:none}
+.sv--chat .checkup .is-plain > .cku-card-title::before{display:none!important}
+.checkup .rx-oneline{margin:0 0 28px;padding:clamp(18px,2vw,26px);border-radius:16px;background:var(--rx-peach);font-size:16px;line-height:1.85;color:var(--rx-ink);word-break:keep-all}
+
+@media (max-width:640px){
+  .checkup .rx-cover__main{grid-template-columns:1fr;gap:18px}
+  .checkup .rx-cover__ill{max-width:210px}
+  .checkup .rx-cover__sub{grid-template-columns:1fr}
+  .sv--chat .svc-paper .rx-cover .cku-result-title{font-size:48px}
+  .sv--chat .svc-paper .rx-cover__sub .cku-stats{grid-template-columns:1fr 1fr}
+  .sv--chat .svc-paper .rx-cover__sub .cku-stat{padding:14px}
+  .checkup .rx-cover .cku-cover-radar{max-width:290px}
+  .checkup .rx-type__ill{width:68px}
+  .checkup .rx-type b{font-size:14px}
+  .checkup .rx-type__panel{grid-template-columns:1fr;gap:10px;padding:18px}
+  .checkup .rx-fold{padding:18px}
+  .checkup .rx-why__t,.checkup .rx-oneline{font-size:15px}
+}
+/* 1215 다듬기 */
+.sv--chat .checkup .cku-ai-answer .cku-ai-hl,.checkup .cku-ai-answer .cku-ai-hl{color:var(--rx-ink)!important;-webkit-text-fill-color:currentColor;background:linear-gradient(transparent 58%,#FBD3BA 58%)!important}
+.sv--chat .svc-paper .rx-cover__sub .cku-stat:first-child{background:var(--rx-peach)!important}
+.sv--chat .svc-paper .rx-cover__sub .cku-stat-value{white-space:nowrap;letter-spacing:-.03em}
+.sv--chat .svc-paper .rx-cover .cku-cover-radar .rd-axis{font-size:19px}
+.sv--chat .svc-paper .rx-cover .cku-cover-radar .rd-role{font-size:15px}
+.sv--chat .svc-paper .rx-cover .cku-cover-radar svg{width:82%;max-width:none}
+.checkup .cku-share-line{font-size:clamp(18px,1.5vw,22px)!important;letter-spacing:-.02em}
+@media (min-width:641px){.checkup .rx-care__grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+@media (max-width:640px){.sv--chat .svc-paper .rx-cover__sub .cku-stat-value{font-size:23px}}
+@media (min-width:641px){.sv--chat .svc-paper .rx-cover .cku-result-title{font-size:clamp(40px,4.7vw,66px)}}
+.sv--chat .svc-paper .rx-cover .cku-cover-radar .rd-role{transform:translateY(5px)}
+.sv--chat .checkup .rx-cover__tagline,.checkup .rx-cover .cku-result-tagline{text-wrap:balance}

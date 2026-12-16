@@ -121,23 +121,6 @@
       body: '요즘 들어 부쩍 축축 처지는 피부 볼살 눈가 주름까지 고민이 많았는데요. 에스테틱 가게에는 비용도 부담스럽고 홈케어에 집중하려고 케어클 고주파 뷰티 디바이스를 사용해 보았어요. 문지르는 게 아니라 콕콕 눌러주는 스탬프 방식 자극없이 피부 속까지 에너지를 깊게 전달해줘요. 꾸준히 사용하니까 피부가 예전보다 탄탄해진 게 느껴져요. 요즘 피부 탄력 떨어졌다고 고민하는 엄마한테도 하나 사드려야겠어요' }
   ];
 
-  /* AI 맞춤 상담 — 개발 화면에서 실제 생성된 답변 예시(혼합형). 이름은 가린다. 실제는 결과마다 AI가 새로 쓴다. */
-  var AI_SAMPLE = [
-    '안녕하세요, 김○○ 고객님. 소중한 피부를 위해 상담을 찾아주셔서 진심으로 환영합니다. 보통 피부의 시간은 단 하나의 모습으로만 흘러가지 않고, 여러 가지 변화가 동시에 복합적으로 찾아오는 경우가 많습니다. 고객님의 피부 역시 부위마다 서로 다른 노화 신호가 함께 관찰되는 혼합형으로 나타났어요. 특히 피부 결 사이로 얇게 자리 잡기 시작하는 잔주름 신호와 전반적인 탄력 저하를 알리는 초기 노화 신호가 둘 다 가장 뚜렷하게 감지되고 있어, 어느 한 가지만 챙기기보다는 두 신호를 함께 다독여주는 체계적인 관리가 필요한 상태입니다.',
-    '피부 컨디션을 조금 더 들여다보면 피로감으로 인한 푸석한 신호도 어느 정도 얼굴에 드리워져 있지만, 다행히 깊은 윤곽 처짐이나 표정 근육에 의한 굵은 라인은 아직 미미하게 나타나고 있어요. 지금 단계에서 가장 눈여겨보고 먼저 손길을 보내주어야 할 곳은 이마와 인중 주변, 그리고 얇고 연약한 눈가 부위입니다. 이마에서 시작해 입술 위쪽과 눈가로 이어지는 흐름을 따라 잔주름과 초기 탄력 고민이 자리 잡기 쉬우니, 이 세 부위를 중심으로 세심한 안티에이징 루틴을 시작해보시는 것이 좋습니다.',
-    '이렇게 여러 신호가 복합적으로 나타날 때는 보습과 탄력을 동시에 채워주는 단계별 홈케어가 큰 힘이 되어줍니다. 피부 장벽을 편안하게 감싸주는 세라마이드와 속수분을 촘촘히 채우는 히알루론산으로 기초를 다져주신 후, 탄력 케어에 도움을 주는 펩타이드와 콜라겐 추출물이 담긴 화장품을 곁들여보세요. 여기에 화장품의 흡수를 돕고 미세한 결을 정돈해주는 뷰티기기 케어를 함께해 주시면, 이마와 눈가, 입가 주변의 복합적인 피부 고민을 한결 탄탄하고 매끄럽게 가꾸실 수 있습니다.',
-    '일상 속의 작은 생활 습관도 안티에이징 케어에 든든한 밑거름이 됩니다. 외출 전에는 사계절 내내 자외선 차단제를 꼼꼼히 발라 피부를 보호해주시고, 하루 동안 지친 피부가 스스로 회복할 수 있도록 충분한 수면과 규칙적인 수분 섭취를 잊지 마세요. 지금처럼 피부가 보내는 신호에 귀 기울이며 차근차근 관리를 이어가신다면, 시간이 지나도 생기 넘치고 건강한 피부를 충분히 지켜나가실 수 있을 거예요.'
-  ];
-
-  /* AI 상담 글에서 눈에 먼저 들어와야 할 말 — 유형·신호, 먼저 관리할 부위, 성분, 생활 습관 */
-  var AI_KEYS = ['혼합형으로 나타났어요', '잔주름 신호', '초기 노화 신호', '두 신호를 함께 다독여주는 체계적인 관리',
-    '이마와 인중 주변, 그리고 얇고 연약한 눈가 부위', '세라마이드', '히알루론산', '펩타이드와 콜라겐 추출물',
-    '뷰티기기 케어', '자외선 차단제', '충분한 수면과 규칙적인 수분 섭취'];
-  function aiHighlight(html) {
-    AI_KEYS.forEach(function (k) { html = html.split(k).join('<mark class="cku-ai-hl">' + k + '</mark>'); });
-    return html;
-  }
-
   /* 미리보기(설문 없이)용 예시 응답 — 결과 유형이 가장 높게 */
   function sample(key) {
     var c = { fine: 2, sag: 2, muscle: 2, tired: 2, early: 1 };
@@ -151,28 +134,78 @@
     return all['mixed_' + (mixWith === 'tired' || mixWith === 'muscle' ? mixWith : 'fine')];
   }
 
-  function cover(R, stats) {
-    // 오른쪽 오각형은 그린 뒤 survey.js가 ckuRadar.mount()로 채운다
-    return '<section class="cku-cover has-radar">' +
-      '<p class="cku-result-eyebrow">진단 결과</p>' +
-      '<h2 class="cku-result-title"><span class="cku-code">' + esc(R.en) + '</span>' + esc(R.name) + '</h2>' +
-      '<p class="cku-result-tagline">' + esc(R.tagline) + '</p>' +
-      '<div class="cku-cover-radar" data-radar><div class="sv__sweep" aria-hidden="true"></div>' +
-        '<svg viewBox="-215 -205 430 410" role="img" aria-label="5가지 노화 유형별 신호 세기"></svg></div>' +
-      (stats || '') +
+  /* 1215 고객사 원고 — 별명 · 신뢰 문구 · 소개 · 부위 한마디 · 생활습관 한마디 (js/report-copy.js) */
+  var COPY = window.ckuReportCopy || {};
+  var ORDER = ['early', 'tired', 'fine', 'sag', 'muscle', 'mixed'];
+  /* 개발 원고(report-data.js) 속 '초기노화형은 …' 같은 분류 이름을 별명으로 바꾼다 */
+  function nickText(k, t) { var c = COPY[k]; return c ? String(t).split(c.cls).join(c.nick) : t; }
+  function nickAll(k, arr) { return (arr || []).map(function (t) { return nickText(k, t); }); }
+  function ill(k, cls) { return '<img class="' + cls + '" src="' + RIMG + 'types/c-' + k + '.svg" alt="" width="120" height="120">'; }
+  function batchim(w) { w = String(w || ''); return (w.charCodeAt(w.length - 1) - 0xAC00) % 28 > 0; }
+
+  function cover(k, stats) {
+    // 큰 그림 + 별명. 아래 오각형은 그린 뒤 survey.js가 ckuRadar.mount()로 채운다
+    var R = REPORT[k], C = COPY[k];
+    return '<section class="cku-cover rx-cover">' +
+      '<div class="rx-cover__main">' + ill(k, 'rx-cover__ill') + '<div class="rx-cover__tx">' +
+        '<p class="cku-result-eyebrow">진단 결과</p>' +
+        '<h2 class="cku-result-title"><span class="cku-code">TYPE ' + (ORDER.indexOf(k) + 1) + ' · ' + esc(R.en) + '</span>' + esc(C.nick) + '</h2>' +
+        '<p class="cku-result-tagline">' + esc(R.tagline) + '</p>' +
+        '<p class="rx-cover__trust">' + esc(C.trust) + '</p>' +
+      '</div></div>' +
+      '<div class="rx-cover__sub' + (stats ? '' : ' is-solo') + '">' + (stats || '') +
+        '<div class="cku-cover-radar" data-radar><div class="sv__sweep" aria-hidden="true"></div>' +
+        '<svg viewBox="-215 -205 430 410" role="img" aria-label="5가지 노화 유형별 신호 세기"></svg></div></div>' +
     '</section>';
   }
-  function intro(R) {
-    return '<section class="cku-card"><p class="cku-result-desc">' + esc(R.desc) + '</p>' +
-      '<ul class="cku-result-traits">' + R.traits.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-      '<p class="cku-result-concern">' + esc(R.concern) + '</p></section>';
+  function intro(k) {
+    var R = REPORT[k], C = COPY[k];
+    return '<section class="cku-card"><p class="cku-result-desc">' + esc(C.intro) + '</p>' +
+      '<div class="rx-why"><p class="rx-why__h">왜 ' + esc(C.nick) + '일까요?</p><p class="rx-why__t">' + esc(C.why) + '</p></div>' +
+      '<ul class="cku-result-traits">' + R.traits.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>';
   }
-  function share() {
+  /* 집중 부위 설명 — 1순위 부위(Q16)와 함께 나타난 유형에 따라 문장이 바뀐다 */
+  function areaText(k, opts) {
+    var C = COPY[k], t = C.text.slice();
+    if (k === 'sag') {
+      var first = opts.first || '팔자';
+      t[0] = t[0].replace('{1순위}를', first + (batchim(first) ? '을' : '를'));
+      if (first === '볼살') t[1] = C.text2Cheek;
+    }
+    if (k === 'mixed' && C.textBy[opts.mixWith]) t[0] = C.textBy[opts.mixWith];
+    return t;
+  }
+  /* AI 맞춤 상담 예시 — 먹구름형은 고객사 원고 그대로, 나머지는 같은 형식으로 쓴 예시(고객사 확인 필요).
+     실제 서비스에서는 결과마다 AI가 쓴 글을 넣는다. 유형 · 먼저 관리할 3곳 · 추천 성분은 결과지와 같아야 한다 */
+  var AI_EX = {
+    tired: ['주름보다 얼굴의 생기와 혈색이 먼저 줄어들기 시작한 단계예요.', 'PDRN과 카페인으로 눈밑 컨디션을, 히알루론산으로 수분을, 이데베논으로 안색을 챙겨 주세요.', '충분한 수면과 수분 섭취가 먼저예요. 늦은 밤 짠 음식을 줄이고 가벼운 림프 마사지를 더해 보세요. 생활 리듬을 바꾸면 얼굴이 먼저 알아채는 유형이에요.'],
+    fine: ['얼굴 윤곽보다 피부 표면의 잔주름이 먼저 보이기 시작한 단계예요.', '히알루론산으로 채우고 세라마이드로 가둔 다음, 펩타이드와 아데노신으로 결과 탄력을 챙겨 주세요.', '자외선 차단은 매일, 보습은 세안 후 3분 안에. 더 마르지 않게 지키는 습관이 이 유형에는 가장 큰 관리예요.'],
+    sag: ['주름보다 볼과 턱선의 윤곽이 먼저 달라지기 시작한 단계예요.', '펩타이드와 콜라겐 추출물로 탄력을, PDRN과 히알루론산으로 피부 컨디션을 꾸준히 챙겨 주세요.', '충분히 자고, 급격한 체중 변화와 짠 음식은 피해 주세요. 이미 녹은 걸 다시 얼리긴 어려워도 녹는 속도는 지금부터 조절할 수 있어요.'],
+    muscle: ['처짐보다 표정이 지나간 자리가 먼저 남기 시작한 단계예요.', '펩타이드와 아데노신으로 탄력과 결을, 히알루론산으로 수분을 챙기고 레티놀은 밤에만 소량으로 써 주세요.', '모니터를 볼 때 미간에 힘이 들어가는지 가끔 확인해 보세요. 자외선 차단은 매일, 잠은 충분히. 잠든 동안에는 표정 근육도 쉬어요.'],
+    mixed: ['한 가지가 아니라 두 가지 노화 신호가 부위별로 함께 나타난 단계예요.', '', '충분한 수면과 규칙적인 운동이 기본이에요. 한 번에 다 하려 하지 말고 배점 큰 과목부터 하나씩 끝내 보세요.']
+  };
+  function aiSample(k, D) {
+    var C = COPY[k], names = (D.areas || []).map(function (a) { return a.name; }), ing = D.ingredients || [], out = C.ai;
+    if (!out) {
+      var e = AI_EX[k];
+      var how = k === 'mixed' ? '처짐이 시작된 심부볼·턱선을 먼저 잡고, ' + names[0] + ' 관리는 매일 짧게 더하는 순서가 좋아요. 추천 성분은 ' + ing.join(' · ') + '이에요.' : e[1];
+      out = ['안녕하세요, 김○○ 고객님. 이번 결과는 ' + C.nick + '이에요. 피부과학의 노화 형태 분류로는 ' + C.cls + '에 해당합니다. ' + e[0],
+        '가장 먼저 챙길 곳은 ' + names.join('·') + (batchim(names[names.length - 1]) ? '이에요. ' : '예요. ') + how,
+        e[2]];
+    }
+    var keys = [C.nick + '이에요', names.join('·')].concat(ing);
+    return out.map(function (t) {
+      var h = esc(t);
+      keys.forEach(function (w) { if (w) h = h.split(w).join('<mark class="cku-ai-hl">' + w + '</mark>'); });
+      return '<p>' + h + '</p>';
+    }).join('');
+  }
+  function share(k) {
     var ch = [['kakao', '카카오톡', '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5C6.5 3.5 2 7 2 11.3c0 2.8 1.9 5.2 4.7 6.6-.2.8-.7 2.8-.8 3.2 0 0 0 .3.2.4.2.1.4 0 .4 0 .5-.1 3.3-2.2 3.8-2.5.6.1 1.1.1 1.7.1 5.5 0 10-3.5 10-7.8S17.5 3.5 12 3.5z"/></svg>'],
       ['facebook', '페이스북', '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>'],
       ['x', 'X', '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg>']];
-    return '<section class="cku-card"><div class="cku-share"><div class="cku-share-head"><p class="cku-share-line">친구도 내 유형과 같을까요?</p>' +
-      '<p class="cku-share-sub">내 결과를 보내면 친구도 1분 만에 자기 유형을 확인할 수 있어요.</p></div><div class="cku-share-icons">' +
+    return '<section class="cku-card"><div class="cku-share"><div class="cku-share-head"><p class="cku-share-line">' + esc(COPY[k].share) + '</p>' +
+      '<p class="cku-share-sub">' + esc(COPY[k].shareSub) + '</p></div><div class="cku-share-icons">' +
       ch.map(function (c) { return '<a class="cku-share-ico" href="#" data-share="' + c[0] + '"><span class="cku-share-ico-btn cku-share-' + c[0] + '" aria-hidden="true">' + c[2] + '</span><span>' + c[1] + '</span></a>'; }).join('') +
       '<button type="button" class="cku-share-ico" data-copy><span class="cku-share-ico-btn" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span><span>링크 복사</span></button>' +
       '</div></div></section>';
@@ -188,17 +221,17 @@
   /* 리포트 그림은 모두 assets/img/report/ 아래 파일 (tools/build_report_assets.py가 만든다) */
   var RIMG = 'assets/img/report/';
 
-  /* ── 2026-11-27 리포트 개편: 6가지 유형 띠 · 부위 확대 · 기기 움직임 ── */
-  var TYPE_STRIP = [['early', '초기노화형', '전구형'], ['tired', '피로형', '너구리형'], ['fine', '잔주름형', '말린사과형'],
-    ['sag', '변형·처짐형', '아이스크림형'], ['muscle', '근육형', '협곡형'], ['mixed', '혼합형', '지도형']];
-  var TYPE_ICONS = ["<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.2 29.6C14.1 27.4 12 23.8 12 19.8a12 12 0 0 1 24 0c0 4-2.1 7.6-5.2 9.8-1.1.8-1.8 2-1.8 3.4V34H19v-1c0-1.4-.7-2.6-1.8-3.4Z\"/><path d=\"M20.5 26.5c0-3 1.2-5.2 3.5-5.2s3.5 2.2 3.5 5.2M22 21.8l2-2.6 2 2.6\"/><path d=\"M19 37h10M19.5 40h9M21.5 43h5\"/><path d=\"M24 2.8v3M9.6 8.2l2.1 2.1M3.8 20h3\"/><path d=\"M38.4 8.2l-2.1 2.1M44.2 20h-3\" opacity=\".35\" stroke-dasharray=\"1.4 2\"/><path d=\"M15.6 16.4a9 9 0 0 1 4.2-4.6\" opacity=\".5\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 16.6 11.4 8c-.2-1 .9-1.6 1.7-1l6.6 5M35 16.6 36.6 8c.2-1-.9-1.6-1.7-1l-6.6 5\"/><path d=\"M14.2 14.2 13.4 10l3 2.2M33.8 14.2l.8-4.2-3 2.2\" opacity=\".4\"/><path d=\"M24 11c-9 0-15 6.4-15 14.2 0 7.8 6.6 13.8 15 13.8s15-6 15-13.8C39 17.4 33 11 24 11Z\"/><path d=\"M10.6 24.2c1.8-4 7.6-5.4 11.2-2.2.6 2.8-.8 6.4-4.4 7.4-3.4 1-6.6-1.4-6.8-5.2ZM37.4 24.2c-1.8-4-7.6-5.4-11.2-2.2-.6 2.8.8 6.4 4.4 7.4 3.4 1 6.6-1.4 6.8-5.2Z\" fill=\"currentColor\" fill-opacity=\".2\"/><circle cx=\"17\" cy=\"24.6\" r=\"2.1\" fill=\"#fff\"/><circle cx=\"31\" cy=\"24.6\" r=\"2.1\" fill=\"#fff\"/><circle cx=\"17.3\" cy=\"24.8\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"30.7\" cy=\"24.8\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13.6 30.2c2.2 1.4 5 1.4 7 0M27.4 30.2c2 1.4 4.8 1.4 7 0\" opacity=\".7\"/><path d=\"M14.8 32.6c1.8.8 3.6.8 5 0M28.2 32.6c1.4.8 3.2.8 5 0\" opacity=\".4\"/><path d=\"M22.2 31.6h3.6L24 33.6Z\" fill=\"currentColor\" fill-opacity=\".85\"/><path d=\"M24 33.6v1.4c-.8.8-2 .9-2.8.3M24 35c.8.8 2 .9 2.8.3\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 15.2c-2.6-2.4-8.6-3-11.8.8-3.8 4.4-2.8 12.2 1 17.6 2.6 3.8 5.8 6.2 8.2 5.2 1.6-.6 3.6-.6 5.2 0 2.4 1 5.6-1.4 8.2-5.2 3.8-5.4 4.8-13.2 1-17.6-3.2-3.8-9.2-3.2-11.8-.8Z\" fill=\"#fff\"/><path d=\"M15.6 19.6c1.6 1.2 2 3 1.2 4.8.9 1.4 1 3 .2 4.6M31.8 19c-1.4 1.4-1.6 3.2-.6 4.8-.8 1.6-.6 3.2.6 4.6M21.4 24.6c1 1.2 1 2.8.2 4.2M26.8 25c-.9 1.3-.8 2.8.2 4.1M19.6 33.6c1.4-.6 3-.6 4.4.2 1.4-.8 3-.8 4.4-.2\" opacity=\".55\"/><path d=\"M24 15.2c-.2-2.8.6-5.4 2.2-7.6\"/><path d=\"M25.6 9.8c1.8-2.6 5.2-3.6 8-2.6-.8 2.8-3.6 4.6-6.6 4.2\" opacity=\".85\"/><path d=\"M27 10.6c1.8-.8 3.6-1.6 5-2.6\" opacity=\".4\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.5 24 24 44l8.5-20\"/><path d=\"M17.2 28 28.3 34M30.8 28 19.8 34M19.8 34 25.7 40M28.3 34 22.3 40\" opacity=\".4\"/><path d=\"M35 24A11 11 0 0 0 13 24v3a2 2 0 0 0 4 0v-1.4a1.6 1.6 0 0 1 3.2 0v4.8a2 2 0 0 0 4 0v-4.8a1.6 1.6 0 0 1 3.2 0V28a2 2 0 0 0 4 0v-2.4a1.8 1.8 0 0 1 3.6 0Z\" fill=\"#fff\"/><path d=\"M17.4 18a7.6 7.6 0 0 1 4.8-3.6\" opacity=\".45\"/><path d=\"M29.4 33c0 0 1.5 1.7 1.5 2.7a1.5 1.5 0 0 1-3 0c0-1 1.5-2.7 1.5-2.7Z\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 41 11.5 17l4.5 4.6 3.4-8.6L22.6 41\"/><path d=\"M44 41 37.4 15.6l-3.8 5.4-3-4.2L26.4 41\"/><path d=\"M9.4 27.6h5.4M7.6 33.6h11.6M32.2 27h8.4M30.6 33.4h11\" opacity=\".4\"/><path d=\"M22.6 41c1-3.2 3.6-4.2 3.4-7.4\" opacity=\".6\"/><path d=\"M2.5 44h43\"/><circle cx=\"24.4\" cy=\"8.4\" r=\"2.8\" opacity=\".55\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"5\"/><path d=\"M24 7v34M7 24h34\" /><rect x=\"9.6\" y=\"9.6\" width=\"28.8\" height=\"28.8\" rx=\"3\" stroke-dasharray=\"1.2 2\" opacity=\".35\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"2.6\"/><path d=\"M15.5 9.8v1.2M15.5 20v1.2M9.8 15.5H11M20 15.5h1.2\" opacity=\".55\"/><path d=\"M27 13.2c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0M27 17.4c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0\" /><path d=\"M10.8 28.2h9.4v2.2a1.6 1.6 0 0 1-3.2 0v-.6a1.4 1.4 0 0 0-2.8 0v3a1.7 1.7 0 0 1-3.4 0Z\"/><path d=\"M26.6 37.4l3.6-8 2.4 3.2 2-4.4 3 9.2\"/></svg>"];
-  function typesStrip(k) {
-    return '<section class="rx-types" aria-label="careCL 6가지 노화 유형"><p class="rx-types__h"><b>careCL 6 Aging Types</b><span>6가지 노화 유형 가운데 고객님의 유형은 <em>' + esc(REPORT[k].name) + '</em>입니다</span></p><ol class="rx-types__list">' +
-      TYPE_STRIP.map(function (t, i) {
-        var me = t[0] === k;
-        return '<li class="rx-type' + (me ? ' is-me' : '') + '"' + (me ? ' aria-current="true"' : '') + '><figure aria-hidden="true"><img src="' + RIMG + 'types/' + t[0] + (me ? '-on' : '') + '.svg" alt=""></figure>' +
-          '<span class="rx-type__no">' + ('0' + (i + 1)) + '</span><b>' + esc(t[1]) + '</b><small>' + esc(t[2]) + '</small>' + (me ? '<em class="rx-type__me">나의 유형</em>' : '') + '</li>';
-      }).join('') + '</ol></section>';
+  /* ── 04 careCL 6 Aging Types — 나의 유형 강조, 카드를 누르면 그 유형 소개가 아래에 열린다 (1215) ── */
+  function typesCard(k, plain) {
+    return '<section class="cku-card' + (plain ? ' is-plain' : '') + '" data-sec="types">' + title('usage', 'careCL 6 Aging Types') +
+      '<p class="rx-lead">6가지 노화 유형 가운데 고객님의 유형은 <em class="rx-em">' + esc(COPY[k].nick) + '</em>입니다</p>' +
+      '<ol class="rx-types__list">' + ORDER.map(function (t, i) {
+        var me = t === k;
+        return '<li><button type="button" class="rx-type' + (me ? ' is-me' : '') + '" data-type="' + t + '" aria-expanded="false">' + ill(t, 'rx-type__ill') +
+          '<span class="rx-type__no">0' + (i + 1) + '</span><b>' + esc(COPY[t].nick) + '</b><small>' + esc(COPY[t].cls) + '</small>' + (me ? '<em class="rx-type__me">나의 유형</em>' : '') + '</button></li>';
+      }).join('') + '</ol>' +
+      '<div class="rx-type__panel" data-type-panel hidden></div>' +
+      '<p class="rx-types__note">유형을 누르면 소개를 볼 수 있어요.<br>*피부과 전문의 인나 콜구넨코 박사의 Aging Morphotypes를 바탕으로 한국 고객의 노화 고민을 반영한 분류입니다.</p></section>';
   }
 
   /* 얼굴 사진(rx-face.jpg 700×881) 위 부위별 누르는 자리 — 화살표 방향 순서대로 */
@@ -322,50 +355,40 @@
   function html(key, opts) {
     opts = opts || {};
     var k = REPORT[key] ? key : 'early';
-    var R = REPORT[k];
     var D = dataFor(k, opts.mixWith) || {};
-    var counts = opts.counts || sample(k);
-    var roles = opts.roles || {};
+    var C = COPY[k];
 
     var areas = D.areas || [];
-    var shotModes = [];
-    (D.shots || []).forEach(function (s) { if (shotModes.indexOf(s.mode) < 0) shotModes.push(s.mode); });
     var freq = ((D.frequency || '').match(/주\s*\d+\s*~\s*\d+\s*회/) || [''])[0];
     var stats = '<div class="cku-stats">' +
       (areas.length ? '<div class="cku-stat"><span class="cku-stat-label">집중 관리 부위</span><span class="cku-stat-value">' + areas.length + '곳</span><span class="cku-stat-note">' + esc(areas.map(function (a) { return a.name; }).join(' · ')) + '</span></div>' : '') +
-      (D.shotTotal ? '<div class="cku-stat"><span class="cku-stat-label">권장 SHOT</span><span class="cku-stat-value">' + D.shotTotal + '샷</span><span class="cku-stat-note">' + esc(shotModes.join(' · ')) + '</span></div>' : '') +
       (freq ? '<div class="cku-stat"><span class="cku-stat-label">권장 빈도</span><span class="cku-stat-value">' + esc(freq) + '</span></div>' : '') +
     '</div>';
 
-    /* 설문 답변에서 읽힌 노화 신호 — 숫자 없이 상대 길이 (개발 화면 TypeDistribution) */
-    var norm = AXES.map(function (a) { return (counts[a[0]] || 0) / a[2]; });
-    var top = Math.max.apply(null, norm) || 1;
-    var order = AXES.map(function (a, i) { return i; }).sort(function (a, b) { return norm[b] - norm[a]; });
-    var dist = '<div class="cku-dist"><p class="cku-dist-title">설문 답변에서 읽힌 노화 신호</p><ul class="cku-dist-list">' +
-      order.map(function (i) {
-        var a = AXES[i], role = roles[a[0]];
-        return '<li' + (role ? ' class="is-on"' : '') + '><span class="cku-dist-name">' + esc(a[1]) + (role ? '<em class="cku-dist-role">' + role + '</em>' : '') + '</span>' +
-          '<span class="cku-dist-track" aria-hidden="true"><i data-w="' + Math.round(norm[i] / top * 100) + '"></i></span></li>';
-      }).join('') +
-      '</ul><p class="cku-dist-note">점수가 아니라 답변에서 읽힌 신호의 상대적인 세기입니다. 막대가 길수록 그 유형의 신호가 자주 나타났다는 뜻이에요.</p></div>';
-
-    var maxShot = Math.max.apply(null, (D.shots || []).map(function (s) { return s.count; }).concat([1]));
     var ingr = D.ingredients || [];
+    function tag(a) { var m = C.tags.filter(function (t) { return t[0] === a.name; })[0]; return m ? m[1] : a.pattern; }
+    function lifeSub(t) { var m = C.life.filter(function (x) { return x[0] === t; })[0]; return m ? '<small>' + esc(m[1]) + '</small>' : ''; }
 
     var shots = D.shots || [];
+    // 원고가 쉼표에서 잘려 'FACE SHOT 모드(심부볼 / 턱선 / 팔자, 2 Pass)'처럼 나뉜 순서는 다시 한 단계로 잇는다
+    var steps = [];
+    (D.order || []).forEach(function (t) {
+      var last = steps.length - 1;
+      if (last > -1 && steps[last].split('(').length > steps[last].split(')').length) steps[last] += ' · ' + t; else steps.push(t);
+    });
     var inner = (
-      typesStrip(k) + cover(R, stats) + intro(R) +
+      cover(k, stats) + intro(k) +
 
       /* 집중 케어 부위 — 순위 없이 나란히 */
       (areas.length ? '<section class="cku-card" data-sec="area">' + title('area', '집중 케어가 필요한 부위') +
-        (D.areaIntro ? '<p class="rx-lead">' + esc(D.areaIntro) + '</p>' : '') +
+        (D.areaIntro ? '<p class="rx-lead">' + esc(nickText(k, D.areaIntro)) + '</p>' : '') +
         '<div class="rx-areas" style="--n:' + areas.length + '">' + areas.map(function (a) {
           return '<article class="rx-area"><div class="rx-area__zoom"><img src="' + RIMG + 'area/' + esc(a.code) + (opts.male ? '-m' : '') + '.jpg" alt="' + esc(a.name) + ' 위치" loading="lazy"><i class="rx-area__dot" aria-hidden="true"></i></div>' +
             '<div class="rx-area__txt"><code class="rx-code">' + esc(a.code) + '</code><h4 class="rx-area__name">' + esc(a.name) + '</h4>' +
-            (a.pattern ? '<span class="rx-area__pat">' + esc(a.pattern) + '</span>' : '') + '</div></article>';
+            (tag(a) ? '<span class="rx-area__pat">' + esc(tag(a)) + '</span>' : '') + '</div></article>';
         }).join('') + '</div>' +
         '<p class="cku-rank-legend"><b>U · M · L · B는?</b> 얼굴을 위(U) · 중앙(M) · 아래(L) · 목(B) 구역으로 나눈 케어클 에이징맵 좌표입니다.</p>' +
-        (D.areaText && D.areaText.length ? '<div class="cku-divided">' + paras(D.areaText) + '</div>' : '') +
+        '<div class="cku-divided">' + paras(areaText(k, opts)) + '</div>' +
       '</section>' : '') +
 
       /* 홈케어 루틴 + 추천 성분 + 생활습관 */
@@ -373,7 +396,7 @@
         '<div class="rx-care">' +
           '<figure class="rx-care__img"><img src="' + RIMG + 'common/care.jpg" alt="거울 앞에서 홈케어하는 여성과 TECH FIT 제품 세트" loading="lazy"></figure>' +
           (D.homecare && D.homecare.length ? '<ol class="rx-num">' + D.homecare.map(function (t, i) {
-            return '<li><span class="rx-num__no">' + (i + 1) + '</span><p>' + esc(t) + '</p></li>'; }).join('') + '</ol>' : '') +
+            return '<li><span class="rx-num__no">' + (i + 1) + '</span><p>' + esc(nickText(k, t)) + '</p></li>'; }).join('') + '</ol>' : '') +
         '</div>' +
         '<div class="rx-care__grid">' +
           '<div class="rx-care__box" data-ingredients><p class="rx-care__h"><span>추천 성분</span><small>성분을 누르면 설명이 열려요</small></p><div class="cku-chip-row">' +
@@ -381,21 +404,35 @@
               return INGREDIENT_INFO[n]
                 ? '<button type="button" class="cku-chip cku-chip-btn" data-ing="' + esc(n) + '" aria-expanded="false">' + esc(n) + '<svg class="cku-chip-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
                 : '<span class="cku-chip">' + esc(n) + '</span>';
-            }).join('') + '</div><div class="cku-chip-detail" data-ing-detail hidden></div></div>' +
+            }).join('') + '</div><div class="cku-chip-detail" data-ing-detail hidden></div><p class="rx-tip">' + esc(C.ingr) + '</p></div>' +
           (D.lifestyle && D.lifestyle.length ? '<div class="rx-care__box"><p class="rx-care__h"><span>생활습관 포인트</span></p><ul class="rx-life">' +
-            D.lifestyle.map(function (t) { return '<li><span class="rx-life__ico" aria-hidden="true">' + lifeIcon(t) + '</span>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
+            D.lifestyle.map(function (t) { return '<li><span class="rx-life__ico" aria-hidden="true">' + lifeIcon(t) + '</span><span class="rx-life__tx"><b>' + esc(t) + '</b>' + lifeSub(t) + '</span></li>'; }).join('') + '</ul></div>' : '') +
         '</div>' +
       '</section>' +
 
+      /* 03 AI 맞춤 상담 */
+      '<section class="cku-card cku-card-dark" data-sec="ai">' + title('ai', 'AI 맞춤 상담') +
+        '<div class="rx-ai"><p class="rx-ai__who"><span class="rx-ai__av">AI</span><b>careCL AI 노화 에이전트</b><small>설문 결과를 읽고 고객님께 쓴 상담 글 (예시)</small></p>' +
+        '<div class="cku-ai-answer">' + aiSample(k, D) + '</div></div></section>' +
+
+      /* 04 6가지 유형 안내 → 공유. 설문 결과는 여기까지 */
+      typesCard(k) + share(k) +
+
+      /* 여기부터 기기 이야기 */
+      '<header class="rx-part"><p>careCL TECH FIT</p><h2>테크핏과 함께 알아보는 피부 관리</h2></header>' +
+
       /* 고주파 기술 + 맞춤 사용법 + SHOT 모드 — 기기 움직임 애니메이션 */
       '<section class="cku-card" data-sec="tech">' + title('shot', '케어클 TECH FIT 맞춤 사용법') +
+        paras([nickText(k, k === 'mixed' && opts.mixWith === 'muscle' ? C.techMuscle : C.tech)]) +
+        '<button type="button" class="rx-fold" data-fold aria-expanded="false"><span class="rx-fold__tx"><small>TECH FIT 사용 중이라면</small><b>' + esc(C.nick) + ' 맞춤 사용법 <i data-fold-word>보기</i></b><span>모드별 사용 그림 · 부위별 SHOT 가이드 · 관리 순서</span></span><span class="rx-fold__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>' +
+        '<div class="rx-fold__body" data-fold-body hidden>' +
         (D.rf && D.rf.length ? '<div class="rx-rf"><figure class="rx-rf__img"><img src="' + RIMG + 'common/rf-stamp2.jpg" alt="볼 위 그리드 한 칸에 TECH FIT 헤드를 맞춰 대고 있는 모습" loading="lazy"><figcaption><b>5 sec</b>Stamping Shot</figcaption></figure>' +
-          '<div class="rx-rf__txt"><p class="rx-kicker">고주파(RF) 기술과 케어클</p>' + paras(D.rf) + '</div></div>' : '') +
+          '<div class="rx-rf__txt"><p class="rx-kicker">고주파(RF) 기술과 케어클</p>' + paras(nickAll(k, D.rf)) + '</div></div>' : '') +
         (shots.length ? '<div class="rx-guide" data-guide>' +
           '<figure class="rx-guide__fig"><img data-guide-img src="' + RIMG + 'guide/' + modeKey(shots[0].mode) + '.jpg" alt="' + esc(shots[0].mode) + ' 사용 방법 그림" loading="lazy">' +
             '<figcaption data-guide-cap><i class="rx-led rx-led--' + modeKey(shots[0].mode) + '"></i>' + esc(shots[0].mode) + ' 사용 방법</figcaption></figure>' +
           '<div class="rx-guide__body">' +
-            (D.usage && D.usage.length ? '<div class="rx-demo__usage">' + paras(D.usage) + '</div>' : '') +
+            (D.usage && D.usage.length ? '<div class="rx-demo__usage">' + paras(nickAll(k, D.usage)) + '</div>' : '') +
             '<div><p class="rx-kicker">부위별 SHOT 가이드 <small>누르면 그 모드의 사용 그림으로 바뀌어요</small></p>' +
             '<ol class="rx-shots">' + shots.map(function (s, i) {
               return '<li><button type="button" class="rx-shot' + (i ? '' : ' is-on') + '" data-shot="' + i + '" data-mode="' + esc(modeKey(s.mode)) + '" data-mode-name="' + esc(s.mode) + '">' +
@@ -404,31 +441,22 @@
             }).join('') + '</ol>' +
             (D.shotTotal ? '<p class="rx-total"><b>총 ' + D.shotTotal + '샷</b><span>SHOT 모드는 7분 후 자동 종료돼요. 남은 부위가 있으면 다시 켜서 이어 하세요.</span></p>' : '') +
           '</div></div></div>' : '') +
-        (D.order && D.order.length ? '<p class="rx-kicker">관리 순서</p><ol class="rx-order" style="--n:' + D.order.length + '">' + D.order.map(function (t, i) {
+        (steps.length ? '<p class="rx-kicker">관리 순서</p><ol class="rx-order" style="--n:' + steps.length + '">' + steps.map(function (t, i) {
           return '<li class="has-img"><span class="rx-order__img">' + orderMedia(t) + '</span><span class="rx-order__no">' + (i + 1) + '</span><span class="rx-order__t">' + esc(t) + '</span></li>'; }).join('') + '</ol>' : '') +
         (D.frequency ? '<p class="rx-freq"><b>권장 빈도</b>' + esc(D.frequency) + '</p>' : '') +
-      '</section>' +
-
-      /* SHOT 이후 마무리 단계 */
-      (D.modes && D.modes.length ? '<section class="cku-card">' + title('usage', 'SHOT 이후 마무리 단계') + '<div class="rx-modes">' +
+        /* SHOT 이후 마무리 단계 */
+        (D.modes && D.modes.length ? '<p class="rx-kicker">SHOT 이후 마무리 단계</p><div class="rx-modes">' +
         D.modes.map(function (m) {
           var badge = m.required === true ? '필수' : m.required === false ? '선택' : '';
           var mk = /EMS/.test(m.name) ? 'ems' : 'glow';
           return '<div class="rx-mode"><figure class="rx-mode__img is-ill"><img src="' + RIMG + 'guide/' + (mk === 'ems' ? 'ems-side.png' : 'glow.jpg') + '" alt="" loading="lazy"></figure><div class="rx-mode__txt"><p class="rx-mode__head"><i class="rx-led rx-led--' + mk + '"></i>' + esc(m.name) +
             (badge ? '<span class="rx-badge">' + badge + '</span>' : '') + (m.duration ? '<span class="rx-mode__dur">권장 ' + esc(m.duration) + '</span>' : '') + '</p>' +
-            (m.desc ? '<p class="rx-mode__desc">' + esc(m.desc) + '</p>' : '') + '</div></div>';
-        }).join('') + '</div></section>' : '') +
-
-      /* AI 맞춤 상담 */
-      '<section class="cku-card cku-card-dark">' + title('ai', 'AI 맞춤 상담') +
-        '<div class="rx-ai"><p class="rx-ai__who"><span class="rx-ai__av">AI</span><b>careCL AI 노화 에이전트</b><small>설문 결과를 읽고 고객님께 쓴 상담 글</small></p>' +
-        (k === 'mixed'
-          ? '<div class="cku-ai-answer">' + AI_SAMPLE.map(function (t) { return '<p>' + aiHighlight(esc(t)) + '</p>'; }).join('') + '</div>'
-          : '<div class="cku-ai-answer"><p>결과를 바탕으로 AI가 고객님께 쓴 맞춤 상담 글이 이 자리에 들어갑니다. (답변은 결과마다 한 번 만들어 저장돼요.)</p></div>') +
-      '</div></section>' +
+            (m.desc ? '<p class="rx-mode__desc">' + esc(nickText(k, m.desc)) + '</p>' : '') + '</div></div>';
+        }).join('') + '</div>' : '') +
+        '</div></section>' +
 
       /* 혜택 */
-      '<section class="cku-card">' + title('coupon', 'AI 분석 결과 고객 전용 혜택') + '<div class="rx-coupons">' +
+      '<section class="cku-card is-plain" data-sec="benefit"><p class="rx-oneline">' + esc(C.benefit) + '</p>' + title('coupon', '고객 전용 혜택 안내') + '<div class="rx-coupons">' +
         '<div class="rx-coupon"><figure class="rx-coupon__img"><img src="' + RIMG + 'common/coupon-techfit.jpg" alt="케이스에 담긴 TECH FIT" loading="lazy"></figure><div class="rx-coupon__txt"><p class="rx-coupon__k">아직 케어클이 없으시다면</p><p class="rx-coupon__t">지금 TECH FIT을 시작하기 좋은 때</p>' +
           '<p class="rx-coupon__price"><s>820,000원</s><b>518,000원</b><span>30% 할인 568,000원 + 첫 구매 쿠폰 5만원</span></p>' +
           '<a class="cku-btn cku-btn-primary" href="products.html">쿠폰 받고 TECH FIT 시작하기</a></div></div>' +
@@ -440,7 +468,7 @@
       '<p class="cku-result-note">' + DISCLAIMER + '</p>' +
 
       /* 실제 후기 — TECH FIT 사진과 함께 */
-      '<section class="cku-card">' + title('review', '비슷한 고민을 가진 고객의 실제 후기') + '<div class="cku-reviews">' +
+      '<section class="cku-card is-plain">' + title('review', '비슷한 고민을 가진 고객의 실제 후기') + '<div class="cku-reviews">' +
         '<p class="cku-reviews-lead">케어클을 쓰신 분들이 남긴 실제 구매 후기 중에서, 고객님 결과와 맞닿은 이야기를 담은 글을 골랐습니다.</p><ul class="rx-reviews">' +
         REVIEWS.map(function (r, i) {
           return '<li class="cku-review rx-review"><div class="rx-review__img rx-ph" aria-hidden="true"><span>후기 이미지 자리</span></div><div class="rx-review__txt"><div class="rx-rate" role="img" aria-label="평점 5점 만점에 ' + r.rating + '점"><span class="rx-stars" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function (n) { return '<svg viewBox="0 0 24 24" class="' + (n <= r.rating ? 'is-on' : '') + '"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.87l-5.5 2.88 1.05-6.12L3.1 9.3l6.15-.9z"/></svg>'; }).join('') + '</span><b class="rx-rate__num">' + r.rating.toFixed(1) + '</b><span class="rx-rate__tag">실구매 후기</span></div>' +
@@ -450,26 +478,26 @@
         }).join('') +
         '</ul><p class="cku-reviews-note">쇼핑몰에 등록된 구매 후기를 그대로 옮긴 것이며, 내용을 고치지 않았습니다. 후기는 개인의 사용 경험으로 효과를 보장하지 않습니다.</p></div></section>' +
 
-      share() + actions(opts)
+      actions(opts)
     );
     if (!opts.locked) return wrap(inner);
 
     /* 로그인 전 — 유형 소개까지 보여주고, 그 아래 상세 카드(집중 부위·홈케어)는 흐리게 깔고 잠금 상자를 띄운다 */
     var from = inner.indexOf('<section class="cku-card" data-sec="area">');
-    var to = inner.indexOf('<section class="cku-card" data-sec="tech">');
+    var to = inner.indexOf('<section class="cku-card cku-card-dark" data-sec="ai">');
     var preview = from > -1 && to > from ? inner.slice(from, to) : '';
-    return wrap(typesStrip(k) + cover(R) + intro(R) +
+    return wrap(cover(k) + intro(k) +
       '<div class="cku-lock">' +
         '<div class="cku-lock-preview" aria-hidden="true" inert>' + preview + '</div>' +
         '<div class="cku-lock-box" role="region" aria-label="로그인 안내">' +
           '<span class="cku-lock-ico">' + icon('lock') + '</span>' +
           '<p class="cku-lock-title">로그인하면 더 자세한<br>AI 노화 진단을 받을 수 있어요</p>' +
-          '<p class="cku-lock-desc">고객님만을 위한 집중 케어 부위, 맞춤 홈케어 루틴, <br>TECH FIT 사용법과 AI 맞춤 상담을 확인해보세요.</p>' +
-          '<ul class="cku-lock-list"><li>집중 케어 부위</li><li>홈케어 루틴 · 성분</li><li>TECH FIT 맞춤 사용법</li><li>AI 맞춤 상담</li><li>전용 혜택</li></ul>' +
+          '<p class="cku-lock-desc">고객님만을 위한 집중 케어 부위, 맞춤 홈케어 루틴, <br>AI 맞춤 상담과 TECH FIT 사용법을 확인해보세요.</p>' +
+          '<ul class="cku-lock-list"><li>집중 케어 부위</li><li>홈케어 루틴 · 성분</li><li>AI 맞춤 상담</li><li>TECH FIT 맞춤 사용법</li><li>전용 혜택</li></ul>' +
           '<a class="cku-btn cku-btn-primary cku-lock-btn" href="' + esc(opts.loginHref || '#') + '">로그인하고 전체 결과 보기</a>' +
         '</div>' +
       '</div>' +
-      share() + actions(opts));
+      typesCard(k, true) + share(k) + actions(opts));
   }
 
   /* 그린 다음: 막대 채우기, 긴 후기에만 '더보기' */
@@ -509,6 +537,22 @@
       Array.prototype.forEach.call(g.querySelectorAll('[data-shot]'), function (x) { x.classList.toggle('is-on', x === gs); });
       var img = g.querySelector('[data-guide-img]'); img.src = RIMG + 'guide/' + mk + '.jpg'; img.alt = nm + ' 사용 방법 그림';
       g.querySelector('[data-guide-cap]').innerHTML = '<i class="rx-led rx-led--' + mk + '"></i>' + esc(nm) + ' 사용 방법';
+      return;
+    }
+    var ty = e.target.closest('[data-type]');
+    if (ty) {
+      var tc = ty.closest('[data-sec]'), tp = tc.querySelector('[data-type-panel]'), tk = ty.dataset.type;
+      var show = ty.getAttribute('aria-expanded') !== 'true';
+      Array.prototype.forEach.call(tc.querySelectorAll('[data-type]'), function (x) { x.setAttribute('aria-expanded', x === ty && show ? 'true' : 'false'); });
+      if (show) tp.innerHTML = ill(tk, 'rx-type__pill') + '<div><p class="rx-type__pname">' + esc(COPY[tk].nick) + '<small>' + esc(COPY[tk].cls) + '</small></p><p>' + esc(COPY[tk].intro) + '</p><a href="aging-types.html" target="_blank" rel="noopener">6가지 타입 자세히 보기 →</a></div>';
+      tp.hidden = !show;
+      return;
+    }
+    var fold = e.target.closest('[data-fold]');
+    if (fold) {
+      var fb = fold.nextElementSibling, op = fold.getAttribute('aria-expanded') !== 'true';
+      fold.setAttribute('aria-expanded', op ? 'true' : 'false'); fb.hidden = !op;
+      fold.querySelector('[data-fold-word]').textContent = op ? '접기' : '보기';
       return;
     }
     var more = e.target.closest('.cku-review-more');

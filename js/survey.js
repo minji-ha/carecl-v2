@@ -246,6 +246,7 @@
       roles: roles,
       mixWith: mixWith,
       parts: (answers[14] || []).join(' · '),
+      first: answers[15] || decodeURIComponent((location.search.match(/[?&]first=([^&]+)/) || [])[1] || ''),   // Q16 가장 먼저 관리하고 싶은 곳 (아이스크림형 문구)
       restart: true,
       locked: locked,
       male: male,
