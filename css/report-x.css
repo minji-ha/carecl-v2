@@ -358,3 +358,6 @@
 @media (min-width:641px){.sv--chat .svc-paper .rx-cover .cku-result-title{font-size:clamp(40px,4.7vw,66px)}}
 .sv--chat .svc-paper .rx-cover .cku-cover-radar .rd-role{transform:translateY(5px)}
 .sv--chat .checkup .rx-cover__tagline,.checkup .rx-cover .cku-result-tagline{text-wrap:balance}
+/* 1216: 3D 유형 그림 */
+.checkup .rx-cover__ill{max-width:320px}
+@media (max-width:640px){.checkup .rx-cover__ill{max-width:230px}}

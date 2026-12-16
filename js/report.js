@@ -140,7 +140,7 @@
   /* 개발 원고(report-data.js) 속 '초기노화형은 …' 같은 분류 이름을 별명으로 바꾼다 */
   function nickText(k, t) { var c = COPY[k]; return c ? String(t).split(c.cls).join(c.nick) : t; }
   function nickAll(k, arr) { return (arr || []).map(function (t) { return nickText(k, t); }); }
-  function ill(k, cls) { return '<img class="' + cls + '" src="' + RIMG + 'types/c-' + k + '.svg" alt="" width="120" height="120">'; }
+  function ill(k, cls) { return '<img class="' + cls + '" src="' + RIMG + 'types/t3d-' + k + '.webp" alt="" width="120" height="120">'; }
   function batchim(w) { w = String(w || ''); return (w.charCodeAt(w.length - 1) - 0xAC00) % 28 > 0; }
 
   function cover(k, stats) {
