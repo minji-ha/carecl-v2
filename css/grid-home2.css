@@ -712,3 +712,7 @@ html[lang="en"] .v2type__name{font-size:clamp(15px,1.15vw,19px);letter-spacing:-
 /* 1215: 진단 배너 궤도 그림도 새 유형 그림으로 */
 .v2cta .v2cta__ic{padding:0;overflow:hidden}
 .v2cta .v2cta__ic img{width:100%!important;height:100%!important;max-width:none}
+/* 1216: 그림은 조금 작게, 얼굴은 조금 크게 */
+.v2type__ill{width:min(100%,clamp(88px,7.7vw,134px))}
+.v2type__face{width:clamp(84px,7.3vw,126px)}
+@media (max-width:767px){.v2type__ill{width:94px}.v2type__face{width:86px}}
