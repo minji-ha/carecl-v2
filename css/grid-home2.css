@@ -472,7 +472,7 @@
 /* 리포트 예시 — 대표 유형 = 별명형 + 작은 유형명, 영문 페이지엔 준비중 스티커 */
 .rd__en--kr{font-family:var(--f-kr);font-size:14px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--ink-2)}
 .rdclip__soon{display:none}
-html[lang="en"] .rdclip__soon{display:block;position:absolute;z-index:3;top:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,28px);margin:0;padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.02em;transform:rotate(-3deg);box-shadow:0 10px 24px -10px rgba(224,102,43,.7)}
+html[lang="en"] .rdclip__soon{display:block;position:absolute;z-index:3;top:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,28px);margin:0;padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.02em;box-shadow:0 10px 24px -10px rgba(224,102,43,.7)}
 
 /* Aging Map 22 — 머리 문구 · 스크롤 따라 구역 자동 변경 */
 .v2map__eyebrow{margin:0;font-size:clamp(15px,1.2vw,19px);font-weight:600;color:var(--accent);letter-spacing:-.01em}
