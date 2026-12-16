@@ -109,41 +109,49 @@ CSS · JS 주소 뒤의 `?v=`는 캐시 갱신용 번호입니다. 일부 폰트
 
 ## 자료 대기
 
-CB 인증서, 화장품 인증서, Technology 유튜브 영상, 보도자료 기사
+CB 인증서, 화장품 인증서, 보도자료 기사
 
-## 수정 내역
+## 수정 내역 (2026-12-01 ~ 12-16)
 
-`(영문)` 표시가 있으면 `-en.html`에도 같이 적용된 항목입니다. 파일별 차이: [12-15 이전본과 비교](https://github.com/minji-ha/carecl-v2/compare/46959e1...main)
+화면별 최종 상태입니다. 같은 이름의 `-en.html`에도 적용했고, 설문 · 결과 화면은 국문만 있습니다. 파일별 차이: [11-30 전달본과 비교](https://github.com/minji-ha/carecl-v2/compare/10c74c1...main)
 
-### 2026-12-16
+### 새로 추가한 화면
+
+| 화면 | 파일 |
+|---|---|
+| Newsroom 공지사항 · 갤러리 · 영상 (목록 · 상세) | `notice*.html`, `gallery*.html`, `video*.html`, `css/grid-board.css`, `js/board.js` |
+| 보도자료 | `media.html` |
+| AI 맞춤 상담 로그인 전 · 후 | `consult.html`, `consult-chat.html`, `css/grid-consult.css`, `js/consult.js` |
+
+### 전체 공통
+
+- 헤더 · 모바일 메뉴 · 푸터: Newsroom 메뉴(공지사항 · 갤러리 · 영상)와 Company의 보도자료 추가, "R&D / Patent"를 "Patent / R&D"로 변경
+- "AI 피부 진단"을 "AI 노화 진단"으로 변경
+
+### 화면별
 
 | 화면 | 수정 내용 | 파일 |
 |---|---|---|
-| 메인 (영문) | 첫 영상 왼쪽 아래에 careCL 로고와 이름 추가 | `index.html`, `css/grid-home2.css` |
-| 메인 (영문) | 6 Aging Types 카드: 이름 · 3D 그림 · 얼굴 사진 교체, 고민 부위 표시(SVG) 추가 | `index.html`, `css/grid.css`, `css/grid-home2.css`, `assets/img/type-mark-*.jpg` |
-| 메인 | 예시 리포트: 유형 이름 확대, 그림 추가, 모바일 높이 축소 | `index.html`, `css/grid-home2.css` |
-| 메인 (영문) | AI 타입 진단 배너 그림 교체 | `index.html`, `css/grid-home2.css` |
-| 영문 메인 | 설문 준비 중 안내의 기울기 제거 | `css/grid-home2.css` |
-| 6 Aging Types (영문) | 이름 · 그림 · 얼굴 사진을 메인과 통일 | `aging-types.html`, `css/grid-sub.css`, `css/grid.css` |
+| 메인 | 첫 영상에 브랜드 소개 문구와 왼쪽 아래 careCL 로고 추가 | `index.html`, `css/grid-home2.css` |
+| 메인 | "5 STEPS"를 "6 Aging Types"로 교체. 스크롤하면 카드가 차례로 내려옴. 3D 그림, 얼굴 사진, 고민 부위 표시(SVG) | `index.html`, `js/grid-home2.js`, `css/grid.css`, `assets/img/type-mark-*.jpg` |
+| 메인 | 예시 리포트를 6 Aging Types 아래로 이동, 새 유형 이름과 그림 적용, 모바일 높이 축소. 영문은 설문 준비 중 안내 표시 | `index.html`, `css/grid-home2.css` |
+| 메인 | Aging Map 22: 스크롤하면 Upper · Mid · Lower 자동 전환 | `index.html`, `js/grid-home2.js`, `css/grid-home2.css` |
+| 메인 | 5초 스탬핑: 문구 변경, 사용 전 · 후 사진과 개선율 그래프 추가 | `index.html`, `assets/img/v2-clinic-*.jpg` |
+| 메인 | AI 타입 진단 배너, 기사 영역 추가(기사는 예시) | `index.html`, `css/grid-home2.css` |
+| 메인 | 수출 지도에 인도 추가. "글로벌 수출 계약 13개국"을 "글로벌 진출 국가 14개국"으로 변경 | `index.html`, `assets/img/flags/in.svg` |
+| 회사 소개 · 브랜드 스토리 | 창업진 경력 문구 변경, "care Clinical Level"을 careCL로 변경 | `about.html`, `greeting.html` |
+| 특허 · 연구개발 | 지식재산권 12건으로 확대(디자인 · 상표 · 중국 등록증 이미지), 연구개발 영역 추가, 벤처 확인서 연결 | `rnd.html`, `css/grid-sub.css`, `assets/img/doc/` |
+| 수상 · 인증 | KC · RoHS 이미지 추가, ISO 2건 국문 인증서 삭제, 화장품 인증 이름에 국가 표기 | `certification.html`, `assets/img/doc/` |
+| 문의 | 보도자료를 첫 번째로 이동하고 `media.html`로 연결, 미디어 문의 삭제 | `contact.html` |
+| 6 Aging Types | 이름 · 그림 · 얼굴 사진을 메인과 통일 | `aging-types.html`, `css/grid-sub.css`, `css/grid.css` |
+| Aging Map 22 | 구역별 탭(상안부 · 중안부 · 하안부 · 목/바디) 추가 | `aging-map.html`, `css/grid-sub.css` |
+| TECH FIT 기술 | 유튜브 영상 2개 적용(1개 신규, 1개 교체) | `technology.html` |
+| 설문 | 상단에 6가지 타입 안내 문구 추가 | `survey.html`, `css/survey-chat.css` |
 | 설문 | EN을 누르면 "The English survey is coming soon." 안내 표시 | `js/survey-chat.js`, `css/survey-chat.css` |
-| 설문 | 오른쪽 위 6유형 그림 삭제 | `survey.html`, `css/survey-chat.css` |
 | 설문 | Q15: 얼굴 사진에서 부위 선택(최대 3곳). 아래 버튼과 같은 답을 공유하며 저장 형식은 그대로 | `js/survey-chat.js`, `css/survey-chat.css`, `assets/img/face-pick.jpg` |
 | 결과 | 화면 순서 재배치, TECH FIT 사용법 접기 · 펼치기 | `js/report.js`, `css/report-x.css` |
 | 결과 | 유형별 문구를 새 원고로 교체. **새 파일 `js/report-copy.js`를 `report.js`보다 먼저 불러와야 함** | `js/report-copy.js`, `survey.html`, `survey-result.html` |
 | 결과 | 유형 그림을 3D 이미지로 교체 | `js/report.js`, `assets/img/report/types/t3d-*.webp` |
-
-삭제한 파일: `assets/img/a-pf1-cut.png` ~ `a-pf6-cut.png`
+| 결과 | Q18에서 남성을 고르면 부위 사진을 남성으로 표시 | `js/survey.js`, `js/report.js`, `assets/img/report/area/*-m.jpg` |
 
 유형 이름: 초기노화형 → 먹구름형, 피로형 → 너구리형, 잔주름형 → 말린 사과형, 변형·처짐형 → 아이스크림형, 근육형 → 골짜기형, 혼합형 → 설상가상형. 코드의 키(`early` 등)는 그대로입니다.
-
-### 2026-12-15
-
-| 화면 | 수정 내용 | 파일 |
-|---|---|---|
-| 수상 · 인증, 연구개발 · 특허 (영문) | KC · RoHS · 벤처 · 디자인 · 상표 · 중국 등록증 이미지 추가 | `certification.html`, `rnd.html`, `css/grid-sub.css`, `assets/img/doc/` |
-
-### 2026-12-14
-
-| 화면 | 수정 내용 | 파일 |
-|---|---|---|
-| AI 맞춤 상담 (영문) | 로그인 전 · 로그인 후 화면 새로 추가 | `consult.html`, `consult-chat.html`, `css/grid-consult.css`, `js/consult.js` |
