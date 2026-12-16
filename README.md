@@ -1,8 +1,29 @@
 # careCL 홈페이지 v2 — 퍼블리싱본
 
+정적 HTML · CSS · JS입니다. 빌드 과정이 없고, 받은 파일을 그대로 쓰면 됩니다.
+
 - 사이트: https://minji-ha.github.io/carecl-v2/
-- 전달 목록(페이지 · 진단 흐름 · SEO 정리): https://minji-ha.github.io/carecl-v2/project.html
-- 기준일: 2026-11-30 · 최종본만 포함
+- 화면별 링크와 상세 안내: https://minji-ha.github.io/carecl-v2/project.html
+- 기준일: 2026-12-16
+
+## 시작하기
+
+```bash
+git clone -b develop https://github.com/minji-ha/carecl-v2.git
+cd carecl-v2
+python -m http.server 8000
+```
+
+http://localhost:8000 에서 확인합니다. 3D 모듈과 설문 안의 iframe 때문에 파일을 더블클릭하지 말고 로컬 서버로 열어 주세요.
+
+## 브랜치
+
+| 브랜치 | 용도 |
+|---|---|
+| `main` | 디자인 · 퍼블리싱 최신본. 올리면 위 사이트에 자동 반영 |
+| `develop` | 개발 작업용. 여기서 작업해 주세요 |
+
+`main`은 디자인 원본에서 파일 전체를 다시 만들어 올립니다. `main`에 직접 고친 내용은 다음 디자인 배포 때 사라집니다. 디자인이 바뀌면 `develop`에서 `git merge origin/main`으로 받아 주세요.
 
 ## 페이지
 
@@ -14,33 +35,79 @@
 | 수상 · 인증 | `certification.html` | `certification-en.html` |
 | 연구개발 · 특허 | `rnd.html` | `rnd-en.html` |
 | 문의 | `contact.html` | `contact-en.html` |
-| 6가지 노화 타입 | `aging-types.html` | `aging-types-en.html` |
-| 22개 관리 부위 | `aging-map.html` | `aging-map-en.html` |
+| 보도자료 | `media.html` | `media-en.html` |
+| 6 Aging Types | `aging-types.html` | `aging-types-en.html` |
+| Aging Map 22 | `aging-map.html` | `aging-map-en.html` |
 | TECH FIT 기술 | `technology.html` | `technology-en.html` |
 | 디바이스 · 코스메틱 | `products.html` | `products-en.html` |
-| AI 피부 진단 (한글 전용) | `survey.html` → `survey-result.html` | — |
+| 공지사항 목록 · 상세 | `notice.html` · `notice-view.html` | `notice-en.html` · `notice-view-en.html` |
+| 갤러리 목록 · 상세 | `gallery.html` · `gallery-view.html` | `gallery-en.html` · `gallery-view-en.html` |
+| 영상 목록 · 상세 | `video.html` · `video-view.html` | `video-en.html` · `video-view-en.html` |
+| AI 맞춤 상담 로그인 전 · 후 | `consult.html` · `consult-chat.html` | `consult-en.html` · `consult-chat-en.html` |
+| AI 노화 진단 설문 · 결과 | `survey.html` · `survey-result.html` | 없음 (준비 중 안내) |
 
-- 언어 전환: 헤더 KR / EN 버튼, `page.html` ↔ `page-en.html`
-- 진단: 설문 답변은 `sessionStorage`의 `ckuAnswers`로 리포트에 전달. 리포트 미리보기 `survey-result.html?view=member|guest&type=early|tired|fine|sag|muscle|mixed`
+## 개발에서 연결할 것
+
+| 항목 | 위치 | 지금 상태 |
+|---|---|---|
+| 로그인 | 모든 페이지 헤더 · 모바일 메뉴의 `Login` | `href="#"` |
+| 결과 화면 잠금 해제 | `js/survey.js` `renderDone()`의 `locked`, `loginHref` | `?view=guest`일 때만 잠김. 설문을 마치면 로그인 확인 없이 전체 결과가 보임 |
+| 설문 답변 저장 | `js/survey-chat.js` `finish()` | `sessionStorage`의 `ckuAnswers`에만 저장 |
+| AI 맞춤 상담 글 (결과 화면) | `js/report.js` `aiSample()` | 예시 글. 실제 AI 응답으로 교체 |
+| AI 상담 채팅 | `consult-chat.html`, `js/consult.js` | 화면 확인용 동작. 개발 로직으로 교체 |
+| 결과 공유 | `js/report.js` `[data-share]` 클릭 처리 | 카카오톡 등 채널 공유 동작 없음. 링크 복사만 동작 |
+| 쿠폰 · 가격 | `js/report.js` '고객 전용 혜택 안내' | 금액은 예시. 버튼은 제품 페이지로 이동 |
+| 후기 사진 | `js/report.js` `REVIEWS` | 사진 자리만 있음 |
+| 게시판 3종 | `notice` · `gallery` · `video` | 예시 글. `<!-- loop -->` ~ `<!-- /loop -->` 사이가 게시물 하나 |
+| 푸터 SNS 4개 | 모든 페이지 푸터 | `href="#"`, 주소 미정 |
+
+AI 상담과 게시판의 클래스 · 상태별 마크업은 [project.html](https://minji-ha.github.io/carecl-v2/project.html)에 적어 두었습니다.
+
+## 설문 데이터
+
+`ckuAnswers`는 문항 번호에서 1을 뺀 값을 키로 씁니다. 값은 화면에 보이는 보기 문구입니다.
+
+| 키 | 문항 | 값 |
+|---|---|---|
+| `0` ~ `13` | Q1 ~ Q14 | 문자열. 유형 판정에 사용 |
+| `14` | Q15 관리 부위 | 배열, 최대 3개 |
+| `15` | Q16 먼저 관리할 부위 | 문자열 |
+| `16` | Q17 연령대 | 문자열 |
+| `17` | Q18 성별 | 문자열. `남성`이면 부위 사진이 남성으로 바뀜 |
+
+- 문항과 보기: `js/survey.js`의 `QUESTIONS`
+- 유형 판정: `tally()`로 유형별 개수를 세고 가장 많은 유형으로 정합니다. 1위가 동점이면 혼합형입니다.
+- 결과 문구: `js/report-copy.js`(유형별 원고), `js/report-data.js`(샷 수 · 관리 순서)
+
+| 키 | 화면 이름 | 피부과학 분류 |
+|---|---|---|
+| `early` | 먹구름형 | 초기노화형 |
+| `tired` | 너구리형 | 피로형 |
+| `fine` | 말린 사과형 | 잔주름형 |
+| `sag` | 아이스크림형 | 변형·처짐형 |
+| `muscle` | 골짜기형 | 근육형 |
+| `mixed` | 설상가상형 | 혼합형 |
+
+설문 없이 결과 보기: `survey-result.html?view=member|guest&type=early|tired|fine|sag|muscle|mixed`
 
 ## 폴더
 
 | 경로 | 내용 |
 |---|---|
-| `css/` | 스타일 (공통 stem · grid, 페이지별 detail · grid-sub · grid-home2, 리포트 report-x) |
-| `js/` | 스크립트 (survey-chat.js 설문, report.js 리포트, grid-header.js 헤더) |
-| `libs/` · `fonts/` | 라이브러리(gsap · lenis · three) · 웹폰트 |
+| `css/` | 공통 `stem` · `grid`, 메인 `grid-home2`, 서브 `grid-sub` · `detail`, 게시판 `grid-board`, 상담 `grid-consult`, 설문 `survey-chat`, 결과 `report-x` |
+| `js/` | 헤더 `grid-header`, 메인 `grid-home2`, 설문 `survey` · `survey-chat`, 결과 `report` · `report-copy` · `report-data`, 게시판 `board`, 상담 `consult` |
+| `libs/` · `fonts/` | 라이브러리(gsap · lenis · three), 웹폰트 |
 | `assets/` | 이미지 · 영상 · 3D 모델 |
-| `sitemap.xml` · `robots.txt` | SEO |
+| `lab/` | 설문 화면의 얼굴 애니메이션(iframe) |
 
-## SEO
+CSS · JS 주소 뒤의 `?v=`는 캐시 갱신용 번호입니다. 일부 폰트와 스크립트는 jsdelivr · cdnjs에서 불러옵니다.
 
-- 모든 페이지: 고유 title · description · canonical · Open Graph · Twitter 카드 · `html lang`
-- 국문 · 영문 짝마다 hreflang (ko / en / x-default), 메인에 JSON-LD Organization · WebSite
-- noindex: `survey-result.html`(개인 결과), `project.html`(전달 목록)
-- **도메인 이전 시**: `https://minji-ha.github.io/carecl-v2/`를 실제 도메인으로 일괄 치환. robots.txt는 도메인 최상위에 둘 것.
+## SEO와 도메인 이전
 
-## 남은 것
+- title · description · canonical · Open Graph · hreflang · sitemap이 적용되어 있습니다.
+- `noindex`: 결과 화면, AI 상담, `project.html`
+- 실제 도메인으로 옮길 때 `https://minji-ha.github.io/carecl-v2/`를 일괄 치환해 주세요. `robots.txt`는 도메인 최상위에 두어야 합니다.
 
-- 연결 대기: Login, 푸터 SNS 4개
-- 자료 대기: KC · RoHS · CB 인증서, 화장품 인증서, Technology 유튜브 영상
+## 자료 대기
+
+KC · RoHS · CB 인증서, 화장품 인증서, Technology 유튜브 영상, 보도자료 기사
