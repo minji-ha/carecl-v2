@@ -109,4 +109,41 @@ CSS · JS 주소 뒤의 `?v=`는 캐시 갱신용 번호입니다. 일부 폰트
 
 ## 자료 대기
 
-KC · RoHS · CB 인증서, 화장품 인증서, Technology 유튜브 영상, 보도자료 기사
+CB 인증서, 화장품 인증서, Technology 유튜브 영상, 보도자료 기사
+
+## 수정 내역
+
+`(영문)` 표시가 있으면 `-en.html`에도 같이 적용된 항목입니다. 파일별 차이: [12-15 이전본과 비교](https://github.com/minji-ha/carecl-v2/compare/46959e1...main)
+
+### 2026-12-16
+
+| 화면 | 수정 내용 | 파일 |
+|---|---|---|
+| 메인 (영문) | 첫 영상 왼쪽 아래에 careCL 로고와 이름 추가 | `index.html`, `css/grid-home2.css` |
+| 메인 (영문) | 6 Aging Types 카드: 이름 · 3D 그림 · 얼굴 사진 교체, 고민 부위 표시(SVG) 추가 | `index.html`, `css/grid.css`, `css/grid-home2.css`, `assets/img/type-mark-*.jpg` |
+| 메인 | 예시 리포트: 유형 이름 확대, 그림 추가, 모바일 높이 축소 | `index.html`, `css/grid-home2.css` |
+| 메인 (영문) | AI 타입 진단 배너 그림 교체 | `index.html`, `css/grid-home2.css` |
+| 영문 메인 | 설문 준비 중 안내의 기울기 제거 | `css/grid-home2.css` |
+| 6 Aging Types (영문) | 이름 · 그림 · 얼굴 사진을 메인과 통일 | `aging-types.html`, `css/grid-sub.css`, `css/grid.css` |
+| 설문 | EN을 누르면 "The English survey is coming soon." 안내 표시 | `js/survey-chat.js`, `css/survey-chat.css` |
+| 설문 | 오른쪽 위 6유형 그림 삭제 | `survey.html`, `css/survey-chat.css` |
+| 설문 | Q15: 얼굴 사진에서 부위 선택(최대 3곳). 아래 버튼과 같은 답을 공유하며 저장 형식은 그대로 | `js/survey-chat.js`, `css/survey-chat.css`, `assets/img/face-pick.jpg` |
+| 결과 | 화면 순서 재배치, TECH FIT 사용법 접기 · 펼치기 | `js/report.js`, `css/report-x.css` |
+| 결과 | 유형별 문구를 새 원고로 교체. **새 파일 `js/report-copy.js`를 `report.js`보다 먼저 불러와야 함** | `js/report-copy.js`, `survey.html`, `survey-result.html` |
+| 결과 | 유형 그림을 3D 이미지로 교체 | `js/report.js`, `assets/img/report/types/t3d-*.webp` |
+
+삭제한 파일: `assets/img/a-pf1-cut.png` ~ `a-pf6-cut.png`
+
+유형 이름: 초기노화형 → 먹구름형, 피로형 → 너구리형, 잔주름형 → 말린 사과형, 변형·처짐형 → 아이스크림형, 근육형 → 골짜기형, 혼합형 → 설상가상형. 코드의 키(`early` 등)는 그대로입니다.
+
+### 2026-12-15
+
+| 화면 | 수정 내용 | 파일 |
+|---|---|---|
+| 수상 · 인증, 연구개발 · 특허 (영문) | KC · RoHS · 벤처 · 디자인 · 상표 · 중국 등록증 이미지 추가 | `certification.html`, `rnd.html`, `css/grid-sub.css`, `assets/img/doc/` |
+
+### 2026-12-14
+
+| 화면 | 수정 내용 | 파일 |
+|---|---|---|
+| AI 맞춤 상담 (영문) | 로그인 전 · 로그인 후 화면 새로 추가 | `consult.html`, `consult-chat.html`, `css/grid-consult.css`, `js/consult.js` |
