@@ -6,24 +6,23 @@
 - 화면별 링크와 상세 안내: https://minji-ha.github.io/carecl-v2/project.html
 - 기준일: 2026-12-16
 
-## 시작하기
+## 가져가기
 
-```bash
-git clone -b develop https://github.com/minji-ha/carecl-v2.git
-cd carecl-v2
-python -m http.server 8000
-```
+- ZIP: https://github.com/minji-ha/carecl-v2/archive/refs/heads/main.zip
+- Git: `git clone https://github.com/minji-ha/carecl-v2.git`
 
-http://localhost:8000 에서 확인합니다. 3D 모듈과 설문 안의 iframe 때문에 파일을 더블클릭하지 말고 로컬 서버로 열어 주세요.
+로컬에서 볼 때는 폴더에서 `python -m http.server 8000`을 실행하고 http://localhost:8000 을 엽니다. 3D 모듈과 설문 안의 iframe 때문에 파일을 더블클릭하면 일부가 보이지 않습니다.
 
-## 브랜치
+## 운영에 적용할 때
 
-| 브랜치 | 용도 |
-|---|---|
-| `main` | 디자인 · 퍼블리싱 최신본. 올리면 위 사이트에 자동 반영 |
-| `develop` | 개발 작업용. 여기서 작업해 주세요 |
+1. 아래 '개발에서 연결할 것'을 운영 기능에 연결합니다.
+2. `https://minji-ha.github.io/carecl-v2/`를 실제 도메인으로 일괄 치환합니다. canonical · Open Graph · hreflang · sitemap · robots에 들어 있습니다.
+3. `project.html`과 `README.md`는 안내용이므로 운영에 올리지 않습니다.
+4. `consult-chat.html` · `consult-chat-en.html` 하단의 "디자인 확인용" 줄과 `template`, `js/consult.js`는 시안 확인용이므로 뺍니다.
 
-`main`은 디자인 원본에서 파일 전체를 다시 만들어 올립니다. `main`에 직접 고친 내용은 다음 디자인 배포 때 사라집니다. 디자인이 바뀌면 `develop`에서 `git merge origin/main`으로 받아 주세요.
+## 디자인이 수정되면
+
+이 저장소의 `main`이 항상 최신본입니다. 바뀐 파일은 [커밋 목록](https://github.com/minji-ha/carecl-v2/commits/main)에서 볼 수 있습니다. 배포할 때마다 모든 HTML의 `?v=` 번호가 함께 바뀌므로, 번호만 다른 파일은 무시해도 됩니다.
 
 ## 페이지
 
@@ -102,11 +101,11 @@ AI 상담과 게시판의 클래스 · 상태별 마크업은 [project.html](htt
 
 CSS · JS 주소 뒤의 `?v=`는 캐시 갱신용 번호입니다. 일부 폰트와 스크립트는 jsdelivr · cdnjs에서 불러옵니다.
 
-## SEO와 도메인 이전
+## SEO
 
 - title · description · canonical · Open Graph · hreflang · sitemap이 적용되어 있습니다.
 - `noindex`: 결과 화면, AI 상담, `project.html`
-- 실제 도메인으로 옮길 때 `https://minji-ha.github.io/carecl-v2/`를 일괄 치환해 주세요. `robots.txt`는 도메인 최상위에 두어야 합니다.
+- `robots.txt`는 도메인 최상위에 두어야 합니다.
 
 ## 자료 대기
 
