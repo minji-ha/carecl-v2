@@ -111,7 +111,7 @@ CSS · JS 주소 뒤의 `?v=`는 캐시 갱신용 번호입니다. 일부 폰트
 
 CB 인증서, 화장품 인증서, 보도자료 기사
 
-## 수정 내역 (2026-12-01 ~ 12-16)
+## 수정 내역 (2026-12-01 ~ 12-18)
 
 화면별 최종 상태입니다. 같은 이름의 `-en.html`에도 적용했고, 설문 · 결과 화면은 국문만 있습니다. 파일별 차이: [11-30 전달본과 비교](https://github.com/minji-ha/carecl-v2/compare/10c74c1...main)
 
@@ -152,6 +152,6 @@ CB 인증서, 화장품 인증서, 보도자료 기사
 | 결과 | 화면 순서 재배치, TECH FIT 사용법 접기 · 펼치기 | `js/report.js`, `css/report-x.css` |
 | 결과 | 유형별 문구를 새 원고로 교체. **새 파일 `js/report-copy.js`를 `report.js`보다 먼저 불러와야 함** | `js/report-copy.js`, `survey.html`, `survey-result.html` |
 | 결과 | 유형 그림을 3D 이미지로 교체 | `js/report.js`, `assets/img/report/types/t3d-*.webp` |
-| 결과 | Q18에서 남성을 고르면 부위 사진을 남성으로 표시 | `js/survey.js`, `js/report.js`, `assets/img/report/area/*-m.jpg` |
+| 결과 | Q18에서 남성을 고르면 부위 사진을 남성으로 표시. Q15의 12개 부위 모두 준비(12-18에 `L2-m.jpg` 마리오네트, `L6-m.jpg` 이중턱 추가) | `js/survey.js`, `js/report.js`, `assets/img/report/area/*-m.jpg` |
 
 유형 이름: 초기노화형 → 먹구름형, 피로형 → 너구리형, 잔주름형 → 말린 사과형, 변형·처짐형 → 아이스크림형, 근육형 → 골짜기형, 혼합형 → 설상가상형. 코드의 키(`early` 등)는 그대로입니다.
