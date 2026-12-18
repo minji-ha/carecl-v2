@@ -14,7 +14,6 @@ body:has(.mp) .foot{margin-top:0}
 .mp p,.mp h1,.mp h2{margin:0}
 .mp :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .mp [hidden]{display:none!important}
-.mp .dp__in{max-width:1200px;margin-inline:auto;padding-inline:var(--sgut, var(--gut, 24px));box-sizing:content-box}
 
 /* ── 머리 ── */
 .mp .mp-head{margin:0 0 clamp(24px, 3vw, 40px)}
@@ -71,6 +70,7 @@ body:has(.mp) .foot{margin-top:0}
 .mp .mp-rows .mp-row:first-child:has(.mp-tag):hover .mp-row__go{background:var(--accent);color:#fff}
 .mp .mp-rows .mp-row:first-child:has(.mp-tag):hover .mp-row__type{color:var(--ink)}
 .mp .mp-rows .mp-row:first-child:has(.mp-tag) + .mp-row{border-top:0}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag):not(:has(.mp-row__ill)){grid-template-columns:minmax(0, 1fr);grid-template-areas:"date" "main" "go"}
 
 .mp .mp-note{position:relative;margin:14px 0 0;padding:14px 16px 14px 34px;border-radius:14px;background:var(--mp-bg);font-size:14px;color:var(--mp-mute)}
 .mp .mp-note::before{content:"";position:absolute;left:16px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--accent)}
