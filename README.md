@@ -19,6 +19,7 @@
 2. `https://minji-ha.github.io/carecl-v2/`를 실제 도메인으로 일괄 치환합니다. canonical · Open Graph · hreflang · sitemap · robots에 들어 있습니다.
 3. `project.html`과 `README.md`는 안내용이므로 운영에 올리지 않습니다.
 4. `consult-chat.html` · `consult-chat-en.html` 하단의 "디자인 확인용" 줄과 `template`, `js/consult.js`는 시안 확인용이므로 뺍니다.
+5. `mypage.html` · `mypage-inquiry.html`도 하단 "디자인 확인용" 줄, `template`, `js/mypage.js`는 확인용입니다. 아래 '마이페이지'를 참고해 CSS만 옮기면 됩니다.
 
 ## 디자인이 수정되면
 
@@ -44,6 +45,26 @@
 | 영상 목록 · 상세 | `video.html` · `video-view.html` | `video-en.html` · `video-view-en.html` |
 | AI 맞춤 상담 로그인 전 · 후 | `consult.html` · `consult-chat.html` | `consult-en.html` · `consult-chat-en.html` |
 | AI 노화 진단 설문 · 결과 | `survey.html` · `survey-result.html` | 없음 (준비 중 안내) |
+| 마이페이지 · 1:1 문의 (로그인 후) | `mypage.html` · `mypage-inquiry.html` | 없음 |
+
+## 마이페이지 (2026-12-19)
+
+운영 `/mypage` · `/mypage/inquiry` 화면을 보고 디자인했습니다. 운영 코드의 클래스 이름(`mp-*`)과 태그 구조를 그대로 썼으므로 CSS만 바꾸면 됩니다.
+
+1. `css/grid-mypage.css`를 운영에 넣습니다. 모든 규칙이 `.mp` 아래에 있어 번들의 `.mp-*` 규칙보다 우선합니다. 번들 쪽 `.mp-*` 규칙은 지워도 됩니다.
+2. (선택) 진단 결과 줄(`Ga` 컴포넌트, `a.mp-row`) 맨 앞에 유형 그림을 넣습니다. 넣지 않아도 화면은 깨지지 않고 그림 칸만 빠집니다.
+   ```html
+   <img class="mp-row__ill" src="/assets/img/report/types/t3d-<키>.webp" alt="" width="120" height="120">
+   ```
+   `typeName` → 키: 초기노화형 `early`, 피로형 `tired`, 잔주름형 `fine`, 변형·처짐형 `sag`, 근육형 `muscle`, 혼합형 `mixed`
+3. 맨 위 진단(`최근` 태그가 있는 줄)은 CSS가 알아서 크게 보여 줍니다. 마크업 추가는 없습니다.
+
+화면 상태는 페이지 하단 버튼이나 주소로 볼 수 있습니다.
+
+- `mypage.html?state=` `ready` 진단·문의 있음, `more` 문의 4건 이상, `empty` 처음 가입, `guest` 로그인 전, `loading`, `error`
+- `mypage-inquiry.html?state=` `list` 답변 완료 펼침, `wait` 답변 대기 펼침, `write` 문의 작성, `error` 작성 오류, `empty`, `first` 첫 문의 작성, `guest`, `off` 문의 닫힘
+
+이름 · 날짜 · 문의 글은 예시입니다.
 
 ## 개발에서 연결할 것
 
@@ -93,8 +114,8 @@ AI 상담과 게시판의 클래스 · 상태별 마크업은 [project.html](htt
 
 | 경로 | 내용 |
 |---|---|
-| `css/` | 공통 `stem` · `grid`, 메인 `grid-home2`, 서브 `grid-sub` · `detail`, 게시판 `grid-board`, 상담 `grid-consult`, 설문 `survey-chat`, 결과 `report-x` |
-| `js/` | 헤더 `grid-header`, 메인 `grid-home2`, 설문 `survey` · `survey-chat`, 결과 `report` · `report-copy` · `report-data`, 게시판 `board`, 상담 `consult` |
+| `css/` | 공통 `stem` · `grid`, 메인 `grid-home2`, 서브 `grid-sub` · `detail`, 게시판 `grid-board`, 상담 `grid-consult`, 마이페이지 `grid-mypage`, 설문 `survey-chat`, 결과 `report-x` |
+| `js/` | 헤더 `grid-header`, 메인 `grid-home2`, 설문 `survey` · `survey-chat`, 결과 `report` · `report-copy` · `report-data`, 게시판 `board`, 상담 `consult`, 마이페이지 `mypage` |
 | `libs/` · `fonts/` | 라이브러리(gsap · lenis · three), 웹폰트 |
 | `assets/` | 이미지 · 영상 · 3D 모델 |
 | `lab/` | 설문 화면의 얼굴 애니메이션(iframe) |
@@ -122,6 +143,7 @@ CB 인증서, 화장품 인증서, 보도자료 기사
 | Newsroom 공지사항 · 갤러리 · 영상 (목록 · 상세) | `notice*.html`, `gallery*.html`, `video*.html`, `css/grid-board.css`, `js/board.js` |
 | 보도자료 | `media.html` |
 | AI 맞춤 상담 로그인 전 · 후 | `consult.html`, `consult-chat.html`, `css/grid-consult.css`, `js/consult.js` |
+| 마이페이지 · 1:1 문의 (12-19) | `mypage.html`, `mypage-inquiry.html`, `css/grid-mypage.css`, `js/mypage.js` |
 
 ### 전체 공통
 

@@ -1,0 +1,173 @@
+/* =========================================================
+   careCL 마이페이지 — mypage.html(/mypage) · mypage-inquiry.html(/mypage/inquiry)  2026-12-19
+   운영 화면의 클래스(mp-*)를 그대로 쓴다. 개발 번들 CSS(index-*.css의 .mp-*)보다 우선하도록 모두 .mp 아래에 둔다.
+   운영에 옮길 때: 이 파일 전체를 넣고, 번들의 .mp-* 규칙은 지워도 된다.
+   새 태그는 진단 줄의 <img class="mp-row__ill"> 하나 (없으면 그림 칸 없이 보인다).
+   ========================================================= */
+body:has(.mp){background:#F4F2F0}
+body:has(.mp) .foot{margin-top:0}
+.sub-body:has(> .mp){background:#F4F2F0}
+
+.mp{--mp-line:#ECE6E0;--mp-tint:#FDF1EA;--mp-bg:#F7F5F3;--mp-mute:#6F655E;
+  padding:calc(var(--head, 72px) + clamp(28px, 4vw, 64px)) 0 clamp(64px, 8vw, 120px);color:var(--ink)}
+.mp *{box-sizing:border-box}
+.mp p,.mp h1,.mp h2{margin:0}
+.mp :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mp [hidden]{display:none!important}
+.mp .dp__in{max-width:1200px;margin-inline:auto;padding-inline:var(--sgut, var(--gut, 24px));box-sizing:content-box}
+
+/* ── 머리 ── */
+.mp .mp-head{margin:0 0 clamp(24px, 3vw, 40px)}
+.mp .mp-head__kicker{margin:0;font-family:var(--f-ui);font-size:12px;font-weight:600;letter-spacing:.26em;color:var(--accent)}
+.mp .mp-head__kicker a{color:inherit;text-decoration:none}
+.mp .mp-head__kicker a:hover{text-decoration:underline}
+.mp .mp-head__kicker a::before{content:"←";margin-right:8px;letter-spacing:0}
+.mp .mp-head__title{max-width:none;margin:10px 0 0;font-family:var(--f-title);font-size:clamp(30px, 3.6vw, 46px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.mp .mp-head__sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:15px;color:var(--mp-mute)}
+.mp .mp-head__ping{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--mp-tint);color:var(--accent);font-size:14px;font-weight:700}
+.mp .mp-head__ping::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(224,102,43,.5);animation:mpPing 2s infinite}
+@keyframes mpPing{70%{box-shadow:0 0 0 7px rgba(224,102,43,0)}100%{box-shadow:0 0 0 0 rgba(224,102,43,0)}}
+
+/* ── 카드 배치: PC 2단(진단 넓게 · 문의 좁게), 카드가 하나면 한 줄 ── */
+.mp .mp-grid{display:grid;gap:clamp(16px, 1.6vw, 24px);max-width:none;align-items:start}
+@media (min-width:1001px){
+  .mp .mp-grid:has(> .mp-card + .mp-card){grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr)}
+}
+.mp .mp-card{min-width:0;padding:clamp(20px, 2.2vw, 32px);border:0;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(30,26,23,.04), 0 12px 32px -18px rgba(30,26,23,.14)}
+.mp .mp-card__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.mp .mp-card__head h2{max-width:none;margin:0;font-family:"SUIT","Pretendard",sans-serif;font-size:clamp(18px, 1.5vw, 20px);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.mp .mp-card__head a,.mp .mp-link-btn{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid var(--mp-line);border-radius:999px;background:#fff;
+  font-family:inherit;font-size:13px;color:var(--ink);white-space:nowrap;text-decoration:none;cursor:pointer;transition:border-color .2s, color .2s}
+.mp .mp-card__head a:hover,.mp .mp-link-btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.mp .mp-link-btn{border-color:var(--accent);background:var(--accent);color:#fff}
+.mp .mp-link-btn:hover{background:#C9551F;color:#fff}
+
+/* ── 진단 결과 줄 ── */
+.mp .mp-rows{display:flex;flex-direction:column}
+.mp .mp-row{display:grid;grid-template-columns:auto minmax(0, 1fr) auto;grid-template-areas:"ill date go" "ill main go";align-items:center;column-gap:16px;row-gap:2px;
+  margin:0;padding:16px 4px;border-top:1px solid var(--mp-line);border-radius:0;color:inherit;text-decoration:none;background:none;transition:background .2s}
+.mp .mp-row:first-child{border-top:0}
+.mp .mp-row:hover{background:none}
+.mp .mp-row__ill{grid-area:ill;width:56px;height:56px;border-radius:16px;background:var(--mp-bg);object-fit:contain;padding:4px}
+.mp .mp-row__date{grid-area:date;align-self:end;width:auto;order:0;font-family:var(--f-ui);font-size:12px;color:var(--mp-mute);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.mp .mp-row__main{grid-area:main;align-self:start;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mp .mp-row__type{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--ink)}
+.mp .mp-row__areas{font-size:14px;color:var(--mp-mute);overflow-wrap:anywhere}
+.mp .mp-tag{padding:3px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;font-style:normal;letter-spacing:.02em}
+.mp .mp-row__go{grid-area:go;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);white-space:nowrap;transition:color .2s, gap .2s}
+.mp .mp-row__go::after{content:"→"}
+.mp .mp-row:hover .mp-row__go{color:var(--accent);gap:10px}
+.mp .mp-row:hover .mp-row__type{color:var(--accent)}
+/* 그림 칸이 없을 때(운영 코드에 그림을 안 넣은 경우) */
+.mp .mp-row:not(:has(.mp-row__ill)){grid-template-columns:minmax(0, 1fr) auto;grid-template-areas:"date go" "main go"}
+
+/* 맨 위(최근) 진단은 크게 */
+.mp .mp-rows .mp-row:first-child:has(.mp-tag){grid-template-areas:"ill date date" "ill main main" "ill go go";row-gap:6px;column-gap:clamp(16px, 2vw, 26px);
+  margin-bottom:8px;padding:clamp(18px, 2vw, 26px);border-radius:20px;background:linear-gradient(135deg, var(--mp-tint), #FFF8F3)}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag) .mp-row__ill{width:clamp(92px, 9vw, 120px);height:clamp(92px, 9vw, 120px);border-radius:24px;background:#fff;padding:8px}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag) .mp-row__type{font-size:clamp(20px, 1.9vw, 24px)}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag) .mp-row__areas{font-size:15px;color:var(--ink)}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag) .mp-row__go{justify-self:start;margin-top:6px;min-height:38px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag):hover .mp-row__go{background:var(--accent);color:#fff}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag):hover .mp-row__type{color:var(--ink)}
+.mp .mp-rows .mp-row:first-child:has(.mp-tag) + .mp-row{border-top:0}
+
+.mp .mp-note{position:relative;margin:14px 0 0;padding:14px 16px 14px 34px;border-radius:14px;background:var(--mp-bg);font-size:14px;color:var(--mp-mute)}
+.mp .mp-note::before{content:"";position:absolute;left:16px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.mp .mp-note b{color:var(--accent);font-weight:700}
+.mp .mp-more{margin:10px 0 0;text-align:center;font-size:14px}
+.mp .mp-more a{display:inline-block;padding:8px 12px;color:var(--mp-mute);text-decoration:none}
+.mp .mp-more a:hover{color:var(--accent)}
+
+/* ── 문의 상태 표시 ── */
+.mp .mp-inq__state{flex:none;padding:4px 10px;border-radius:999px;border:1px solid var(--mp-line);background:#fff;color:var(--mp-mute);font-size:12px;font-weight:600;white-space:nowrap}
+.mp .mp-inq__state.is-done{border-color:transparent;background:var(--mp-tint);color:var(--accent)}
+/* 마이페이지 첫 화면의 문의 줄 (그림 없음 · 상태 표시) */
+.mp .mp-row:has(> .mp-inq__state){grid-template-columns:minmax(0, 1fr) auto;grid-template-areas:"date state" "main state"}
+.mp .mp-row > .mp-inq__state{grid-area:state}
+.mp .mp-row:has(> .mp-inq__state) .mp-row__type{font-size:15px;font-weight:600}
+
+/* ── 빈 상태 · 불러오는 중 · 오류 ── */
+.mp .mp-state{margin:0;padding:clamp(32px, 4vw, 48px) 16px;border-radius:18px;background:var(--mp-bg);text-align:center;font-size:15px;color:var(--mp-mute)}
+.mp .mp-state--act{display:flex;flex-direction:column;align-items:center;gap:18px}
+.mp .mp-state p{margin:0}
+.mp .mp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);
+  font:inherit;font-size:15px;font-weight:600;color:#fff;text-decoration:none;cursor:pointer;transition:background .2s, border-color .2s, color .2s}
+.mp .mp-btn:hover{border-color:#C9551F;background:#C9551F;color:#fff}
+.mp .mp-btn:disabled{border-color:#E4DDD6;background:#E4DDD6;color:#fff;cursor:not-allowed}
+.mp .mp-btn--ghost{border-color:var(--mp-line);background:#fff;color:var(--ink)}
+.mp .mp-btn--ghost:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+
+/* ── 1:1 문의 목록 (펼치기) ── */
+.mp .mp-inqs{margin:0}
+.mp .mp-inq{border-top:1px solid var(--mp-line)}
+.mp .mp-inq:first-child{border-top:0}
+.mp .mp-inq__head{display:grid;grid-template-columns:auto minmax(0, 1fr) auto auto;align-items:center;gap:16px;width:100%;margin:0;padding:20px 4px;border:0;border-radius:0;background:none;
+  font:inherit;text-align:left;color:inherit;cursor:pointer}
+.mp .mp-inq__head:hover{background:none}
+.mp .mp-inq__head:hover .mp-inq__title{color:var(--accent)}
+.mp .mp-inq__head > *{grid-area:auto}
+.mp .mp-inq__head .mp-row__date{order:0;align-self:center;min-width:76px}
+.mp .mp-inq__title{order:0;flex-basis:auto;min-width:0;font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;transition:color .2s}
+.mp .mp-inq__head .mp-inq__state{order:0;justify-self:end}
+.mp .mp-inq__caret{order:0;width:9px;height:9px;margin:0 6px 0 4px;border-right:1.6px solid var(--mp-mute);border-bottom:1.6px solid var(--mp-mute);rotate:45deg;translate:0 -2px;transition:rotate .25s, translate .25s}
+.mp .mp-inq.is-open .mp-inq__caret{rotate:225deg;translate:0 2px}
+.mp .mp-inq__body{padding:0 4px 24px clamp(4px, 7.6vw, 96px)}
+.mp .mp-inq__text{margin:0;font-size:15px;line-height:1.75;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.mp .mp-inq__text--empty{color:var(--mp-mute)}
+.mp .mp-inq__answer{position:relative;margin:18px 0 0;padding:20px 22px;border-radius:18px;background:var(--mp-bg)}
+.mp .mp-inq__answer-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mp-mute)}
+.mp .mp-inq__answer-head b{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700}
+.mp .mp-inq__answer-head b::before{content:"careCL";font-family:var(--f-title);font-weight:400;letter-spacing:.01em}
+.mp .mp-inq__waiting{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:16px 18px;border:1px dashed #DCD3CB;border-radius:16px;background:#fff;font-size:14px;color:var(--mp-mute)}
+.mp .mp-inq__waiting::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#C9BFB6}
+
+/* ── 문의 작성 폼 ── */
+.mp .mp-inq-form{margin:0 0 20px;padding:clamp(18px, 2vw, 26px);border:0;border-radius:20px;background:var(--mp-bg)}
+.mp .mp-inq-form__label{display:block;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.mp .mp-inq-form input[type=text],.mp .mp-inq-form textarea{display:block;width:100%;padding:14px 16px;border:1px solid var(--mp-line);border-radius:14px;background:#fff;
+  font-family:inherit;font-size:16px;color:var(--ink);transition:border-color .2s, box-shadow .2s}
+.mp .mp-inq-form input[type=text]{min-height:52px;margin:0 0 18px}
+.mp .mp-inq-form textarea{min-height:180px;resize:vertical;line-height:1.7}
+.mp .mp-inq-form input::placeholder,.mp .mp-inq-form textarea::placeholder{color:#A99F97}
+.mp .mp-inq-form input:focus,.mp .mp-inq-form textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 4px rgba(224,102,43,.14)}
+.mp .mp-inq-form__count{margin:8px 0 0;text-align:right;font-size:12px;color:var(--mp-mute);font-variant-numeric:tabular-nums}
+.mp .mp-inq-form__error{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#FCEBEA;font-size:14px;color:#B3261E}
+.mp .mp-inq-form__actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.mp .mp-inq-form__note{display:flex;align-items:center;gap:6px;margin:14px 0 0;font-size:13px;color:var(--mp-mute)}
+.mp .mp-inq-form__note::before{content:"";width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.mp .mp-inq-form__note b{color:var(--ink)}
+
+/* ── 디자인 확인용 상태 버튼 (퍼블리싱 파일에만 있음 · 운영에는 넣지 않음) ── */
+.mp-states{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:18px var(--gut, 24px);background:#E9E5E1;font-size:14px}
+.mp-states > b{margin-right:8px;color:#6F655E}
+.mp-states button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer}
+.mp-states button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* ── 모바일 ── */
+@media (max-width:760px){
+  .mp{padding-top:calc(var(--head, 66px) + 24px)}
+  .mp .mp-card{border-radius:20px;padding:20px 18px}
+  .mp .mp-card__head{margin-bottom:12px}
+  .mp .mp-row{column-gap:14px;padding:14px 0}
+  .mp .mp-row__ill{width:48px;height:48px;border-radius:14px}
+  .mp .mp-row__type{font-size:15px}
+  .mp .mp-row__go{font-size:0;gap:0}
+  .mp .mp-row__go::after{font-size:16px;color:var(--mp-mute)}
+  .mp .mp-rows .mp-row:first-child:has(.mp-tag){padding:18px;column-gap:16px;margin-inline:-4px}
+  .mp .mp-rows .mp-row:first-child:has(.mp-tag) .mp-row__ill{width:84px;height:84px;border-radius:20px}
+  .mp .mp-rows .mp-row:first-child:has(.mp-tag) .mp-row__go{font-size:13px;gap:6px}
+  .mp .mp-rows .mp-row:first-child:has(.mp-tag) .mp-row__go::after{font-size:13px;color:inherit}
+  .mp .mp-inq__head{grid-template-columns:auto 1fr auto;grid-template-areas:"date state caret" "title title title";gap:8px 10px;padding:18px 0}
+  .mp .mp-inq__head .mp-row__date{grid-area:date;min-width:0}
+  .mp .mp-inq__head .mp-inq__state{grid-area:state;justify-self:start}
+  .mp .mp-inq__caret{grid-area:caret}
+  .mp .mp-inq__title{grid-area:title;font-size:15px}
+  .mp .mp-inq__body{padding:0 0 20px}
+  .mp .mp-inq__answer{padding:16px 16px}
+  .mp .mp-inq-form__actions .mp-btn{flex:1}
+  .mp-states{justify-content:flex-start}
+  .mp-states > b{width:100%}
+}
